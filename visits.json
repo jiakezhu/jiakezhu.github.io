@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-11-30T13:22:10.443Z",
+  "updatedAt": "2026-12-01T05:40:42.284Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -120,30 +120,26 @@
     },
     {
       "date": "2026-11-29",
-      "pageViews": 1
+      "pageViews": 0
     },
     {
       "date": "2026-11-30",
       "pageViews": 1
+    },
+    {
+      "date": "2026-12-01",
+      "pageViews": 0
     }
   ],
   "detail": {
-    "since": "2026-10-31T16:00:00.000Z",
-    "until": "2026-11-30T13:22:10.443Z",
-    "pageViews": 170,
-    "visits": 100,
+    "since": "2026-11-01T16:00:00.000Z",
+    "until": "2026-12-01T05:40:42.284Z",
+    "pageViews": 0,
+    "visits": 0,
     "pages": [
       {
         "key": "/",
-        "pageViews": 90
-      },
-      {
-        "key": "/story/",
-        "pageViews": 70
-      },
-      {
-        "key": "/story/comic/",
-        "pageViews": 10
+        "pageViews": 100
       }
     ],
     "countries": [
