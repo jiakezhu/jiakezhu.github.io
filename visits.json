@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-01T05:40:42.284Z",
+  "updatedAt": "2026-12-02T02:04:57.892Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -120,7 +120,7 @@
     },
     {
       "date": "2026-11-29",
-      "pageViews": 0
+      "pageViews": 1
     },
     {
       "date": "2026-11-30",
@@ -129,27 +129,39 @@
     {
       "date": "2026-12-01",
       "pageViews": 0
+    },
+    {
+      "date": "2026-12-02",
+      "pageViews": 1
     }
   ],
   "detail": {
-    "since": "2026-11-01T16:00:00.000Z",
-    "until": "2026-12-01T05:40:42.284Z",
-    "pageViews": 0,
-    "visits": 0,
+    "since": "2026-11-02T16:00:00.000Z",
+    "until": "2026-12-02T02:04:57.892Z",
+    "pageViews": 100,
+    "visits": 70,
     "pages": [
       {
         "key": "/",
-        "pageViews": 100
+        "pageViews": 70
+      },
+      {
+        "key": "/story/",
+        "pageViews": 20
+      },
+      {
+        "key": "/story/comic/",
+        "pageViews": 10
       }
     ],
     "countries": [
       {
         "key": "HK",
-        "pageViews": 90
+        "pageViews": 30
       },
       {
         "key": "US",
-        "pageViews": 40
+        "pageViews": 30
       },
       {
         "key": "CN",
@@ -167,7 +179,7 @@
     "devices": [
       {
         "key": "desktop",
-        "pageViews": 140
+        "pageViews": 70
       },
       {
         "key": "mobile",
@@ -177,7 +189,7 @@
     "sources": [
       {
         "key": "direct",
-        "visits": 80
+        "visits": 50
       },
       {
         "key": "github.com",
