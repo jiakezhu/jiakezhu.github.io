@@ -575,3 +575,14 @@ Selected to match the coastal hometown, twin towers, relaxed Seine riverside and
 | Tromsø | `images/atlas/scene-troms-b18719a8.webp` | Lukasz Szramuk | [Unsplash License](https://unsplash.com/license) | [Original photograph](https://unsplash.com/photos/a-snow-covered-mountain-with-a-lake-in-the-middle-p6plKYEnx1g) |
 | Paris 1 Panthéon | `images/atlas/scene-paris-1-panth-on-a07da4f0.webp` | Miraxh Tereziu | [Unsplash License](https://unsplash.com/license) | [Original photograph](https://unsplash.com/photos/sunset-over-the-seine-river-in-paris-with-eiffel-tower-70lErRRyNKE) |
 | Xianxiang · Ningbo | `images/atlas/scene-xianxiang-ningbo-e873c753.webp` | Cz4523 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original photograph](https://commons.wikimedia.org/wiki/File:Xiangshan_Harbor_Bridge_(Line_12,_Ningbo_Rail_Transit),_2026-10-18_02.jpg) |
+
+## East Asia city postcards
+
+These are reference photographs, resized and converted to WebP without color changes. The card viewport crops the preview responsively; the larger view and original file link retain the uncropped composition.
+
+| Place | Local file | Photographer | License | Source |
+|---|---|---|---|---|
+| Taipei | `images/atlas/east-asia-taipei.webp` | Mliu92 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_of_Taipei,_centered_on_101,_from_Xiangshan.jpg) |
+| New Taipei | `images/atlas/east-asia-new-taipei.webp` | Artemas Liu | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Sunset_over_Tamsui,_New_Taipei_20170222.jpg) |
+| Tokyo | `images/atlas/east-asia-tokyo.webp` | Dick Thomas Johnson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_2013.jpg) |
+| Kamakura | `images/atlas/east-asia-kamakura.webp` | TAKA@P.P.R.S | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:The_Great_Buddha_of_Kamakura,_Kanagawa_Prefecture%3B_May_2011_%2806%29.jpg) |

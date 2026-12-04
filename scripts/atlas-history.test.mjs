@@ -9,7 +9,7 @@ test('every travel stop has a sourced introduction in all four site languages',(
   const places=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/places.json'),'utf8'));
   const guide=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/city-guide.json'),'utf8'));
   const labels=Object.values(places).flatMap(region=>[...region.milestones,...region.cities]).map(p=>p.label);
-  assert.equal(labels.length,65);assert.equal(new Set(labels).size,labels.length);
+  assert.equal(labels.length,68);assert.equal(new Set(labels).size,labels.length);
   assert.deepEqual(Object.keys(guide).sort(),labels.sort());
   for(const label of labels){
     assert.equal(guide[label].names.length,4,label);assert.equal(guide[label].intro.length,4,label);
@@ -38,9 +38,31 @@ test('every travel stop has a sourced introduction in all four site languages',(
     }
   }
   const bundle=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/atlas-data.js'),'utf8').replace('window.JIAKE_ATLAS_DATA=','').replace(/;\s*$/,''));
+  assert.deepEqual(bundle.places,places,'the lazy bundle contains current map markers');
+  assert.deepEqual(bundle.countries.features.find(feature=>feature.properties.iso==='JPN'),JSON.parse(fs.readFileSync(path.join(root,'assets/maps/japan-50m.geojson'),'utf8')));
   assert.deepEqual(bundle.guide,guide,'the lazy bundle contains current introductions');
-  assert.equal(new Set(Object.values(guide).map(item=>item.image.src)).size,65,'each stop has a distinct relevant photo');
+  assert.equal(new Set(Object.values(guide).map(item=>item.image.src)).size,labels.length,'each stop has a distinct relevant photo');
   for(const label of ['Amsterdam','Rome','Rigi','Tromsø','Vatican','Budapest'])assert.equal((guide[label].personalImage||guide[label].image).kind,'personal',label);
+});
+
+test('Taipei and New Taipei replace the region pin; Japan adds exactly the two confirmed cities',()=>{
+  const places=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/places.json'),'utf8'));
+  const guide=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/city-guide.json'),'utf8'));
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const journey=fs.readFileSync(path.join(root,'assets/journey.js'),'utf8');
+  assert(!places.china.cities.some(point=>point.label==='Taiwan'));
+  assert.deepEqual(places.china.cities.filter(point=>point.focusZoom===9).map(point=>point.label),['Taipei','New Taipei']);
+  assert.deepEqual(places.japan.cities.map(point=>point.label),['Tokyo','Kamakura']);
+  assert.equal(places.japan.milestones.length,0);
+  for(const label of ['Taipei','New Taipei','Tokyo','Kamakura']){
+    assert(homepage.includes('data-atlas-stop="'+label+'"'));
+    assert.equal(guide[label].image.kind,'reference');
+    assert(!guide[label].personalImage);
+  }
+  assert.match(homepage,/data-view="japan"/);
+  assert.equal((homepage.match(/17 countries/g)||[]).length,2);
+  assert.match(homepage,/<strong>17<\/strong> <span class="il zh">个国家<\/span>/);
+  assert.match(journey,/'JPN'/);
 });
 
 test('the historical snapshot keeps strict integrity with one explicit certificate privacy exception',()=>{

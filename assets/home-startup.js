@@ -31,7 +31,7 @@
       stylesheet.rel = 'stylesheet';
       stylesheet.href = new URL('vendor/leaflet.css', base).href;
       document.head.append(stylesheet);
-      Promise.all(['vendor/leaflet.js', 'journey.js?v=19'].map(loadScript))
+      Promise.all(['vendor/leaflet.js', 'journey.js?v=20'].map(loadScript))
         .catch(error => console.warn(error.message));
     });
   }, { rootMargin: '400px' });

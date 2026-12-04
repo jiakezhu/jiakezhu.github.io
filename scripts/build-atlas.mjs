@@ -4,6 +4,10 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,'assets/maps',name),'utf8'));
 const data={countries:read('countries.geojson'),provinces:read('china-provinces.geojson'),places:read('places.json'),guide:read('city-guide.json')};
+// Japan's two nearby pins share a closer view; keep its coast legible without a tile service.
+const japan=read('japan-50m.geojson'),japanIndex=data.countries.features.findIndex(feature=>feature.properties.iso==='JPN');
+if(japanIndex<0||japan.properties?.iso!=='JPN'||japan.geometry?.type!=='MultiPolygon')throw new Error('Missing detailed Japan coastline');
+data.countries.features[japanIndex]=japan;
 for(const region of Object.values(data.places)) for(const point of [...region.milestones,...region.cities]) {
   const guide=data.guide[point.label];
   if(!guide||['names','intro','summary'].some(key=>!Array.isArray(guide[key])||guide[key].length!==4||guide[key].some(text=>typeof text!=='string'||!text.trim()))||!guide.source?.url?.startsWith('https://')) throw new Error(`Incomplete city guide: ${point.label}`);

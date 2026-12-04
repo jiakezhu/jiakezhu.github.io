@@ -1507,81 +1507,309 @@
       "Dongguan forma parte de la red industrial del delta del río de las Perlas, donde la producción evoluciona hacia sectores de alta tecnología."
     ]
   },
-  "Taiwan": {
+  "Taipei": {
     "names": [
+      "台北",
+      "Taipei",
+      "Taipei",
+      "Taipéi"
+    ],
+    "intro": [
+      "从象山望下去，信义区的高楼在盆地里铺开；走到大稻埕，又是老街和河岸的节奏。台北的天际线和街坊生活，隔得并不远。",
+      "From Elephant Mountain, the towers of Xinyi spread out across the basin. Down by Dadaocheng, old shopfronts and the riverside give the city a different pace.",
+      "Depuis le mont de l’Éléphant, les tours de Xinyi s’étendent dans la cuvette. À Dadaocheng, les vieilles boutiques et les berges donnent à la ville un autre rythme.",
+      "Desde la Montaña del Elefante se ven las torres de Xinyi extendidas por la cuenca. En Dadaocheng, las tiendas antiguas y la ribera marcan otro ritmo."
+    ],
+    "summary": [
+      "从象山的天际线，到大稻埕的老街与河岸。",
+      "From the skyline above Xinyi to Dadaocheng’s old streets and riverside.",
+      "Des tours de Xinyi aux vieilles rues et aux berges de Dadaocheng.",
+      "De las torres de Xinyi a las calles antiguas y la ribera de Dadaocheng."
+    ],
+    "highlights": [
+      [
+        "象山",
+        "台北 101",
+        "大稻埕"
+      ],
+      [
+        "Elephant Mountain",
+        "Taipei 101",
+        "Dadaocheng"
+      ],
+      [
+        "Mont de l’Éléphant",
+        "Taipei 101",
+        "Dadaocheng"
+      ],
+      [
+        "Montaña del Elefante",
+        "Taipéi 101",
+        "Dadaocheng"
+      ]
+    ],
+    "country": [
       "台湾",
       "Taiwan",
       "Taïwan",
       "Taiwán"
     ],
-    "intro": [
-      "台湾的山脉、湖泊与海岸构成多样的地理景观，日月潭是其中具有代表性的湖区。城市街区与夜市呈现另一面的日常生活。内陆湖区聚落、沿海城镇与西部平原上的城市，也有着不同的建筑和生活环境。",
-      "Taiwan’s mountains, lakes and coastlines create varied landscapes, with Sun Moon Lake among its representative lake districts. Urban neighbourhoods and night markets show another side of daily life. Inland lake settlements, coastal towns and cities on the western plains offer different settings.",
-      "Montagnes, lacs et littoraux composent les paysages variés de Taïwan ; le lac du Soleil et de la Lune en est un exemple. Quartiers et marchés nocturnes montrent le quotidien urbain. Villages lacustres, villes côtières et cités des plaines de l’ouest offrent des cadres différents.",
-      "Montañas, lagos y costas forman los paisajes diversos de Taiwán; el Lago del Sol y la Luna es uno de sus ejemplos. Los barrios y mercados nocturnos muestran el día a día urbano. Pueblos lacustres, ciudades costeras y urbes de las llanuras occidentales ofrecen entornos diferentes."
-    ],
     "source": {
-      "url": "https://eng.taiwan.net.tw/att/files/Time%20for%20Taiwan_ENG.pdf"
+      "url": "https://www.travel.taipei/en"
     },
-    "highlights": [
-      [
-        "山地与湖泊",
-        "海岸风景",
-        "区域足迹"
-      ],
-      [
-        "Mountains and lakes",
-        "Coastal landscapes",
-        "Regional stop"
-      ],
-      [
-        "Montagnes et lacs",
-        "Paysages côtiers",
-        "Étape régionale"
-      ],
-      [
-        "Montañas y lagos",
-        "Paisajes costeros",
-        "Parada regional"
-      ]
-    ],
-    "country": [
-      "中国",
-      "China",
-      "Chine",
-      "China"
-    ],
     "image": {
-      "src": "images/atlas/editorial-taiwan-e6b1aa63.webp",
-      "width": 960,
-      "height": 720,
+      "src": "images/atlas/east-asia-taipei.webp",
+      "width": 1040,
+      "height": 783,
       "alt": [
-        "台湾 · 地点实景图",
-        "Taiwan · place photograph",
-        "Taïwan · photo du lieu",
-        "Taiwán · foto del lugar"
+        "从象山看台北 101 和信义区天际线",
+        "Taipei 101 and the Xinyi skyline from Elephant Mountain",
+        "Taipei 101 et le quartier de Xinyi vus du mont de l’Éléphant",
+        "Taipéi 101 y el horizonte de Xinyi desde la Montaña del Elefante"
       ],
       "kind": "reference",
       "credit": {
-        "author": "David Stanley from Nanaimo, Canada",
-        "url": "https://commons.wikimedia.org/wiki/File:Sun_Moon_Lake_(40201321874).jpg",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        "author": "Mliu92",
+        "url": "https://commons.wikimedia.org/wiki/File:View_of_Taipei,_centered_on_101,_from_Xiangshan.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
-      "position": "50% 50%",
+      "position": "50% 39%",
       "caption": [
-        "台湾 · 日月潭（地区参考图）",
-        "Taiwan · Sun Moon Lake (regional reference)",
-        "Taïwan · lac du Soleil et de la Lune (vue régionale de référence)",
-        "Taiwán · Lago del Sol y la Luna (referencia regional)"
+        "象山往信义区望去",
+        "Xinyi as seen from Elephant Mountain",
+        "Xinyi vu du mont de l’Éléphant",
+        "Xinyi desde la Montaña del Elefante"
       ]
-    },
+    }
+  },
+  "New Taipei": {
+    "names": [
+      "新北",
+      "New Taipei City",
+      "Nouveau Taipei",
+      "Nueva Taipéi"
+    ],
+    "intro": [
+      "新北环着台北，也把城市一路延伸到河口、山坡和海岸。淡水的夕阳落在河面上，九份的老街顺着山坡往上走，是同一座城市的两种风景。",
+      "New Taipei wraps around Taipei and stretches out to the estuary and coast. The sunset over Tamsui and the hillside lanes of Jiufen show two very different sides of the city.",
+      "Autour de Taipei, le Nouveau Taipei s’étend jusqu’à l’estuaire et au littoral. Le soleil couchant à Tamsui et les ruelles en pente de Jiufen offrent deux visages bien différents de la ville.",
+      "Nueva Taipéi rodea a Taipéi y se extiende hasta el estuario y la costa. El atardecer de Tamsui y las callejuelas de la ladera de Jiufen muestran dos caras muy distintas de la ciudad."
+    ],
     "summary": [
-      "从山林、湖泊到海岸，台湾有丰富的自然与城市风景。",
-      "Mountain landscapes, lakes, coastlines and lively night markets.",
-      "Montagnes, lacs, côtes et marchés de nuit animés.",
-      "Montañas, lagos, costas y animados mercados nocturnos."
-    ]
+      "淡水的河口日落，九份依山而上的老街。",
+      "Estuary sunsets in Tamsui and hillside lanes in Jiufen.",
+      "Le soleil sur l’estuaire à Tamsui, les ruelles en pente à Jiufen.",
+      "Atardeceres en el estuario de Tamsui y callejuelas en la ladera de Jiufen."
+    ],
+    "highlights": [
+      [
+        "淡水河口",
+        "九份老街",
+        "河岸渡船"
+      ],
+      [
+        "Tamsui estuary",
+        "Jiufen Old Street",
+        "Riverside ferries"
+      ],
+      [
+        "Estuaire de Tamsui",
+        "Vieille rue de Jiufen",
+        "Traversées en ferry"
+      ],
+      [
+        "Estuario de Tamsui",
+        "Calle antigua de Jiufen",
+        "Transbordadores fluviales"
+      ]
+    ],
+    "country": [
+      "台湾",
+      "Taiwan",
+      "Taïwan",
+      "Taiwán"
+    ],
+    "source": {
+      "url": "https://newtaipei.travel/en"
+    },
+    "image": {
+      "src": "images/atlas/east-asia-new-taipei.webp",
+      "width": 1040,
+      "height": 633,
+      "alt": [
+        "新北淡水和八里的河口日落",
+        "Sunset above Tamsui and Bali at the estuary",
+        "Coucher de soleil sur l’estuaire entre Tamsui et Bali",
+        "Atardecer sobre el estuario entre Tamsui y Bali"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "Artemas Liu",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_over_Tamsui,_New_Taipei_20170222.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "position": "50% 57%",
+      "caption": [
+        "淡水与八里之间的河口",
+        "The estuary between Tamsui and Bali",
+        "L’estuaire entre Tamsui et Bali",
+        "El estuario entre Tamsui y Bali"
+      ]
+    }
+  },
+  "Tokyo": {
+    "names": [
+      "东京",
+      "Tokyo",
+      "Tokyo",
+      "Tokio"
+    ],
+    "intro": [
+      "东京不像只有一个中心。新宿的高楼、浅草的寺院街区、涩谷的路口，各有各的节奏；坐几站电车，眼前就换了一种东京。",
+      "Tokyo doesn’t feel like a city with just one centre. Shinjuku’s high-rises, Asakusa’s temple streets and Shibuya’s crossing are different worlds, only a few train stops apart.",
+      "Tokyo ne donne pas l’impression d’avoir un seul centre. Les tours de Shinjuku, les ruelles autour du temple d’Asakusa et le carrefour de Shibuya changent de décor en quelques stations.",
+      "Tokio no parece tener un solo centro. Los rascacielos de Shinjuku, las calles del templo de Asakusa y el cruce de Shibuya son mundos distintos, separados por unas pocas paradas de tren."
+    ],
+    "summary": [
+      "在新宿、浅草和涩谷之间，几站电车就是几种东京。",
+      "Shinjuku, Asakusa and Shibuya: different Tokyos a few stops apart.",
+      "De Shinjuku à Asakusa et Shibuya, plusieurs visages de Tokyo à quelques stations.",
+      "Shinjuku, Asakusa y Shibuya: distintos Tokios a pocas paradas de distancia."
+    ],
+    "highlights": [
+      [
+        "新宿天际线",
+        "浅草",
+        "涩谷"
+      ],
+      [
+        "Shinjuku skyline",
+        "Asakusa",
+        "Shibuya"
+      ],
+      [
+        "Tours de Shinjuku",
+        "Asakusa",
+        "Shibuya"
+      ],
+      [
+        "Horizonte de Shinjuku",
+        "Asakusa",
+        "Shibuya"
+      ]
+    ],
+    "country": [
+      "日本",
+      "Japan",
+      "Japon",
+      "Japón"
+    ],
+    "source": {
+      "url": "https://www.gotokyo.org/en/destinations/index.html"
+    },
+    "image": {
+      "src": "images/atlas/east-asia-tokyo.webp",
+      "width": 1040,
+      "height": 780,
+      "alt": [
+        "傍晚的新宿天际线",
+        "Shinjuku skyline at dusk",
+        "Les tours de Shinjuku au crépuscule",
+        "El horizonte de Shinjuku al atardecer"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "Dick Thomas Johnson",
+        "url": "https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_2013.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "position": "50% 56%",
+      "caption": [
+        "新宿入夜前",
+        "Shinjuku just before dark",
+        "Shinjuku à la tombée de la nuit",
+        "Shinjuku antes de anochecer"
+      ]
+    }
+  },
+  "Kamakura": {
+    "names": [
+      "镰仓",
+      "Kamakura",
+      "Kamakura",
+      "Kamakura"
+    ],
+    "intro": [
+      "镰仓一头是丘陵和寺院，一头是相模湾的海岸。高德院的大佛露天而坐，江之电则把街巷与海边连在一起。",
+      "Kamakura sits between wooded hills and the coast of Sagami Bay. The Great Buddha at Kōtoku-in sits in the open air, and the Enoden railway links the town to the shore.",
+      "Kamakura s’étend entre les collines boisées et la baie de Sagami. Le Grand Bouddha du Kōtoku-in siège à ciel ouvert ; le train Enoden relie les quartiers à la côte.",
+      "Kamakura se extiende entre colinas arboladas y la bahía de Sagami. El Gran Buda de Kōtoku-in se alza al aire libre, y el tren Enoden conecta el casco urbano con la costa."
+    ],
+    "summary": [
+      "从山间寺院到海边，江之电串起镰仓的两面。",
+      "Hillside temples and the coast, linked by the Enoden railway.",
+      "Des temples sur les collines au littoral, à bord du train Enoden.",
+      "De los templos de la ladera a la costa en el tren Enoden."
+    ],
+    "highlights": [
+      [
+        "镰仓大佛",
+        "江之电",
+        "相模湾海岸"
+      ],
+      [
+        "Great Buddha",
+        "Enoden railway",
+        "Sagami Bay coast"
+      ],
+      [
+        "Grand Bouddha",
+        "Train Enoden",
+        "Côte de la baie de Sagami"
+      ],
+      [
+        "Gran Buda",
+        "Tren Enoden",
+        "Costa de la bahía de Sagami"
+      ]
+    ],
+    "country": [
+      "日本",
+      "Japan",
+      "Japon",
+      "Japón"
+    ],
+    "source": {
+      "url": "https://www.japan.travel/en/destinations/kanto/kanagawa/kamakura-and-around/"
+    },
+    "image": {
+      "src": "images/atlas/east-asia-kamakura.webp",
+      "width": 1040,
+      "height": 691,
+      "alt": [
+        "镰仓高德院的露天青铜大佛",
+        "The outdoor bronze Great Buddha at Kōtoku-in in Kamakura",
+        "Le Grand Bouddha en bronze à ciel ouvert au Kōtoku-in, Kamakura",
+        "El Gran Buda de bronce al aire libre en Kōtoku-in, Kamakura"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "TAKA@P.P.R.S",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Great_Buddha_of_Kamakura,_Kanagawa_Prefecture;_May_2011_(06).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "position": "50% 37%",
+      "caption": [
+        "高德院的镰仓大佛",
+        "The Great Buddha at Kōtoku-in",
+        "Le Grand Bouddha du Kōtoku-in",
+        "El Gran Buda de Kōtoku-in"
+      ]
+    }
   },
   "Paris 1 Panthéon": {
     "names": [
