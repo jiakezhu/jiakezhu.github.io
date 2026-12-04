@@ -14,9 +14,9 @@ japan-50m.geojson 从 [Natural Earth 1:50m Admin 0](https://github.com/nvkelso/n
 - Public domain: https://www.naturalearthdata.com/about/terms-of-use/
 - Retrieved: 2026-10-03
 
-`places.json` 保留原有城市与学习节点（包括此前确认的佛山、惠州、深圳、广州、东莞、圣米歇尔山）。台湾地区点细化为台北和新北，新增日本的东京与镰仓。仅记录已确认的城市，不添加旅行日期、顺序或未确认的景点。新点用近似市中心坐标；「新补足迹」可单独定位相邻的台北和新北，日本视图聚焦东京与镰仓。
+`places.json` 保留原有城市与学习节点（包括此前确认的佛山、惠州、深圳、广州、东莞、圣米歇尔山）。台湾地区点细化为台北和新北，新增日本的东京与镰仓。仅记录已确认的城市，不添加旅行日期、顺序或未确认的景点。新点用近似市中心坐标；「亚洲 → 中国」可分别选择台北和新北，「亚洲 → 日本」会展开东京和镰仓。
 
-`visited.json` 是 17 个国家标签和地区分类的来源；地点的 country 字段用于地图筛选，与卡片上的城市及地区文案独立。总览显示东亚和欧洲，欧洲按西欧、中欧、北欧、南欧分组。点地区或国家只筛选已记录的足迹，不代表旅行顺序。
+`visited.json` 按大洲记录 17 个国家标签；`places.json` 的 country 字段决定各国的城市与地点列表。地图默认显示全部足迹，选择大洲后展开国家，选择国家后展开城市与地点，不代表旅行顺序。
 
 - Coordinate sources: https://www.wikidata.org/wiki/Q34412 , https://www.wikidata.org/wiki/Q59173 , https://www.wikidata.org/wiki/Q15174 , https://www.wikidata.org/wiki/Q16572 , https://www.wikidata.org/wiki/Q59218 , https://www.wikidata.org/wiki/Q22502 , https://www.wikidata.org/wiki/Q20883
 

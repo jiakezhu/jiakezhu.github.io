@@ -7,7 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Guestbook · Jiake ZHU</title>
   <link rel="stylesheet" href="../assets/guestbook.css?v=1">
-  <script type="module" src="../assets/guestbook.js?v=1"></script>
 </head>
 <body class="gb-page">
   <a href="#main" class="gb-skip" data-copy="skip">Skip to content</a>
@@ -81,5 +80,28 @@
   </main>
 
   <footer class="gb-footer"><span>Jiake ZHU <span aria-hidden="true">·</span> Always Day One.</span><a href="../story/" data-language-link data-copy="story">My story ↗</a></footer>
+  <script>
+    if (location.protocol === 'file:') {
+      const fileCopy = {
+        en: ['Guestbook', 'You opened a local file. Use the site’s preview link to read or leave a note.'],
+        zh: ['留言簿', '你打开的是本地文件。请用网站预览链接打开，才能查看或发送留言。'],
+        fr: ['Livre d’or', 'Vous avez ouvert un fichier local. Passez par le lien d’aperçu du site pour lire ou laisser un mot.'],
+        es: ['Libro de visitas', 'Has abierto un archivo local. Usa el enlace de vista previa del sitio para leer o dejar una nota.']
+      };
+      const requested = new URLSearchParams(location.search).get('lang');
+      const lang = Object.hasOwn(fileCopy, requested) ? requested : 'en';
+      const [title, detail] = fileCopy[lang];
+      document.documentElement.lang = lang;
+      document.title = title + ' · Jiake ZHU';
+      document.querySelector('#gb-title').textContent = title;
+      document.querySelector('.gb-lead').textContent = detail;
+      document.querySelector('.gb-home').href = '../index.html?lang=' + lang + '#hero';
+      for (const selector of ['.gb-eyebrow', '.gb-controls', '.gb-layout', '.gb-footer a']) {
+        document.querySelector(selector).hidden = true;
+      }
+    } else {
+      import('../assets/guestbook.js?v=1');
+    }
+  </script>
 </body>
 </html>

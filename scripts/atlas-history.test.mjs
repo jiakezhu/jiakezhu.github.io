@@ -55,12 +55,15 @@ test('Taipei and New Taipei replace the region pin; Japan adds exactly the two c
   assert.deepEqual(places.japan.cities.map(point=>point.label),['Tokyo','Kamakura']);
   assert.equal(places.japan.milestones.length,0);
   for(const label of ['Taipei','New Taipei','Tokyo','Kamakura']){
-    assert(homepage.includes('data-atlas-stop="'+label+'"'));
     assert.equal(guide[label].image.kind,'reference');
     assert(!guide[label].personalImage);
   }
   assert.match(homepage,/data-atlas-country-tags/);
+  assert.match(homepage,/data-view="asia"[^>]*aria-controls="atlas-country-row"/);
+  assert.match(homepage,/id="atlas-city-row" hidden/);
+  assert.match(homepage,/data-atlas-city-tags/);
   assert.doesNotMatch(homepage,/data-view="japan"/);
+  assert.doesNotMatch(homepage,/New on the map|atlas-new-stops|data-atlas-index/);
   assert.equal((homepage.match(/17 countries/g)||[]).length,2);
   assert.match(homepage,/<strong data-atlas-country-count>17<\/strong> <span class="il zh">个国家<\/span>/);
   assert.match(homepage,/<strong data-atlas-stop-count>68<\/strong> <span class="il zh">个地点<\/span>/);
@@ -71,17 +74,17 @@ test('Taipei and New Taipei replace the region pin; Japan adds exactly the two c
   assert.equal(guide.Tokyo.highlights[0][0],'东京塔');
 });
 
-test('the complete country directory has two regions and four European groups, without moving any stops',()=>{
+test('all 17 country tags belong directly to Asia or Europe, with existing stops in the city level',()=>{
   const places=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/places.json'),'utf8'));
   const regions=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/visited.json'),'utf8'));
-  const visited=regions.flatMap(region=>region.groups.flatMap(group=>group.countries));
+  const visited=regions.flatMap(region=>region.countries);
   const points=Object.values(places).flatMap(region=>[...region.milestones,...region.cities]);
   const codes=visited.map(country=>country.code);
   assert.equal(visited.length,17);
   assert.equal(new Set(codes).size,visited.length);
-  assert.deepEqual(regions.map(region=>region.id),['east-asia','europe']);
-  assert.deepEqual(regions[0].groups[0].countries.map(country=>country.code),['CHN','JPN']);
-  assert.deepEqual(regions[1].groups.map(group=>group.id),['west','central','north','south']);
+  assert.deepEqual(regions.map(region=>region.id),['asia','europe']);
+  assert.deepEqual(regions[0].countries.map(country=>country.code),['CHN','JPN']);
+  assert.equal(regions[1].countries.length,15);
   assert.deepEqual([...new Set(points.map(point=>point.country))].sort(),codes.sort());
   for(const country of visited){assert(country.flag);assert.equal(country.names.length,4);}
   for(const name of ['Taipei','New Taipei'])assert.equal(points.find(point=>point.label===name).country,'CHN');

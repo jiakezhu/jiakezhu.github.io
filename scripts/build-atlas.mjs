@@ -9,10 +9,9 @@ const japan=read('japan-50m.geojson'),japanIndex=data.countries.features.findInd
 if(japanIndex<0||japan.properties?.iso!=='JPN'||japan.geometry?.type!=='MultiPolygon')throw new Error('Missing detailed Japan coastline');
 data.countries.features[japanIndex]=japan;
 const translated=value=>Array.isArray(value)&&value.length===4&&value.every(text=>typeof text==='string'&&text.trim());
-if(data.regions.map(region=>region.id).join(',')!=='east-asia,europe'||
-   data.regions.some(region=>!translated(region.names)||!region.groups.length||
-     region.groups.some(group=>!(group.names===null||translated(group.names))||!group.countries.length)))throw new Error('Incomplete travel region directory');
-const countries=data.regions.flatMap(region=>region.groups.flatMap(group=>group.countries));
+if(data.regions.map(region=>region.id).join(',')!=='asia,europe'||
+   data.regions.some(region=>!translated(region.names)||!region.countries.length))throw new Error('Incomplete continent directory');
+const countries=data.regions.flatMap(region=>region.countries);
 const countryCodes=new Set(countries.map(country=>country.code));
 const counted=new Set(Object.values(data.places).flatMap(region=>[...region.milestones,...region.cities]).map(point=>point.country));
 if(countryCodes.size!==countries.length||counted.size!==countryCodes.size||
