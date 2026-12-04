@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+services/guestbook/.dev.vars*
+services/guestbook/.wrangler/
+services/guestbook/wrangler.toml

@@ -1,0 +1,62 @@
+export const copy = {
+  en: {
+    skip:'Skip to content', language:'Language', light:'Switch to light theme', dark:'Switch to dark theme',
+    kicker:'The guestbook', titleFirst:'Passing through?', titleSecond:'Leave a note.',
+    lead:'How did you find this place? What caught your eye? Or just say hello.',
+    composeLabel:'01 / Write', writeTitle:'A few words will do.', nickname:'Nickname', optional:'optional',
+    nicknamePlaceholder:'What should I call you?', message:'Your note', messagePlaceholder:'I found my way here from…',
+    send:'Send my note', sending:'Sending…', policy:'No account or email. If approved, your nickname, note and date go public. Please leave contact details out.',
+    archiveLabel:'02 / Read', archiveTitle:'Notes left here', archiveList:'Published notes', opening:'Opening the guestbook…', empty:'This page is still blank. You could leave the first note.',
+    more:'More notes', retry:'Try again', story:'My story ↗', guest:'Someone passing by',
+    sent:'Thanks for the note. It’ll appear here once it’s approved.',
+    required:'Write a few words before sending.', tooLong:'Keep the note within 600 characters.',
+    slowDown:'A few notes came in quickly. Please try again in a few minutes.',
+    invalid:'Something in your note didn’t come through. Please check it and try again.',
+    unavailable:'The guestbook couldn’t connect. Please try again.', notOpen:'The guestbook isn’t accepting notes yet.'
+  },
+  zh: {
+    skip:'跳到正文', language:'语言', light:'切换浅色主题', dark:'切换深色主题',
+    kicker:'网站留言簿', titleFirst:'路过的话，', titleSecond:'留张便签。',
+    lead:'你是怎么找到这里的？哪一页让你多看了一会儿？也可以只是来打声招呼。',
+    composeLabel:'01 / 写便签', writeTitle:'写一两句就好。', nickname:'昵称', optional:'选填',
+    nicknamePlaceholder:'怎么称呼你？', message:'想说的话', messagePlaceholder:'我是从这儿逛过来的……',
+    send:'寄出便签', sending:'正在寄出…', policy:'不用注册或填邮箱。审核通过后，昵称、留言和日期会公开。请别在便签里留联系方式。',
+    archiveLabel:'02 / 翻一翻', archiveTitle:'大家留下的便签', archiveList:'已公开的留言', opening:'正在打开留言簿…', empty:'这里还空着，第一张便签留给你。',
+    more:'看更早的便签', retry:'再试一次', story:'读读我的故事 ↗', guest:'路过的朋友',
+    sent:'收到啦。审核通过后，便签就会出现在这里。',
+    required:'先写点什么，再寄出吧。', tooLong:'便签最多写 600 字。',
+    slowDown:'刚刚收到了好几张便签，过几分钟再试试。',
+    invalid:'这张便签没能寄出，检查一下内容再试吧。',
+    unavailable:'暂时连不上留言簿，稍后可以再试。', notOpen:'留言簿还没开放收件。'
+  },
+  fr: {
+    skip:'Aller au contenu', language:'Langue', light:'Activer le thème clair', dark:'Activer le thème sombre',
+    kicker:'Le livre d’or', titleFirst:'De passage ?', titleSecond:'Laissez un mot.',
+    lead:'Comment avez-vous trouvé ce site ? Qu’est-ce qui vous a retenu ? Un simple bonjour fait aussi plaisir.',
+    composeLabel:'01 / Écrire', writeTitle:'Quelques mots suffisent.', nickname:'Pseudo', optional:'facultatif',
+    nicknamePlaceholder:'Comment vous appeler ?', message:'Votre petit mot', messagePlaceholder:'Je suis arrivé ici par…',
+    send:'Envoyer mon mot', sending:'Envoi en cours…', policy:'Pas de compte ni d’e-mail. Après validation, le pseudo, le message et la date seront visibles. Évitez de laisser vos coordonnées.',
+    archiveLabel:'02 / Lire', archiveTitle:'Les mots laissés ici', archiveList:'Messages publiés', opening:'Ouverture du livre d’or…', empty:'La page est encore blanche. À vous d’écrire le premier mot.',
+    more:'Lire les mots précédents', retry:'Réessayer', story:'Mon histoire ↗', guest:'De passage',
+    sent:'Bien reçu ! Votre mot apparaîtra ici après validation.',
+    required:'Écrivez quelques mots avant d’envoyer.', tooLong:'Le message est limité à 600 caractères.',
+    slowDown:'Plusieurs messages viennent d’arriver. Réessayez dans quelques minutes.',
+    invalid:'L’envoi n’a pas abouti. Vérifiez votre texte et réessayez.',
+    unavailable:'Le livre d’or n’est pas joignable. Réessayez plus tard.', notOpen:'Le livre d’or n’accepte pas encore de messages.'
+  },
+  es: {
+    skip:'Ir al contenido', language:'Idioma', light:'Cambiar al tema claro', dark:'Cambiar al tema oscuro',
+    kicker:'El libro de visitas', titleFirst:'¿De paso?', titleSecond:'Deja una nota.',
+    lead:'¿Cómo llegaste hasta aquí? ¿Qué te llamó la atención? También vale un simple hola.',
+    composeLabel:'01 / Escribir', writeTitle:'Bastan unas palabras.', nickname:'Apodo', optional:'opcional',
+    nicknamePlaceholder:'¿Cómo te llamo?', message:'Tu nota', messagePlaceholder:'Llegué hasta aquí desde…',
+    send:'Enviar mi nota', sending:'Enviando…', policy:'Sin cuenta ni correo. Si se aprueba, tu apodo, nota y fecha serán públicos. No dejes datos de contacto.',
+    archiveLabel:'02 / Leer', archiveTitle:'Las notas que quedan aquí', archiveList:'Notas publicadas', opening:'Abriendo el libro de visitas…', empty:'La página sigue en blanco. Puedes dejar la primera nota.',
+    more:'Ver notas anteriores', retry:'Volver a intentar', story:'Mi historia ↗', guest:'Alguien de paso',
+    sent:'¡Recibida! Tu nota aparecerá aquí una vez aprobada.',
+    required:'Escribe unas palabras antes de enviar.', tooLong:'La nota admite hasta 600 caracteres.',
+    slowDown:'Han llegado varias notas de golpe. Inténtalo en unos minutos.',
+    invalid:'No se pudo enviar la nota. Revisa el texto e inténtalo de nuevo.',
+    unavailable:'No se pudo conectar al libro de visitas. Inténtalo más tarde.', notOpen:'El libro de visitas aún no recibe notas.'
+  }
+};

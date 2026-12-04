@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little guestbook for the people passing through Jiake Zhu’s website.">
+  <meta name="color-scheme" content="dark light">
+  <title>Guestbook · Jiake ZHU</title>
+  <link rel="stylesheet" href="../assets/guestbook.css?v=1">
+  <script type="module" src="../assets/guestbook.js?v=1"></script>
+</head>
+<body class="gb-page">
+  <a href="#main" class="gb-skip" data-copy="skip">Skip to content</a>
+  <header class="gb-nav">
+    <a class="gb-home" href="../" data-language-link>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+      <span>Jiake ZHU</span>
+    </a>
+    <div class="gb-controls">
+      <div class="gb-languages" role="group" aria-label="Language" data-language-group>
+        <button type="button" data-note-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-note-lang="zh" lang="zh" aria-label="简体中文" aria-pressed="false">CN</button>
+        <button type="button" data-note-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button type="button" data-note-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="gb-theme" aria-label="Switch to light theme" data-note-theme>☀</button>
+    </div>
+  </header>
+
+  <main id="main" class="gb-main" tabindex="-1">
+    <section class="gb-hero" aria-labelledby="gb-title">
+      <p class="gb-eyebrow"><span class="gb-dot" aria-hidden="true"></span><span data-copy="kicker">The guestbook</span></p>
+      <h1 id="gb-title"><span data-copy="titleFirst">Passing through?</span><br><em data-copy="titleSecond">Leave a note.</em></h1>
+      <p class="gb-lead" data-copy="lead">Tell me how you found this place, what caught your eye, or just say hello.</p>
+      <svg class="gb-postmark" viewBox="0 0 208 150" fill="none" aria-hidden="true">
+        <circle cx="66" cy="76" r="54"/><circle cx="66" cy="76" r="46" stroke-dasharray="1 3"/>
+        <path d="M40 60h52v34H40zM40 62l26 17 26-17M40 94l17-17m18 0 17 17"/>
+        <path d="M112 54c28-15 47 15 85 0m-85 15c28-15 47 15 85 0m-85 15c28-15 47 15 85 0m-85 15c28-15 47 15 85 0"/>
+      </svg>
+    </section>
+
+    <div class="gb-layout">
+      <section class="gb-card gb-compose" id="write" aria-labelledby="gb-write-title">
+        <p class="gb-card-label" data-copy="composeLabel">01 / Write</p>
+        <h2 id="gb-write-title" data-copy="writeTitle">A few words will do.</h2>
+        <form id="gb-write-form" novalidate>
+          <fieldset id="gb-fields" disabled>
+            <label class="gb-field" for="gb-nickname">
+              <span><span data-copy="nickname">Nickname</span> <small data-copy="optional">optional</small></span>
+              <input id="gb-nickname" name="nickname" maxlength="32" autocomplete="nickname" dir="auto" data-placeholder="nicknamePlaceholder" placeholder="What should I call you?">
+            </label>
+            <div class="gb-trap" hidden>
+              <label for="gb-website">Leave this blank</label>
+              <input id="gb-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="gb-field" for="gb-message"><span data-copy="message">Your note</span>
+              <textarea id="gb-message" name="message" maxlength="600" required rows="5" dir="auto" aria-describedby="gb-count gb-policy" data-placeholder="messagePlaceholder" placeholder="I found my way here from…"></textarea>
+            </label>
+            <div class="gb-form-meta"><span id="gb-count">0 / 600</span></div>
+            <button class="gb-send" type="submit"><span data-submit-label data-copy="send">Send my note</span><span aria-hidden="true">↗</span></button>
+          </fieldset>
+          <p id="gb-policy" class="gb-policy" data-copy="policy">No account or email. If approved, your nickname, note and date go public. Please leave contact details out.</p>
+          <p class="gb-status" id="gb-form-status" role="status"></p>
+        </form>
+        <noscript><p class="gb-status">JavaScript is needed to send a note. <a href="../#hero">Back to my homepage</a>.</p></noscript>
+      </section>
+
+      <section class="gb-card gb-archive" aria-labelledby="gb-notes-title">
+        <div class="gb-archive-head">
+          <p class="gb-card-label" data-copy="archiveLabel">02 / Read</p>
+          <h2 id="gb-notes-title" data-copy="archiveTitle">Notes left here</h2>
+        </div>
+        <div class="gb-archive-state" id="gb-archive-state" role="status">
+          <span class="gb-mark" aria-hidden="true">✳</span>
+          <p id="gb-archive-text">Opening the guestbook…</p>
+        </div>
+        <ol class="gb-entries" id="gb-entries" aria-label="Published notes"></ol>
+        <button type="button" class="gb-quiet-button gb-load" id="gb-more" hidden data-copy="more">More notes</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="gb-footer"><span>Jiake ZHU <span aria-hidden="true">·</span> Always Day One.</span><a href="../story/" data-language-link data-copy="story">My story ↗</a></footer>
+</body>
+</html>
