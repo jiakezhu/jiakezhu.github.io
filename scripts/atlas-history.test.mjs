@@ -59,10 +59,27 @@ test('Taipei and New Taipei replace the region pin; Japan adds exactly the two c
     assert.equal(guide[label].image.kind,'reference');
     assert(!guide[label].personalImage);
   }
-  assert.match(homepage,/data-view="japan"/);
+  assert.match(homepage,/data-atlas-country-tags/);
+  assert.doesNotMatch(homepage,/data-view="japan"/);
   assert.equal((homepage.match(/17 countries/g)||[]).length,2);
   assert.match(homepage,/<strong>17<\/strong> <span class="il zh">个国家<\/span>/);
   assert.match(journey,/'JPN'/);
+  assert.match(guide.Kamakura.image.alt[0],/相模湾.*富士山/);
+  assert.match(guide.Kamakura.image.credit.url,/Shichirigahama/);
+});
+
+test('each visited country has a translated tag and at least one associated stop',()=>{
+  const places=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/places.json'),'utf8'));
+  const visited=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/visited.json'),'utf8'));
+  const points=Object.values(places).flatMap(region=>[...region.milestones,...region.cities]);
+  const codes=visited.map(country=>country.code);
+  assert.equal(visited.length,17);
+  assert.equal(new Set(codes).size,visited.length);
+  assert.deepEqual([...new Set(points.map(point=>point.country))].sort(),codes.sort());
+  for(const country of visited){assert(country.flag);assert.equal(country.names.length,4);}
+  for(const name of ['Taipei','New Taipei'])assert.equal(points.find(point=>point.label===name).country,'CHN');
+  const bundle=JSON.parse(fs.readFileSync(path.join(root,'assets/maps/atlas-data.js'),'utf8').replace('window.JIAKE_ATLAS_DATA=','').replace(/;\s*$/,''));
+  assert.deepEqual(bundle.visited,visited);
 });
 
 test('the historical snapshot keeps strict integrity with one explicit certificate privacy exception',()=>{

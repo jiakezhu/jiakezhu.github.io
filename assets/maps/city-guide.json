@@ -1743,37 +1743,37 @@
       "Kamakura"
     ],
     "intro": [
-      "镰仓一头是丘陵和寺院，一头是相模湾的海岸。高德院的大佛露天而坐，江之电则把街巷与海边连在一起。",
-      "Kamakura sits between wooded hills and the coast of Sagami Bay. The Great Buddha at Kōtoku-in sits in the open air, and the Enoden railway links the town to the shore.",
-      "Kamakura s’étend entre les collines boisées et la baie de Sagami. Le Grand Bouddha du Kōtoku-in siège à ciel ouvert ; le train Enoden relie les quartiers à la côte.",
-      "Kamakura se extiende entre colinas arboladas y la bahía de Sagami. El Gran Buda de Kōtoku-in se alza al aire libre, y el tren Enoden conecta el casco urbano con la costa."
+      "七里滨面朝相模湾。天晴的时候，隔着一片海就能望见富士山。江之电在海岸边穿过几个街区，海和山一会儿就从车窗外闪过去。",
+      "Shichirigahama looks out over Sagami Bay. On a clear day you can see Mount Fuji beyond the water; the Enoden runs close to the shore, with flashes of sea and mountain from the window.",
+      "La plage de Shichirigahama donne sur la baie de Sagami. Par temps clair, le mont Fuji se dessine au-delà de l’eau. Depuis l’Enoden qui longe la côte, on aperçoit la mer et la montagne par la fenêtre.",
+      "La playa de Shichirigahama se abre a la bahía de Sagami. En días despejados se ve el monte Fuji al otro lado del agua. El tren Enoden pasa cerca de la costa, con vistas fugaces al mar y a la montaña."
     ],
     "summary": [
-      "从山间寺院到海边，江之电串起镰仓的两面。",
-      "Hillside temples and the coast, linked by the Enoden railway.",
-      "Des temples sur les collines au littoral, à bord du train Enoden.",
-      "De los templos de la ladera a la costa en el tren Enoden."
+      "七里滨看海，晴天还能隔着相模湾望见富士山。",
+      "Sea, shore, and Mount Fuji on a clear day at Shichirigahama.",
+      "La mer à Shichirigahama, et le mont Fuji quand le ciel est dégagé.",
+      "El mar en Shichirigahama y el monte Fuji en días despejados."
     ],
     "highlights": [
       [
-        "镰仓大佛",
-        "江之电",
-        "相模湾海岸"
+        "七里滨",
+        "相模湾与富士山",
+        "江之电"
       ],
       [
-        "Great Buddha",
-        "Enoden railway",
-        "Sagami Bay coast"
+        "Shichirigahama Beach",
+        "Sagami Bay & Mount Fuji",
+        "Enoden railway"
       ],
       [
-        "Grand Bouddha",
-        "Train Enoden",
-        "Côte de la baie de Sagami"
+        "Plage de Shichirigahama",
+        "Baie de Sagami et mont Fuji",
+        "Train Enoden"
       ],
       [
-        "Gran Buda",
-        "Tren Enoden",
-        "Costa de la bahía de Sagami"
+        "Playa de Shichirigahama",
+        "Bahía de Sagami y monte Fuji",
+        "Tren Enoden"
       ]
     ],
     "country": [
@@ -1788,26 +1788,26 @@
     "image": {
       "src": "images/atlas/east-asia-kamakura.webp",
       "width": 1040,
-      "height": 691,
+      "height": 694,
       "alt": [
-        "镰仓高德院的露天青铜大佛",
-        "The outdoor bronze Great Buddha at Kōtoku-in in Kamakura",
-        "Le Grand Bouddha en bronze à ciel ouvert au Kōtoku-in, Kamakura",
-        "El Gran Buda de bronce al aire libre en Kōtoku-in, Kamakura"
+        "从镰仓七里滨远望相模湾海面和雪顶富士山",
+        "The waters of Sagami Bay and snow-capped Mount Fuji seen from Shichirigahama, Kamakura",
+        "La baie de Sagami et le mont Fuji enneigé vus de Shichirigahama à Kamakura",
+        "La bahía de Sagami y el monte Fuji nevado desde Shichirigahama, Kamakura"
       ],
       "kind": "reference",
       "credit": {
-        "author": "TAKA@P.P.R.S",
-        "url": "https://commons.wikimedia.org/wiki/File:The_Great_Buddha_of_Kamakura,_Kanagawa_Prefecture;_May_2011_(06).jpg",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        "author": "663highland",
+        "url": "https://commons.wikimedia.org/wiki/File:230128_At_Shichirigahama_Kamakura_Kanagawa_pref_Japan01s3.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
-      "position": "50% 37%",
+      "position": "50% 51%",
       "caption": [
-        "高德院的镰仓大佛",
-        "The Great Buddha at Kōtoku-in",
-        "Le Grand Bouddha du Kōtoku-in",
-        "El Gran Buda de Kōtoku-in"
+        "从七里滨望过相模湾，远处是富士山",
+        "Mount Fuji across Sagami Bay, from Shichirigahama",
+        "Le mont Fuji au-delà de la baie de Sagami, vu de Shichirigahama",
+        "El monte Fuji al otro lado de la bahía de Sagami, visto desde Shichirigahama"
       ]
     }
   },
