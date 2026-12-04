@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Language House</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1" gradientTransform="rotate(15 .5 .5)">
+      <stop stop-color="#F6F0FF"/><stop offset="1" stop-color="#DDD0F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#tile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="28" fill="none" stroke="#59457D" stroke-opacity=".15"/>
+  <path fill="#382857" d="M27 63a8 8 0 0 1 2.8-6.1l27.1-23.5a10.8 10.8 0 0 1 14.2 0l27.1 23.5A8 8 0 0 1 101 63v30a9 9 0 0 1-9 9H36a9 9 0 0 1-9-9z"/>
+  <path fill="#614588" d="m64 30.7 34.2 26.2A8 8 0 0 1 101 63v30a9 9 0 0 1-9 9H64z"/>
+  <path d="M48 53 64 39l16 14" fill="none" stroke="#CDB7F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="67.5" r="4.5" fill="#FFD089"/>
+  <circle cx="44" cy="86.5" r="4.5" fill="#C7AEFA"/>
+  <path d="M57 67.5h27M57 86.5h21" fill="none" stroke="#F7F0FF" stroke-width="7" stroke-linecap="round"/>
+</svg>

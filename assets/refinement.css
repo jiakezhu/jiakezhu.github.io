@@ -224,6 +224,32 @@ html[lang="zh"] .s-title { font-size:clamp(2.1rem,3vw,2.8rem); line-height:1.4; 
 .orbit-ring { position:absolute; width:230px; height:230px; border:1px solid #718c474d; border-radius:50%; left:calc(50% - 115px); top:15px; }
 .orbit-ring-two { width:350px; height:140px; left:calc(50% - 175px); top:59px; transform:rotate(-23deg); }
 .orbit-dot { position:absolute; width:18px; height:18px; border-radius:50%; background:#789749; top:68px; left:calc(50% - 120px); box-shadow:0 0 0 7px #718c4715; }
+.cover-language-house { background:#e7dff1; color:#4b3867; }
+.cover-lessonfold { background:#e1ead9; color:#325649; }
+.cover-teaching .cover-icon { top:75px; right:42px; transform:rotate(7deg); }
+.cover-lessonfold .cover-icon { transform:rotate(-7deg); }
+.cover-teaching-type { position:absolute; z-index:1; top:79px; left:30px; max-width:calc(100% - 190px); font:650 clamp(1.5rem,3.28vw,2.73rem)/1.05 var(--sans); letter-spacing:-.05em; }
+.cover-teaching-type em { font-style:normal; opacity:.65; }
+.cover-teaching-lines { position:absolute; width:156px; height:132px; right:23px; top:70px; transform:rotate(12deg); color:inherit; }
+.cover-teaching-lines::before,.cover-teaching-lines::after { content:''; position:absolute; inset:0; border:1px solid currentColor; border-radius:13px; opacity:.22; }
+.cover-teaching-lines::after { transform:translate(10px,12px); }
+.cover-lessonfold .cover-teaching-lines { transform:rotate(-16deg); }
+.cover-lessonfold .cover-teaching-lines::after { transform:translate(-9px,13px); }
+#projects [id^="project-"] { scroll-margin-top:calc(var(--nav-height) + 20px); }
+.portfolio-more { margin-top:23px; text-align:center; }
+.portfolio-more a { display:inline-flex; align-items:center; gap:8px; min-height:36px; color:var(--muted); text-decoration:none; font:600 .78rem/1.5 var(--sans); }
+.portfolio-more a:hover { color:var(--gold); }
+.portfolio-more a:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+@media(max-width:1000px) {
+  .cover-teaching .cover-icon { width:92px; height:92px; right:25px; top:92px; border-radius:20px; }
+  .cover-teaching-type { max-width:calc(100% - 139px); left:22px; top:86px; }
+  .cover-teaching-lines { width:113px; height:101px; right:15px; top:90px; }
+}
+@media(max-width:380px) {
+  .cover-teaching .cover-icon { width:78px; height:78px; top:104px; right:19px; border-radius:17px; }
+  .cover-teaching-type { max-width:calc(100% - 113px); }
+  .cover-teaching-lines { width:94px; height:92px; top:98px; }
+}
 .proj-row[data-group="agents"]:last-child { grid-column:1/-1; }
 /* Secondary sections use the same rules and a softer scale. */
 .honors-grid { gap:60px; }

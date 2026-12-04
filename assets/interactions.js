@@ -2,10 +2,10 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const words = {
-    zh:{all:'全部作品',products:'AI 产品',agents:'Agent & 自动化',more:'展开介绍 ↓',less:'收起介绍 ↑',accounts:'已推进客户',award:'腾讯 Hackathon · 营销拓客赛道第一名'},
-    en:{all:'All work',products:'AI products',agents:'Agents & automation',more:'Read more ↓',less:'Show less ↑',accounts:'Accounts progressed',award:'Tencent Hackathon · 1st in Marketing & Acquisition'},
-    fr:{all:'Tous les projets',products:'Produits IA',agents:'Agents & automatisations',more:'En savoir plus ↓',less:'Réduire ↑',accounts:'Comptes accompagnés',award:'Tencent Hackathon · 1er en marketing & acquisition'},
-    es:{all:'Todos',products:'Productos IA',agents:'Agentes y automatización',more:'Leer más ↓',less:'Leer menos ↑',accounts:'Clientes impulsados',award:'Tencent Hackathon · 1.º en marketing y captación'}
+    zh:{all:'全部作品',products:'AI 产品',teaching:'教学与教务',more:'展开介绍 ↓',less:'收起介绍 ↑',accounts:'已推进客户',award:'腾讯 Hackathon · 营销拓客赛道第一名'},
+    en:{all:'All work',products:'AI products',teaching:'Teaching tools',more:'Read more ↓',less:'Show less ↑',accounts:'Accounts progressed',award:'Tencent Hackathon · 1st in Marketing & Acquisition'},
+    fr:{all:'Tous les projets',products:'Produits IA',teaching:'Outils pédagogiques',more:'En savoir plus ↓',less:'Réduire ↑',accounts:'Comptes accompagnés',award:'Tencent Hackathon · 1er en marketing & acquisition'},
+    es:{all:'Todos',products:'Productos IA',teaching:'Herramientas docentes',more:'Leer más ↓',less:'Leer menos ↑',accounts:'Clientes impulsados',award:'Tencent Hackathon · 1.º en marketing y captación'}
   };
   const progress = document.createElement('div');
   progress.className = 'scroll-progress'; progress.setAttribute('aria-hidden','true'); document.body.prepend(progress);
@@ -24,14 +24,13 @@
   // Filter and expand portfolio cards while keeping all original descriptions.
   const container=document.querySelector('.proj-rows');
   const rows=[...container.querySelectorAll('.proj-row')];
-  const headers=[...container.querySelectorAll('.proj-group-head')];
   let group='products';
   [...container.children].forEach(el=>{
-    if(el.classList.contains('proj-group-head'))group=headers.indexOf(el)===0?'products':'agents';
+    if(el.dataset.projectGroup)group=el.dataset.projectGroup;
     el.dataset.group=group;
   });
   const controls=document.createElement('div');controls.className='project-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label','作品分类 / Project categories');
-  ['all','products','agents'].forEach(value=>{
+  ['all','products','teaching'].forEach(value=>{
     const button=document.createElement('button');button.type='button';button.className='project-filter';button.dataset.projectFilter=value;button.setAttribute('aria-pressed',String(value==='all'));
     button.addEventListener('click',()=>{
       controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
