@@ -1,19 +1,129 @@
 [
-  {"code":"CHN","flag":"🇨🇳","names":["中国","China","Chine","China"]},
-  {"code":"JPN","flag":"🇯🇵","names":["日本","Japan","Japon","Japón"]},
-  {"code":"FRA","flag":"🇫🇷","names":["法国","France","France","Francia"]},
-  {"code":"FIN","flag":"🇫🇮","names":["芬兰","Finland","Finlande","Finlandia"]},
-  {"code":"DEU","flag":"🇩🇪","names":["德国","Germany","Allemagne","Alemania"]},
-  {"code":"NLD","flag":"🇳🇱","names":["荷兰","Netherlands","Pays-Bas","Países Bajos"]},
-  {"code":"BEL","flag":"🇧🇪","names":["比利时","Belgium","Belgique","Bélgica"]},
-  {"code":"AUT","flag":"🇦🇹","names":["奥地利","Austria","Autriche","Austria"]},
-  {"code":"CZE","flag":"🇨🇿","names":["捷克","Czechia","Tchéquie","Chequia"]},
-  {"code":"SVK","flag":"🇸🇰","names":["斯洛伐克","Slovakia","Slovaquie","Eslovaquia"]},
-  {"code":"HUN","flag":"🇭🇺","names":["匈牙利","Hungary","Hongrie","Hungría"]},
-  {"code":"ESP","flag":"🇪🇸","names":["西班牙","Spain","Espagne","España"]},
-  {"code":"ITA","flag":"🇮🇹","names":["意大利","Italy","Italie","Italia"]},
-  {"code":"CHE","flag":"🇨🇭","names":["瑞士","Switzerland","Suisse","Suiza"]},
-  {"code":"NOR","flag":"🇳🇴","names":["挪威","Norway","Norvège","Noruega"]},
-  {"code":"VAT","flag":"🇻🇦","names":["梵蒂冈","Vatican City","Vatican","Ciudad del Vaticano"]},
-  {"code":"LUX","flag":"🇱🇺","names":["卢森堡","Luxembourg","Luxembourg","Luxemburgo"]}
+  {
+    "id": "east-asia",
+    "names": ["东亚","East Asia","Asie de l’Est","Asia oriental"],
+    "groups": [
+      {
+        "id": "east-asia",
+        "names": null,
+        "countries": [
+          {
+            "code": "CHN",
+            "flag": "🇨🇳",
+            "names": ["中国","China","Chine","China"]
+          },
+          {
+            "code": "JPN",
+            "flag": "🇯🇵",
+            "names": ["日本","Japan","Japon","Japón"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "europe",
+    "names": ["欧洲","Europe","Europe","Europa"],
+    "groups": [
+      {
+        "id": "west",
+        "names": ["西欧","Western Europe","Europe de l’Ouest","Europa occidental"],
+        "countries": [
+          {
+            "code": "FRA",
+            "flag": "🇫🇷",
+            "names": ["法国","France","France","Francia"]
+          },
+          {
+            "code": "BEL",
+            "flag": "🇧🇪",
+            "names": ["比利时","Belgium","Belgique","Bélgica"]
+          },
+          {
+            "code": "NLD",
+            "flag": "🇳🇱",
+            "names": ["荷兰","Netherlands","Pays-Bas","Países Bajos"]
+          },
+          {
+            "code": "LUX",
+            "flag": "🇱🇺",
+            "names": ["卢森堡","Luxembourg","Luxembourg","Luxemburgo"]
+          }
+        ]
+      },
+      {
+        "id": "central",
+        "names": ["中欧","Central Europe","Europe centrale","Europa central"],
+        "countries": [
+          {
+            "code": "DEU",
+            "flag": "🇩🇪",
+            "names": ["德国","Germany","Allemagne","Alemania"]
+          },
+          {
+            "code": "AUT",
+            "flag": "🇦🇹",
+            "names": ["奥地利","Austria","Autriche","Austria"]
+          },
+          {
+            "code": "CHE",
+            "flag": "🇨🇭",
+            "names": ["瑞士","Switzerland","Suisse","Suiza"]
+          },
+          {
+            "code": "CZE",
+            "flag": "🇨🇿",
+            "names": ["捷克","Czechia","Tchéquie","Chequia"]
+          },
+          {
+            "code": "SVK",
+            "flag": "🇸🇰",
+            "names": ["斯洛伐克","Slovakia","Slovaquie","Eslovaquia"]
+          },
+          {
+            "code": "HUN",
+            "flag": "🇭🇺",
+            "names": ["匈牙利","Hungary","Hongrie","Hungría"]
+          }
+        ]
+      },
+      {
+        "id": "north",
+        "names": ["北欧","Northern Europe","Europe du Nord","Europa del Norte"],
+        "countries": [
+          {
+            "code": "FIN",
+            "flag": "🇫🇮",
+            "names": ["芬兰","Finland","Finlande","Finlandia"]
+          },
+          {
+            "code": "NOR",
+            "flag": "🇳🇴",
+            "names": ["挪威","Norway","Norvège","Noruega"]
+          }
+        ]
+      },
+      {
+        "id": "south",
+        "names": ["南欧","Southern Europe","Europe du Sud","Europa del Sur"],
+        "countries": [
+          {
+            "code": "ESP",
+            "flag": "🇪🇸",
+            "names": ["西班牙","Spain","Espagne","España"]
+          },
+          {
+            "code": "ITA",
+            "flag": "🇮🇹",
+            "names": ["意大利","Italy","Italie","Italia"]
+          },
+          {
+            "code": "VAT",
+            "flag": "🇻🇦",
+            "names": ["梵蒂冈","Vatican City","Vatican","Ciudad del Vaticano"]
+          }
+        ]
+      }
+    ]
+  }
 ]

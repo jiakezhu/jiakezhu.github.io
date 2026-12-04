@@ -584,5 +584,5 @@ These are reference photographs, resized and converted to WebP without color cha
 |---|---|---|---|---|
 | Taipei | `images/atlas/east-asia-taipei.webp` | Mliu92 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_of_Taipei,_centered_on_101,_from_Xiangshan.jpg) |
 | New Taipei | `images/atlas/east-asia-new-taipei.webp` | Artemas Liu | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Sunset_over_Tamsui,_New_Taipei_20170222.jpg) |
-| Tokyo | `images/atlas/east-asia-tokyo.webp` | Dick Thomas Johnson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_2013.jpg) |
+| Tokyo · Tokyo Tower from Roppongi | `images/atlas/east-asia-tokyo.webp` | Prcmise | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_from_Roppingi_Hills_Mori_tower_to_Tokyo_tower.jpg) |
 | Kamakura · Shichirigahama and Mount Fuji | `images/atlas/east-asia-kamakura.webp` | 663highland | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:230128_At_Shichirigahama_Kamakura_Kanagawa_pref_Japan01s3.jpg) |

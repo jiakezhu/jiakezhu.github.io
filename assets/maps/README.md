@@ -16,7 +16,7 @@ japan-50m.geojson 从 [Natural Earth 1:50m Admin 0](https://github.com/nvkelso/n
 
 `places.json` 保留原有城市与学习节点（包括此前确认的佛山、惠州、深圳、广州、东莞、圣米歇尔山）。台湾地区点细化为台北和新北，新增日本的东京与镰仓。仅记录已确认的城市，不添加旅行日期、顺序或未确认的景点。新点用近似市中心坐标；「新补足迹」可单独定位相邻的台北和新北，日本视图聚焦东京与镰仓。
 
-`visited.json` 是 17 个国家标签的来源；地点的 country 字段用于地图筛选，与卡片上的城市及地区文案独立。世界、欧洲保留为概览，点国家标签只显示该国已记录的足迹，不把城市之间连成未经确认的旅行路线。
+`visited.json` 是 17 个国家标签和地区分类的来源；地点的 country 字段用于地图筛选，与卡片上的城市及地区文案独立。总览显示东亚和欧洲，欧洲按西欧、中欧、北欧、南欧分组。点地区或国家只筛选已记录的足迹，不代表旅行顺序。
 
 - Coordinate sources: https://www.wikidata.org/wiki/Q34412 , https://www.wikidata.org/wiki/Q59173 , https://www.wikidata.org/wiki/Q15174 , https://www.wikidata.org/wiki/Q16572 , https://www.wikidata.org/wiki/Q59218 , https://www.wikidata.org/wiki/Q22502 , https://www.wikidata.org/wiki/Q20883
 

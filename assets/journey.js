@@ -3,17 +3,15 @@
   if(!section) return;
   const baseURL=new URL('.',document.currentScript.src);
   const container=document.getElementById('journey-atlas');
-  const countryPicker=section.querySelector('.atlas-country-picker');
   const countryTags=section.querySelector('[data-atlas-country-tags]');
-  const countrySelection=section.querySelector('[data-atlas-country-selection]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const views={
     world:{bounds:[[-27,-30],[73,155]],maxZoom:2.5,study:true},
+    'east-asia':{bounds:[[19,98],[44,147]],maxZoom:5,study:true},
     europe:{bounds:[[38,-9],[71,29]],maxZoom:5},
     CHN:{bounds:[[20,99],[42,126]],maxZoom:5,study:true},
     JPN:{bounds:[[35.12,139.4],[35.88,139.94]],maxZoom:8,named:true}
   };
-  countryPicker.open=matchMedia('(min-width: 701px)').matches;
   const japanTitles={zh:'日本 / 东京与镰仓',en:'JAPAN / TOKYO & KAMAKURA',fr:'JAPON / TOKYO ET KAMAKURA',es:'JAPÓN / TOKIO Y KAMAKURA'};
   const copy={
     zh:{world:'世界 / 继续探索',china:'中国 / 从海边出发',europe:'欧洲 / 巴黎之外',place:'旅途中的一站',note:'在这里留下过足迹。地图记录我去过的地方；求学路线单独连接，不推断旅行先后。',story:'读读路上的故事 ↗',loading:'正在展开地图…',error:'地图暂时未能加载。下方仍可选择地点，阅读足迹。',map:'可交互的个人旅行地图'},
@@ -33,7 +31,7 @@
   };
   let map,geometry,provinces,pinLayer,routeLayer,gridLayer,data,ready,view='world',selected='Xianxiang · Ningbo',photoVariant='place';
   const pins=new Map();
-  let countries=new Map();
+  const countries=new Map(),regions=new Map(),groupLabels=new Map();
   const language=()=>['zh','en','fr','es'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
   const localIndex=()=>['zh','en','fr','es'].indexOf(language());
   const palette=()=>{const s=getComputedStyle(document.documentElement);return Object.fromEntries(['bg','surface','text','muted','gold','sage','coral'].map(k=>[k,s.getPropertyValue('--'+k).trim()]));};
@@ -44,7 +42,7 @@
     return point.label;
   }
   function allPoints(){return data?Object.entries(data.places).flatMap(([region,p])=>[...p.milestones.map(point=>({...point,region,milestone:true})),...p.cities.map(point=>({...point,region}))]):Object.keys(stories).map(label=>({label}));}
-  const inView=point=>view==='world'||(view==='europe'?point.region==='europe':point.country===view);
+  const inView=point=>view==='world'||view===point.country||view===countries.get(point.country)?.region;
   const currentImage=guide=>photoVariant==='personal'&&guide?.personalImage?guide.personalImage:guide?.image;
   const personalPreviews={
     'Xianxiang · Ningbo':['在父亲的货车上长大，走出去的愿望从这里开始。','My father’s truck, and the first wish to see beyond home.','Le camion de mon père et mes premières envies de départ.','El camión de mi padre y las primeras ganas de salir.'],
@@ -120,16 +118,18 @@
     section.querySelectorAll('[data-atlas-stop]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.atlasStop===selected)));
   }
   function updateLabels(){
-    const t=copy[language()],country=countries.get(view);
-    section.querySelector('[data-atlas-title]').textContent=view==='JPN'?japanTitles[language()]:view==='CHN'?t.china:country?.names[localIndex()]||t[view];
+    const t=copy[language()],country=countries.get(view),region=country?.region||(regions.has(view)?view:null),i=localIndex();
+    section.querySelector('[data-atlas-title]').textContent=view==='JPN'?japanTitles[language()]:view==='CHN'?t.china:country?.names[i]||t[view]||regions.get(view)?.names[i];
     container.setAttribute('aria-label',t.map);
-    countrySelection.textContent=country?.names[localIndex()]||'';
-    countrySelection.hidden=!country;
+    countryTags.classList.toggle('is-filtered',Boolean(region));
+    countryTags.querySelectorAll('[data-atlas-region]').forEach(panel=>{panel.hidden=Boolean(region&&panel.dataset.atlasRegion!==region);});
+    countryTags.querySelectorAll('[data-atlas-region-name]').forEach(el=>{el.textContent=regions.get(el.dataset.atlasRegionName).names[i];});
+    countryTags.querySelectorAll('[data-atlas-group-name]').forEach(el=>{el.textContent=groupLabels.get(el.dataset.atlasGroupName)[i];});
     section.querySelectorAll('button[data-view]').forEach(button=>{
-      const active=button.dataset.view===view;
+      const active=button.dataset.view===view||Boolean(country&&button.dataset.view===country.region);
       button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
       const name=button.querySelector('[data-atlas-country-name]');
-      if(name)name.textContent=countries.get(button.dataset.view)?.names[localIndex()]||'';
+      if(name)name.textContent=countries.get(button.dataset.view)?.names[i]||'';
     });
     pins.forEach(({point,pin})=>{pin.setTooltipContent(placeName(point));const element=pin.getElement();element?.setAttribute('aria-label',placeName(point));element?.setAttribute('title',placeName(point));});
     section.querySelectorAll('[data-atlas-index] [data-atlas-stop]').forEach(b=>{const point=allPoints().find(p=>p.label===b.dataset.atlasStop);if(point)b.textContent=placeName(point);});
@@ -138,7 +138,7 @@
   }
   function loadData(){
     if(window.JIAKE_ATLAS_DATA)return Promise.resolve(window.JIAKE_ATLAS_DATA);
-    return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('maps/atlas-data.js?v=9',baseURL).href;script.async=true;script.onload=()=>window.JIAKE_ATLAS_DATA?resolve(window.JIAKE_ATLAS_DATA):reject(new Error('Atlas data missing'));script.onerror=()=>reject(new Error('Atlas data unavailable'));document.head.append(script);});
+    return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('maps/atlas-data.js?v=10',baseURL).href;script.async=true;script.onload=()=>window.JIAKE_ATLAS_DATA?resolve(window.JIAKE_ATLAS_DATA):reject(new Error('Atlas data missing'));script.onerror=()=>reject(new Error('Atlas data unavailable'));document.head.append(script);});
   }
   function styleCountry(feature){const p=palette(),seen=countries.has(feature.properties.iso)||feature.properties.iso==='TWN';return {color:seen?p.sage:p.muted,weight:seen?1.1:.55,opacity:seen?.85:.3,fillColor:seen?p.sage:p.muted,fillOpacity:seen?.3:.07};}
   function styleProvince(){return {color:palette().sage,weight:.7,opacity:.35,fillOpacity:0};}
@@ -169,17 +169,43 @@
     }
     pins.get(selected)?.pin.getElement()?.classList.add('is-selected');
   }
+  function buildDirectory(){
+    if(countryTags.children.length)return;
+    for(const region of data.regions){
+      regions.set(region.id,region);
+      const panel=document.createElement('section'),heading=document.createElement('h3'),title=document.createElement('span'),total=document.createElement('span'),groups=document.createElement('div');
+      panel.className='atlas-country-region';panel.dataset.atlasRegion=region.id;
+      heading.className='atlas-region-heading';title.dataset.atlasRegionName=region.id;
+      total.className='atlas-region-count';total.textContent=region.groups.reduce((n,group)=>n+group.countries.length,0);total.setAttribute('aria-hidden','true');
+      heading.append(title,total);groups.className='atlas-country-subgroups';
+      for(const group of region.groups){
+        const area=document.createElement('div'),tags=document.createElement('div');
+        area.className='atlas-country-subgroup';tags.className='atlas-country-tags';
+        if(group.names){
+          const label=document.createElement('h4'),key=region.id+'-'+group.id;
+          groupLabels.set(key,group.names);label.dataset.atlasGroupName=key;
+          label.className='atlas-subgroup-heading';area.append(label);
+        }
+        for(const country of group.countries){
+          countries.set(country.code,{...country,region:region.id});
+          const button=document.createElement('button'),flag=document.createElement('span'),name=document.createElement('span');
+          button.type='button';button.dataset.view=country.code;button.className='atlas-country-tag';
+          flag.textContent=country.flag;flag.setAttribute('aria-hidden','true');
+          name.dataset.atlasCountryName='';button.append(flag,name);tags.append(button);
+        }
+        area.append(tags);groups.append(area);
+      }
+      panel.append(heading,groups);countryTags.append(panel);
+    }
+    section.querySelector('[data-atlas-country-count]').textContent=countries.size;
+    section.querySelector('[data-atlas-stop-count]').textContent=allPoints().length;
+    countryTags.hidden=false;
+  }
   async function init(){
     if(map)return map;if(ready)return ready;
     ready=(async()=>{try{
       data=await loadData();
-      countries=new Map(data.visited.map(country=>[country.code,country]));
-      if(!countryTags.children.length)for(const country of countries.values()){
-        const button=document.createElement('button'),flag=document.createElement('span'),name=document.createElement('span');
-        button.type='button';button.dataset.view=country.code;button.className='atlas-country-tag';
-        flag.textContent=country.flag;flag.setAttribute('aria-hidden','true');
-        name.dataset.atlasCountryName='';button.append(flag,name);countryTags.append(button);
-      }
+      buildDirectory();
       const index=section.querySelector('[data-atlas-index]');if(!index.children.length)allPoints().forEach(point=>{const b=document.createElement('button');b.type='button';b.dataset.atlasStop=point.label;b.textContent=placeName(point);b.setAttribute('aria-pressed',String(point.label===selected));index.append(b);});
       updateLabels();if(!window.L)throw new Error('Map library unavailable');
       map=L.map(container,{zoomControl:false,scrollWheelZoom:false,minZoom:1,maxZoom:9,zoomSnap:.25,worldCopyJump:true}).setView([33,55],2);
@@ -199,7 +225,7 @@
   }
   async function switchView(next){
     await init();
-    if(!['world','europe'].includes(next)&&!countries.has(next))return;
+    if(next!=='world'&&!regions.has(next)&&!countries.has(next))return;
     view=next;
     const eligible=allPoints().filter(inView);
     if(eligible.length&&!eligible.some(point=>point.label===selected)){
@@ -215,8 +241,6 @@
     if(filter){
       switchView(filter.dataset.view).then(()=>{
         if(filter.closest('[data-atlas-country-tags]')&&innerWidth<=700){
-          countryPicker.open=false;
-          countryPicker.querySelector('summary').focus({preventScroll:true});
           section.querySelector('.atlas-explorer').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
         }
       });

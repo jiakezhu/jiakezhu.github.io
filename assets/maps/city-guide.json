@@ -1667,37 +1667,37 @@
       "Tokio"
     ],
     "intro": [
-      "东京不像只有一个中心。新宿的高楼、浅草的寺院街区、涩谷的路口，各有各的节奏；坐几站电车，眼前就换了一种东京。",
-      "Tokyo doesn’t feel like a city with just one centre. Shinjuku’s high-rises, Asakusa’s temple streets and Shibuya’s crossing are different worlds, only a few train stops apart.",
-      "Tokyo ne donne pas l’impression d’avoir un seul centre. Les tours de Shinjuku, les ruelles autour du temple d’Asakusa et le carrefour de Shibuya changent de décor en quelques stations.",
-      "Tokio no parece tener un solo centro. Los rascacielos de Shinjuku, las calles del templo de Asakusa y el cruce de Shibuya son mundos distintos, separados por unas pocas paradas de tren."
+      "从六本木望过去，东京塔在暮色里亮起橙红色的灯。塔下不远就是芝公园和增上寺，树荫和旧寺的屋檐，和铁塔只隔着几条街。",
+      "Seen from Roppongi at dusk, Tokyo Tower lights up orange-red above the city. Down below, Shiba Park and Zōjōji Temple are a short walk from the tower.",
+      "Au crépuscule, la tour de Tokyo s’allume en rouge orangé au-dessus de la ville, vue de Roppongi. À quelques rues de son pied se trouvent le parc Shiba et le temple Zōjōji.",
+      "Vista desde Roppongi al anochecer, la Torre de Tokio se enciende de rojo anaranjado sobre la ciudad. A pocas calles de su base están el parque Shiba y el templo Zōjōji."
     ],
     "summary": [
-      "在新宿、浅草和涩谷之间，几站电车就是几种东京。",
-      "Shinjuku, Asakusa and Shibuya: different Tokyos a few stops apart.",
-      "De Shinjuku à Asakusa et Shibuya, plusieurs visages de Tokyo à quelques stations.",
-      "Shinjuku, Asakusa y Shibuya: distintos Tokios a pocas paradas de distancia."
+      "六本木的暮色里，东京塔亮起橙红色的灯。",
+      "Tokyo Tower lights up orange-red above the city at dusk.",
+      "La tour de Tokyo s’allume en rouge orangé au crépuscule.",
+      "La Torre de Tokio se enciende de rojo anaranjado al anochecer."
     ],
     "highlights": [
       [
-        "新宿天际线",
-        "浅草",
-        "涩谷"
+        "东京塔",
+        "芝公园",
+        "增上寺"
       ],
       [
-        "Shinjuku skyline",
-        "Asakusa",
-        "Shibuya"
+        "Tokyo Tower",
+        "Shiba Park",
+        "Zōjōji Temple"
       ],
       [
-        "Tours de Shinjuku",
-        "Asakusa",
-        "Shibuya"
+        "Tour de Tokyo",
+        "Parc Shiba",
+        "Temple Zōjōji"
       ],
       [
-        "Horizonte de Shinjuku",
-        "Asakusa",
-        "Shibuya"
+        "Torre de Tokio",
+        "Parque Shiba",
+        "Templo Zōjōji"
       ]
     ],
     "country": [
@@ -1707,31 +1707,31 @@
       "Japón"
     ],
     "source": {
-      "url": "https://www.gotokyo.org/en/destinations/index.html"
+      "url": "https://www.gotokyo.org/en/destinations/southern-tokyo/tokyo-tower-and-around/index.html"
     },
     "image": {
       "src": "images/atlas/east-asia-tokyo.webp",
-      "width": 1040,
-      "height": 780,
-      "alt": [
-        "傍晚的新宿天际线",
-        "Shinjuku skyline at dusk",
-        "Les tours de Shinjuku au crépuscule",
-        "El horizonte de Shinjuku al atardecer"
-      ],
+      "width": 1120,
+      "height": 630,
       "kind": "reference",
+      "position": "42% 50%",
+      "alt": [
+        "从六本木看暮色中点亮的东京塔",
+        "Tokyo Tower lit up at dusk, seen from Roppongi",
+        "La tour de Tokyo illuminée au crépuscule, vue de Roppongi",
+        "La Torre de Tokio iluminada al anochecer desde Roppongi"
+      ],
       "credit": {
-        "author": "Dick Thomas Johnson",
-        "url": "https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_2013.jpg",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        "author": "Prcmise",
+        "url": "https://commons.wikimedia.org/wiki/File:View_from_Roppingi_Hills_Mori_tower_to_Tokyo_tower.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
-      "position": "50% 56%",
       "caption": [
-        "新宿入夜前",
-        "Shinjuku just before dark",
-        "Shinjuku à la tombée de la nuit",
-        "Shinjuku antes de anochecer"
+        "六本木望向东京塔",
+        "Tokyo Tower, as seen from Roppongi",
+        "La tour de Tokyo vue de Roppongi",
+        "La Torre de Tokio desde Roppongi"
       ]
     }
   },

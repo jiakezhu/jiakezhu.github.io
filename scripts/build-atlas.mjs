@@ -3,16 +3,21 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,'assets/maps',name),'utf8'));
-const data={countries:read('countries.geojson'),provinces:read('china-provinces.geojson'),places:read('places.json'),guide:read('city-guide.json'),visited:read('visited.json')};
+const data={countries:read('countries.geojson'),provinces:read('china-provinces.geojson'),places:read('places.json'),guide:read('city-guide.json'),regions:read('visited.json')};
 // Japan's two nearby pins share a closer view; keep its coast legible without a tile service.
 const japan=read('japan-50m.geojson'),japanIndex=data.countries.features.findIndex(feature=>feature.properties.iso==='JPN');
 if(japanIndex<0||japan.properties?.iso!=='JPN'||japan.geometry?.type!=='MultiPolygon')throw new Error('Missing detailed Japan coastline');
 data.countries.features[japanIndex]=japan;
-const countryCodes=new Set(data.visited.map(country=>country.code));
+const translated=value=>Array.isArray(value)&&value.length===4&&value.every(text=>typeof text==='string'&&text.trim());
+if(data.regions.map(region=>region.id).join(',')!=='east-asia,europe'||
+   data.regions.some(region=>!translated(region.names)||!region.groups.length||
+     region.groups.some(group=>!(group.names===null||translated(group.names))||!group.countries.length)))throw new Error('Incomplete travel region directory');
+const countries=data.regions.flatMap(region=>region.groups.flatMap(group=>group.countries));
+const countryCodes=new Set(countries.map(country=>country.code));
 const counted=new Set(Object.values(data.places).flatMap(region=>[...region.milestones,...region.cities]).map(point=>point.country));
-if(countryCodes.size!==data.visited.length||counted.size!==countryCodes.size||
-   data.visited.some(country=>!/^[A-Z]{3}$/.test(country.code)||!counted.has(country.code)||
-     !country.flag||country.names?.length!==4||country.names.some(name=>!name.trim())))throw new Error('Visited country tags must match the map stops');
+if(countryCodes.size!==countries.length||counted.size!==countryCodes.size||
+   countries.some(country=>!/^[A-Z]{3}$/.test(country.code)||!counted.has(country.code)||
+     !country.flag||!translated(country.names)))throw new Error('Visited country tags must match the map stops');
 for(const region of Object.values(data.places)) for(const point of [...region.milestones,...region.cities]) {
   const guide=data.guide[point.label];
   if(!guide||['names','intro','summary'].some(key=>!Array.isArray(guide[key])||guide[key].length!==4||guide[key].some(text=>typeof text!=='string'||!text.trim()))||!guide.source?.url?.startsWith('https://')) throw new Error(`Incomplete city guide: ${point.label}`);
