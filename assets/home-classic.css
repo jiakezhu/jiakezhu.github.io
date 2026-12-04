@@ -6,6 +6,7 @@
 #nav .nav-logo { flex-shrink:0; font-size:1rem; }
 #nav .nav-center { flex:1; min-width:0; width:auto; justify-content:center; gap:0; }
 #nav .nav-link { font-size:.78rem; padding:7px 7px; letter-spacing:.015em; flex-shrink:0; }
+#nav .nav-guestbook-link { color:var(--gold); font-weight:800; }
 html[lang="zh"] #nav .nav-center { gap:clamp(8px,1.2vw,18px); }
 html[lang="zh"] #nav .nav-link { font-size:.82rem; padding:8px 10px; letter-spacing:.04em; }
 #nav .lang-switcher { margin:0; flex-shrink:0; gap:0; }
@@ -59,12 +60,14 @@ html[lang="zh"] .story-invitation h2 { font-family:'Songti SC','STSong',serif; f
   #experience>.experience-heading>a { position:static; margin-left:12px; font-size:.62rem!important; }
   #experience>.experience-heading .s-label { margin:0; }
 }
-@media(min-width:851px) and (max-width:1000px) {
-  #nav,#nav.scrolled { padding-inline:16px; gap:6px; }
+@media(min-width:851px) and (max-width:1120px) {
+  #nav,#nav.scrolled { display:grid; grid-template-columns:1fr auto auto; padding:10px 16px 7px; gap:5px 10px; }
+  #nav .nav-center { grid-column:1/-1; grid-row:2; width:100%; justify-content:space-between; overflow:visible; }
   #nav .nav-link { font-size:.68rem; padding-inline:3px; }
   #nav .lang-btn { padding-inline:3px; }
   html[lang="zh"] #nav .nav-center { gap:6px; }
   html[lang="zh"] #nav .nav-link { font-size:.78rem; padding-inline:7px; }
+  #hero { padding-top:calc(var(--nav-height) + 38px); }
 }
 @media(max-width:700px) {
   #nav .lang-btn { display:flex; flex-direction:column; align-items:center; gap:2px; min-inline-size:27px!important; padding:3px 4px; font-size:.58rem; line-height:1; }
