@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Lessonfold</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1" gradientTransform="rotate(15 .5 .5)">
+      <stop stop-color="#275449"/><stop offset="1" stop-color="#102D30"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#tile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="28" fill="none" stroke="#C8E5CE" stroke-opacity=".21"/>
+  <path fill="#9DDEBA" d="M100 56v35a10 10 0 0 1-10 10H52a8 8 0 0 1-5.3-2L28 83h39z"/>
+  <path fill="#63BA94" d="M27 79 64 52h33l3 4-33 27H28z"/>
+  <path fill="#FFF1D5" d="M36 28h40l24 24H62L27 79V37a9 9 0 0 1 9-9z"/>
+  <path fill="#FFBD71" d="M76 28l24 24H84a8 8 0 0 1-8-8z"/>
+  <path d="M41 42h24M41 54h12" fill="none" stroke="#658B72" stroke-width="5" stroke-linecap="round"/>
+</svg>

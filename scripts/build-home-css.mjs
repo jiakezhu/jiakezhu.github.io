@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const sheets = [
   'refinement.css', 'journal.css', 'story.css',
   'book-transition.css', 'home-v3.css', 'journey.css', 'story-entrance.css',
-  'music.css', 'hero-desk.css', 'home-classic.css', 'home-loading.css'
+  'music.css', 'hero-desk.css', 'home-classic.css', 'home-loading.css', 'work-portfolio.css', 'life-video.css', 'spider-post.css'
 ];
 const assets = new URL('../assets/', import.meta.url);
 const output = new URL('home.css', assets);

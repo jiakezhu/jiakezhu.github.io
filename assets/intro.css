@@ -78,8 +78,8 @@ html.intro-playing { overflow:hidden; }
 .intro-fragment--budapest { --x:44cqw; --y:5cqh; --w:min(190px,16.5cqw); --r:-5deg; --z:2; --delay:.04s; }
 .intro-fragment--bytedance { --x:7cqw; --y:85cqh; --w:min(64px,5.6cqw); --r:-14deg; --z:9; --delay:.085s; }
 .intro-fragment--alliance { --x:95cqw; --y:9cqh; --w:min(66px,5.7cqw); --r:12deg; --z:9; --delay:.07s; }
-.intro-fragment--feishu { --x:47cqw; --y:90cqh; --w:min(65px,5.7cqw); --r:-9deg; --z:9; --delay:.09s; }
-.intro-fragment--travel { --x:54cqw; --y:4cqh; --w:min(62px,5.4cqw); --r:10deg; --z:9; --delay:.095s; }
+.intro-fragment--lessonfold { --x:47cqw; --y:90cqh; --w:min(65px,5.7cqw); --r:-9deg; --z:9; --delay:.09s; }
+.intro-fragment--language-house { --x:54cqw; --y:4cqh; --w:min(62px,5.4cqw); --r:10deg; --z:9; --delay:.095s; }
 .intro-sprite { position:relative; display:block; width:100%; overflow:hidden; aspect-ratio:var(--intro-ratio,1.5); contain:paint; }
 .intro-fragment .intro-sprite img { position:absolute; left:calc(var(--intro-col) * -100%); top:calc(var(--intro-row) * -100%); width:400%; max-width:none; height:200%; aspect-ratio:auto; object-fit:fill; }
 .intro-credo { position:absolute; z-index:20; pointer-events:none; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; text-align:center; }
@@ -152,8 +152,8 @@ html.intro-playing:not(.intro-revealing) #hero .hero-left>* { opacity:0; }
   .intro-fragment--orbit { --x:96cqw; --y:54cqh; --w:13cqw; --r:-9deg; }
   .intro-fragment--norway,.intro-fragment--swufe,.intro-fragment--zjsu,.intro-fragment--prague,.intro-fragment--alliance,.intro-fragment--bytedance { display:none; }
   .intro-fragment--budapest { --x:23cqw; --y:15cqh; --w:36cqw; --r:7deg; }
-  .intro-fragment--travel { --x:7cqw; --y:46cqh; --w:13cqw; --r:-12deg; }
-  .intro-fragment--feishu { --x:58cqw; --y:96cqh; --w:14cqw; --r:12deg; }
+  .intro-fragment--language-house { --x:7cqw; --y:46cqh; --w:13cqw; --r:-12deg; }
+  .intro-fragment--lessonfold { --x:58cqw; --y:96cqh; --w:14cqw; --r:12deg; }
   .intro-credo { gap:22px; }
   .intro-manifesto p { font-size:clamp(3rem,15.5vw,4.5rem); }
   .intro-philosophy { gap:10px; }
@@ -197,7 +197,7 @@ html.intro-playing:not(.intro-revealing) #hero .hero-left>* { opacity:0; }
   .intro-fragment--sales { --w:145px; }
   .intro-fragment--lingo,.intro-fragment--zjsu { --y:82cqh; }
   .intro-fragment--swiss { --y:75cqh; }
-  .intro-fragment--feishu { --y:90cqh; }
+  .intro-fragment--lessonfold { --y:90cqh; }
   .intro-manifesto p { font-size:clamp(2.8rem,7vw,4.4rem); }
   .intro-philosophy p { font-size:1.15rem; }
   .intro-top { top:18px; }
@@ -208,7 +208,7 @@ html.intro-playing:not(.intro-revealing) #hero .hero-left>* { opacity:0; }
   .intro-title { font-size:clamp(3.6rem,17vw,4.6rem); }
   .intro-fragment--basketball { --y:85cqh; --w:35cqw; }
   .intro-fragment--swiss { --x:42cqw; --y:92cqh; --w:33cqw; }
-  .intro-fragment--feishu { --x:62cqw; --y:95cqh; }
+  .intro-fragment--lessonfold { --x:62cqw; --y:95cqh; }
   .intro-fragment--rome { --y:86cqh; --w:26cqw; }
   .intro-progress { bottom:68px; }
   .intro-credo { gap:16px; }

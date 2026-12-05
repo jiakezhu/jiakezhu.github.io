@@ -13,7 +13,7 @@
     loadCursor();desktop.addEventListener('change',loadCursor);
     // Decorations must not compete with the intro collage on a cold mobile visit.
     const verseStyle=document.createElement('link');verseStyle.rel='stylesheet';verseStyle.href=new URL('verse.css?v=3',assets).href;document.head.append(verseStyle);
-    const verseScript=document.createElement('script');verseScript.src=new URL('verse.js?v=5',assets).href;document.head.append(verseScript);
+    const verseScript=document.createElement('script');verseScript.src=new URL('verse.js?v=6',assets).href;document.head.append(verseScript);
   }
   if(window.JIAKE_HOME_BOOT) window.JIAKE_HOME_BOOT.afterIntro(loadExtras);
   else loadExtras();

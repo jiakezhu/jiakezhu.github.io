@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS replies (
+  note_id INTEGER PRIMARY KEY REFERENCES notes(id) ON DELETE CASCADE,
+  message TEXT NOT NULL CHECK (length(message) BETWEEN 1 AND 600),
+  created_at INTEGER NOT NULL
+);

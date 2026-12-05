@@ -5,7 +5,7 @@
   let language='en';
   const text=key=>copies[language]?.[key]??copies.en[key]??'';
   const format=(key,variables)=>text(key).replace(/\{(\w+)\}/g,(_,name)=>variables[name]??'');
-  window.COMIC_LANGUAGE={text,format,get language(){return language;}};
+  window.COMIC_LANGUAGE={text,format,refresh:()=>setLanguage(language),get language(){return language;}};
   function updateThemeLabel() {
     const button=document.querySelector('.theme-toggle');
     if (!button) return;

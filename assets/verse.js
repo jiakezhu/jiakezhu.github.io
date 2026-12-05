@@ -41,6 +41,7 @@
 
   function boot() {
     const Figure = window.VerseFigure;
+    const postOwnsMargin = Boolean(document.getElementById('spider-post'));
 
     // ── Easter eggs ─────────────────────────────────────────────────────────
     let found = new Set();
@@ -175,7 +176,7 @@
       // Petals only fall in the empty margins beside the reading column.
       gutter = (W - 1184) / 2; petals.length = 0;
       if (gutter >= 76 && !motion.matches) for (let i = 0; i < 10; i++) petals.push(newPetal(true));
-      buddy.on = Boolean(Figure) && fine.matches && W >= 1100 && !motion.matches;
+      buddy.on = Boolean(Figure) && !postOwnsMargin && fine.matches && W >= 1100 && !motion.matches;
       root.classList.toggle('verse-buddy-on', buddy.on);
       if (hit) hit.hidden = !buddy.on;
       wake();
@@ -184,7 +185,7 @@
     // The buddy hangs from the nav on a web; the thread lengthens as you read down the page.
     const buddy = { on: false, len: 40, ang: 0, vel: 0, alpha: 0, wave: 0, sleep: 0, hover: false, idle: performance.now(), lastScroll: scrollY };
     let hit = null;
-    if (Figure) {
+    if (Figure && !postOwnsMargin) {
       hit = document.createElement('button'); hit.type = 'button'; hit.className = 'verse-buddy-hit'; hit.setAttribute('aria-label', copy().top);
       hit.addEventListener('pointerenter', () => { buddy.hover = true; });
       hit.addEventListener('pointerleave', () => { buddy.hover = false; });

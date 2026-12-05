@@ -10,6 +10,41 @@ html[data-theme="dark"] .comic-reader { --memoir-accent:#efaa97; }
 .comic-reader * { box-sizing:border-box; }
 .comic-reader a { color:inherit; text-decoration:none; }
 .comic-reader button,.comic-reader select { font:inherit; }
+.comic-lock{max-width:955px;min-height:70svh;display:grid;align-items:center;margin:0 auto;padding:clamp(24px,5vw,64px) 26px 45px;outline:none}
+.comic-pass{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);min-width:0;background:var(--card);border:1px solid var(--border-s);border-radius:20px;overflow:hidden;box-shadow:0 24px 55px #0002}
+.comic-pass-cover{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;gap:17px;background:#efe5d2;color:#372c23;border-inline-end:1px dashed #b9a790;padding:clamp(25px,4vw,43px)}
+.comic-pass-label,.comic-pass-signature{margin:0;color:#794d3e;font-size:.8125rem;letter-spacing:.09em;font-weight:800}
+.comic-pass-label{width:max-content;max-width:100%;padding:5px 10px;border:1px solid #b28a76;border-radius:20px;text-transform:uppercase;line-height:1.5}
+.comic-pass-title{margin:0;max-width:11ch;font:700 clamp(1.65rem,4vw,2.9rem)/1.13 ui-serif,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.04em;text-wrap:balance}
+.comic-pass-art{aspect-ratio:3/2;max-width:280px;width:100%;background:url("../images/web/comic-reader-pass.webp") center/contain no-repeat;mix-blend-mode:multiply}
+.comic-pass-signature{padding-top:12px;border-top:1px solid #c8b8a3;font-size:.75rem;line-height:1.5}
+.comic-pass-signature span{padding:0 3px}
+.comic-lock-copy{min-width:0;padding:clamp(21px,4vw,39px)}
+.comic-lock-kicker{margin:0;color:var(--memoir-accent);font-size:.875rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.comic-lock h1{max-width:17ch;margin:10px 0;font:750 clamp(1.85rem,4vw,2.65rem)/1.16 ui-serif,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.045em;text-wrap:balance}
+.comic-lock-lead{margin:0 0 20px;color:var(--muted);line-height:1.6;font-size:1rem}
+.comic-lock fieldset{min-width:0;display:grid;gap:8px;border:0;padding:0;margin:0}
+.comic-lock legend{display:block;padding:0;margin:0 0 9px;font-weight:800;line-height:1.45;font-size:1rem}
+.comic-answer{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 12px;border:1px solid var(--border-s);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.9375rem;line-height:1.45}
+.comic-answer input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--memoir-accent)}
+.comic-answer:has(:checked){border-color:var(--memoir-accent);background:color-mix(in srgb,var(--memoir-accent) 10%,var(--surface))}
+.comic-answer:focus-within{outline:2px solid var(--memoir-accent);outline-offset:2px}
+.comic-lock-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;margin:15px 0 0}
+.comic-lock-actions button{min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:var(--memoir-accent);color:#fff7ee;font-size:.9375rem;font-weight:800;cursor:pointer}
+html[data-theme="dark"] .comic-lock-actions button{color:#2c1513}
+.comic-lock-actions button:disabled{opacity:.5;cursor:not-allowed}
+.comic-lock-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.875rem;text-decoration:underline;text-underline-offset:3px}
+.comic-lock-actions :is(button,a):focus-visible{outline:2px solid var(--memoir-accent);outline-offset:3px}
+.comic-unlock-status{min-height:1.5em;margin:8px 0 0;color:var(--memoir-accent);font-size:.875rem;line-height:1.55}
+@media(max-width:700px){
+  .comic-lock{padding:14px 14px 30px}
+  .comic-pass{grid-template-columns:minmax(0,1fr)}
+  .comic-pass-cover{border-inline-end:0;border-bottom:1px dashed #b9a790;min-height:105px;isolation:isolate;padding:16px 21px;gap:7px}
+  .comic-pass-title{font-size:clamp(1.2rem,5vw,1.65rem);max-width:min(55%,14ch)}
+  .comic-pass-label{font-size:.75rem;padding:2px 7px}
+  .comic-pass-art{position:absolute;z-index:-1;inset:0 10px 0 auto;width:38%;height:100%}
+  .comic-pass-signature{display:none}
+}
 .comic-reader .comic-nav { display:flex; align-items:center; justify-content:space-between; max-width:1120px; margin:auto; padding:18px 28px; background:transparent; backdrop-filter:none; }
 .comic-nav .nav-logo { margin-right:auto; }
 .comic-languages { display:flex; gap:2px; align-items:center; }

@@ -1,0 +1,13 @@
+{
+  "name": "jiake-guestbook-local",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "preview": "node preview.mjs",
+    "test": "node --test worker.test.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260515.0"
+  }
+}

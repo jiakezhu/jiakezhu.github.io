@@ -96,6 +96,18 @@ test('all artwork sources are deferred, with full-size artwork links independent
   assert.doesNotMatch(html,/<source\b[^>]*\ssrcset=/);
   assert.ok(html.includes(`href="../../images/comic/${data.pages[0].image}" target="_blank"`));
 }));
+test('comic and transcript gates render no story paragraphs or page navigation outside the inert template',()=>withFixture(({base})=>{
+  buildComic(base);
+  for(const file of ['index.html','transcript.html']) {
+    const html=output(base,file);
+    const opening=html.split('<template id="comic-unlocked-template">')[0];
+    assert.match(opening,/id="comic-unlock-form"/);
+    assert.match(opening,/href="\.\.\/\.\.\/index\.html#education"/);
+    assert.deepEqual([...opening.matchAll(/name="answer" value="([^"]+)"/g)].map(match=>match[1]),['paris-cite','paris-one','sciences-po']);
+    assert.doesNotMatch(opening,/data-comic-page=|id="comic-page-select"|data-comic-i18n="page\./);
+    assert.match(html,/<\/template>[\s\S]*assets\/growth-comic-gate\.js/);
+  }
+}));
 test('four-language dictionaries cover both reader formats without literal-text key collisions',()=>withFixture(context=>{
   const {base,data,translations}=context;
   data.pages[0].captions[0]=data.pages[1].captions[0]='The same English sentence.';
@@ -151,6 +163,25 @@ class Element {
   set src(value) {this.setAttribute('src',value);} set srcset(value) {this.setAttribute('srcset',value);}
   focus() {this.focused=true;} scrollIntoView() {this.scrolled=true;}
 }
+test('the reading pass rejects empty and wrong choices and remembers only a correct answer',()=>{
+  const code=fs.readFileSync(path.join(root,'assets/growth-comic-gate.js'),'utf8');
+  const stored=new Map();let selected='',mounted=0,loaded=0,unlocks=0;
+  const gate=new Element(),template=new Element(),form=new Element(),status=new Element(),button=new Element(),skip=new Element();
+  template.content={};
+  gate.replaceWith=()=>{mounted++;};template.remove=()=>{};
+  const answer=new Element();
+  form.querySelector=selector=>selector.endsWith(':checked')?(selected ? {value:selected} : null):answer;
+  const nodes={'comic-lock':gate,'comic-unlocked-template':template,'comic-unlock-form':form,'comic-unlock-status':status,'comic-unlock-submit':button};
+  const document={getElementById:id=>nodes[id],querySelector:()=>skip,addEventListener(){},removeEventListener(){},dispatchEvent(){unlocks++;}};
+  const context={document,window:{COMIC_LANGUAGE:{text:key=>key,refresh(){loaded++;}},scrollTo(){}},sessionStorage:{getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)},location:{hash:''},CustomEvent:class {}};
+  vm.runInNewContext(code,context);
+  const submit=()=>form.emit('submit',{preventDefault(){}});
+  submit();assert.equal(status.textContent,'lockEmpty');assert.equal(answer.focused,true);
+  selected='sciences-po';submit();assert.equal(status.textContent,'lockWrong');assert.equal(mounted,0);assert.equal(stored.size,0);
+  selected='paris-one';submit();assert.equal(mounted,1);assert.equal(unlocks,1);assert.equal(loaded,1);
+  assert.equal(skip.getAttribute('href'),'#comic-pages');
+  vm.runInNewContext(code,context);assert.equal(mounted,2,'same session opens the transcript or a refresh too');
+});
 function runtime({url='https://example.test/story/comic/?edition=2',stored={},edition=2,transcript=false,count=8}={}) {
   const windowEvents={},documentEvents={},storage=new Map(Object.entries(stored));let currentURL=new URL(url);
   const pages=Array.from({length:count},(_,index)=>{

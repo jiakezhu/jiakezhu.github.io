@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leave a message for Jiake Zhu.">
+  <meta name="color-scheme" content="dark light">
+  <title>Messages · Jiake ZHU</title>
+  <link rel="stylesheet" href="../assets/guestbook.css?v=6">
+  <script src="../assets/verse-figure.js?v=5" defer></script>
+  <script src="../assets/spider-post.js?v=3" defer></script>
+</head>
+<body class="gb-page gb-visitor">
+  <a href="#main" class="gb-skip" data-copy="skip">Skip to content</a>
+  <header class="gb-nav">
+    <a class="gb-home" href="../" data-language-link>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      <span>Jiake ZHU</span>
+    </a>
+    <div class="gb-controls">
+      <div class="gb-languages" role="group" aria-label="Language" data-language-group>
+        <button type="button" data-note-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-note-lang="zh" lang="zh" aria-label="简体中文" aria-pressed="false">CN</button>
+        <button type="button" data-note-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button type="button" data-note-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="gb-theme" aria-label="Switch to light theme" data-note-theme>☀</button>
+    </div>
+  </header>
+
+  <main id="main" class="gb-main gb-stage" tabindex="-1">
+    <section class="gb-hero" aria-labelledby="gb-title">
+      <h1 id="gb-title" data-copy="title">Leave me a note.</h1>
+      <p class="gb-lead" data-copy="lead">Ask a question, tell me what to fix, or just say hi.</p>
+    </section>
+
+    <section class="gb-layout sms-device" aria-labelledby="gb-thread-title">
+      <div class="sms-screen">
+        <header class="sms-header">
+          <span class="sms-avatar" aria-hidden="true">JZ</span>
+          <div class="sms-contact">
+            <h2 id="gb-thread-title">Jiake ZHU</h2>
+            <p data-copy="archiveTitle">Public guestbook</p>
+          </div>
+        </header>
+
+        <div class="sms-thread" id="gb-thread" role="region" tabindex="0" data-label="archiveList" aria-label="Published messages">
+          <button type="button" class="sms-older" id="gb-more" hidden data-copy="more">Earlier messages</button>
+          <div class="sms-welcome sms-message sms-in">
+            <span class="sms-messenger-art" aria-hidden="true"><span>✶</span><canvas data-spider-avatar="thread" width="76" height="76"></canvas></span>
+            <div class="sms-bubble-meta"><strong data-copy="welcomeLabel">Spider-Man</strong></div>
+            <p class="sms-bubble" data-copy="welcome">Got a word for Jiake? I’ll pass it on.</p>
+          </div>
+          <ol class="gb-entries" id="gb-entries" aria-label="Published messages"></ol>
+          <div class="gb-archive-state" id="gb-archive-state" role="status"><p id="gb-archive-text" data-copy="opening">Loading messages…</p></div>
+          <div class="sms-receipts" id="gb-receipts"></div>
+        </div>
+
+        <form id="gb-write-form" class="sms-compose" novalidate>
+          <fieldset id="gb-fields" disabled>
+            <label class="sms-name-field" for="gb-nickname" id="gb-nickname-field" hidden>
+              <span class="gb-visually-hidden" data-copy="nickname">Nickname</span>
+              <input id="gb-nickname" name="nickname" maxlength="32" autocomplete="nickname" dir="auto" data-placeholder="optional" placeholder="Nickname (optional)">
+            </label>
+            <div class="gb-trap" hidden>
+              <label for="gb-website">Leave this blank</label>
+              <input id="gb-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="sms-compose-row">
+              <button type="button" class="sms-add" id="gb-nickname-toggle" aria-controls="gb-nickname-field" aria-expanded="false" data-label="nickname" aria-label="Set a nickname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+              <div class="sms-input">
+                <label for="gb-message" class="gb-visually-hidden" data-copy="message">Your message</label>
+                <textarea id="gb-message" name="message" maxlength="600" required rows="1" dir="auto" aria-describedby="gb-count gb-policy" data-placeholder="message" placeholder="Message"></textarea>
+                <button class="sms-send" id="gb-send" type="submit"><span class="gb-visually-hidden" data-submit-label data-copy="send">Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 10.8 19.9 4c.7-.3 1.3.3 1 1l-6.6 16.1c-.3.8-1.4.8-1.7 0l-2.3-5.9-6.6-2.7c-.8-.3-.8-1.4 0-1.7Zm7.2 4.2 5.8-5.8" /></svg></button>
+              </div>
+            </div>
+          </fieldset>
+          <div class="sms-compose-foot"><p id="gb-policy" class="gb-policy" data-copy="policy">Messages and replies are public after review. No contact details, please.</p><span id="gb-count" aria-live="off">0 / 600</span></div>
+          <p class="gb-status" id="gb-form-status" role="status"></p>
+        </form>
+        <noscript><p class="gb-status">JavaScript is needed to read or send messages here.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gb-footer"><span>Jiake ZHU <span aria-hidden="true">·</span> Always Day One.</span><a href="../story/" data-language-link data-copy="story">My story</a></footer>
+  <script>
+    if (location.protocol === 'file:') {
+      const fileCopy = {
+        en: ['Notes', 'You opened a local file. Use the site’s preview link to read or leave a note.'],
+        zh: ['留言', '你打开的是本地文件。请用网站预览链接打开，才能查看或发送留言。'],
+        fr: ['Messages', 'Vous avez ouvert un fichier local. Passez par le lien d’aperçu du site pour lire ou laisser un mot.'],
+        es: ['Notas', 'Has abierto un archivo local. Usa el enlace de vista previa del sitio para leer o dejar una nota.']
+      };
+      const requested = new URLSearchParams(location.search).get('lang');
+      const lang = Object.hasOwn(fileCopy, requested) ? requested : 'en';
+      const [title, detail] = fileCopy[lang];
+      document.documentElement.lang = lang;
+      document.title = title + ' · Jiake ZHU';
+      document.querySelector('#gb-title').textContent = title;
+      document.querySelector('.gb-lead').textContent = detail;
+      document.querySelector('.gb-home').href = '../index.html?lang=' + lang + '#hero';
+      for (const selector of ['.gb-controls', '.gb-layout', '.gb-footer a']) {
+        document.querySelector(selector).hidden = true;
+      }
+    } else {
+      import('../assets/guestbook.js?v=6');
+    }
+  </script>
+</body>
+</html>

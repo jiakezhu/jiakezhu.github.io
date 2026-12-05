@@ -1,0 +1,14 @@
+name = "jiake-guestbook"
+main = "worker.js"
+compatibility_date = "2026-05-01"
+
+[vars]
+SITE_ORIGIN = "https://jiakezhu.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jiake-guestbook"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[triggers]
+crons = ["23 * * * *"]

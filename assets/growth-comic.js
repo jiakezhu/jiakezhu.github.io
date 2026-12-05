@@ -1,4 +1,7 @@
 (() => {
+  if(document.getElementById('comic-unlocked-template')) document.addEventListener('comic:unlocked',startReader,{once:true});
+  else startReader();
+  function startReader(event) {
   const edition=Number(document.body.dataset.comicEdition)||1;
   const pages=[...document.querySelectorAll('[data-comic-page]')];
   const total=pages.length || Number(document.body.dataset.comicTotal)||1;
@@ -145,6 +148,7 @@
     resume.hidden=false;refreshResume();
     resume.addEventListener('click',()=>showPage(saved,{navigate:true,focus:true}));
   }
-  showPage(initial,{persist:Boolean(location.hash)});
+  showPage(initial,{persist:Boolean(location.hash),focus:Boolean(event?.detail?.userAction&&/^#page-?\d+$/.test(location.hash))});
   document.addEventListener('jiake:languagechange',()=>{refreshStatus();refreshResume();});
+  }
 })();

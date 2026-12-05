@@ -4,6 +4,9 @@ Retrieved 2026-10-29. Images are bundled locally; WebP derivatives are resized a
 
 ## Xianxiang · Ningbo
 
+- Current photo: `images/atlas/xianxiang-ponds-aerial.webp`. Supplied by the site owner; photographer, original URL, and public reuse license were not specified. White margins cropped from the original supplied image before WebP encoding.
+- Earlier reference (retained in the repository):
+
 - Local file: `images/atlas/xianxiang-ningbo.webp`
 - Creator / collection: Glabb
 - Source: https://commons.wikimedia.org/wiki/File:The_Xiangshan_Harbor_Bridge_1.jpg
@@ -575,3 +578,26 @@ Selected to match the coastal hometown, twin towers, relaxed Seine riverside and
 | Tromsø | `images/atlas/scene-troms-b18719a8.webp` | Lukasz Szramuk | [Unsplash License](https://unsplash.com/license) | [Original photograph](https://unsplash.com/photos/a-snow-covered-mountain-with-a-lake-in-the-middle-p6plKYEnx1g) |
 | Paris 1 Panthéon | `images/atlas/scene-paris-1-panth-on-a07da4f0.webp` | Miraxh Tereziu | [Unsplash License](https://unsplash.com/license) | [Original photograph](https://unsplash.com/photos/sunset-over-the-seine-river-in-paris-with-eiffel-tower-70lErRRyNKE) |
 | Xianxiang · Ningbo | `images/atlas/scene-xianxiang-ningbo-e873c753.webp` | Cz4523 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original photograph](https://commons.wikimedia.org/wiki/File:Xiangshan_Harbor_Bridge_(Line_12,_Ningbo_Rail_Transit),_2026-10-18_02.jpg) |
+
+## East Asia city postcards
+
+These are reference photographs, resized and converted to WebP without color changes. The card viewport crops the preview responsively; the larger view and original file link retain the uncropped composition.
+
+| Place | Local file | Photographer | License | Source |
+|---|---|---|---|---|
+| Taipei | `images/atlas/east-asia-taipei.webp` | Mliu92 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_of_Taipei,_centered_on_101,_from_Xiangshan.jpg) |
+| New Taipei | `images/atlas/east-asia-new-taipei.webp` | Artemas Liu | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Sunset_over_Tamsui,_New_Taipei_20170222.jpg) |
+| Tokyo · Tokyo Tower from Roppongi | `images/atlas/east-asia-tokyo.webp` | Prcmise | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_from_Roppingi_Hills_Mori_tower_to_Tokyo_tower.jpg) |
+| Kamakura · Shichirigahama and Mount Fuji | `images/atlas/east-asia-kamakura.webp` | 663highland | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:230128_At_Shichirigahama_Kamakura_Kanagawa_pref_Japan01s3.jpg) |
+
+## Sichuan city postcards
+
+These reference photographs have been resized and converted to WebP without recoloring or new elements. Previews use responsive framing; the full image view preserves the source framing. Each derivative retains the source license below.
+
+| Place and subject | Local file | Photographer | License | Source |
+|---|---|---|---|---|
+| Deyang · Sanxingdui bronze mask, Guanghan | `images/atlas/sichuan-deyang.webp` | Gary Todd | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Ancient_Bronze_Mask_from_Sanxingdui_(9951438235).jpg) |
+| Zigong · Chinese Lantern World at night | `images/atlas/sichuan-zigong.webp` | PermanentM | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Zigong_Chinese_Lantern_World,Feb_2023.jpg) |
+| Leshan · Giant Buddha seen from the river | `images/atlas/sichuan-leshan.webp` | Bernt Rostad · Wikimedia edit by Rbmk | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source photograph](https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha.jpg) |
+| Mianyang · Yuewang Tower at night | `images/atlas/sichuan-mianyang.webp` | 沧海夜风 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:%E8%B6%8A%E7%8E%8B%E6%A5%BC%E5%A4%9C%E6%99%AF.jpg) |
+| Dujiangyan · Fish Mouth levee and Anlan Suspension Bridge | `images/atlas/sichuan-dujiangyan.webp` | 星星 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source photograph (Commons crop)](https://commons.wikimedia.org/wiki/File:Dujiang_Weir_(cropped).jpg) |

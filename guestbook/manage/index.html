@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>留言收件箱 · Jiake ZHU</title>
+  <link rel="stylesheet" href="../../assets/guestbook.css?v=6">
+  <script type="module" src="../../assets/guestbook-review.js?v=3"></script>
+</head>
+<body class="gb-page">
+  <header class="gb-nav"><a class="gb-home" href="../?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>网站留言</a><span>Jiake ZHU</span></header>
+  <main class="gb-main gb-admin">
+    <h1>留言收件箱</h1>
+    <p class="gb-lead">挑一条留言回复。通过审核后，原留言和回复会一起显示在访客页。</p>
+    <section class="gb-card">
+      <form class="gb-admin-login" id="gb-review-login" method="post">
+        <fieldset id="gb-review-fields" disabled>
+          <label class="gb-field" for="gb-review-token"><span>审核口令</span>
+            <input type="password" id="gb-review-token" required minlength="32" maxlength="128" autocomplete="off">
+          </label>
+          <button class="gb-send" type="submit">打开收件箱</button>
+        </fieldset>
+        <p class="gb-policy">口令只在这个页面打开期间使用，不写入浏览器存储。</p>
+      </form>
+      <div id="gb-review-panel" hidden>
+        <div class="gb-review-controls">
+          <label for="gb-review-state">留言状态<select id="gb-review-state"><option value="pending">待审核</option><option value="public">已公开</option><option value="hidden">已撤下</option></select></label>
+          <button type="button" class="gb-quiet-button" id="gb-review-refresh">刷新</button>
+          <button type="button" class="gb-quiet-button" id="gb-review-logout">退出</button>
+        </div>
+        <ol class="gb-entries" id="gb-review-list" aria-label="留言列表"></ol>
+        <button type="button" class="gb-quiet-button gb-load" id="gb-review-more" hidden>查看更多</button>
+        <form class="sms-reply-compose" id="gb-reply-form" hidden novalidate>
+          <div class="sms-reply-target">
+            <div class="sms-reply-quote">
+              <strong id="gb-reply-to"></strong>
+              <p id="gb-reply-original" dir="auto"></p>
+            </div>
+            <button class="sms-reply-close" id="gb-reply-cancel" type="button" aria-label="取消回复">×</button>
+          </div>
+          <label for="gb-reply" class="gb-visually-hidden">你的回复</label>
+          <div class="gb-field"><textarea id="gb-reply" name="reply" placeholder="写一句回复…" maxlength="600" rows="2" dir="auto" aria-describedby="gb-reply-to gb-reply-original gb-reply-count" required></textarea></div>
+          <div class="gb-form-meta"><span id="gb-reply-count">0 / 600</span><button class="gb-send" id="gb-reply-send" type="submit">发送回复</button></div>
+        </form>
+      </div>
+      <p class="gb-status" id="gb-review-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
