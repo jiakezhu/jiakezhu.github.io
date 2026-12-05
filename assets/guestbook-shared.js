@@ -43,23 +43,41 @@ export async function requestNotes(base, route, options = {}) {
   return payload;
 }
 
-export function noteElement(note, lang, guest) {
-  const item = document.createElement('li');
+export function messageElement({ message, sender, createdAt, outgoing = false, receipt = '' }, lang) {
+  const item = document.createElement('div');
   const heading = document.createElement('div');
   const name = document.createElement('strong');
   const date = document.createElement('time');
-  const message = document.createElement('p');
-  item.className = 'gb-entry';
-  heading.className = 'gb-entry-top';
-  name.dir = message.dir = 'auto';
-  name.textContent = note.nickname || guest;
-  message.textContent = note.message;
-  const instant = new Date(note.createdAt);
+  const bubble = document.createElement('p');
+  item.className = 'sms-message ' + (outgoing ? 'sms-out' : 'sms-in');
+  heading.className = 'sms-bubble-meta';
+  bubble.className = 'sms-bubble';
+  name.dir = bubble.dir = 'auto';
+  name.textContent = sender;
+  bubble.textContent = message;
+  const instant = new Date(createdAt);
   if (!Number.isNaN(instant.getTime())) {
     date.dateTime = instant.toISOString();
-    date.textContent = new Intl.DateTimeFormat(locale[lang], { dateStyle: 'medium', timeZone: 'Asia/Shanghai' }).format(instant);
+    date.textContent = new Intl.DateTimeFormat(locale[lang], { dateStyle: 'medium', timeStyle: 'short' }).format(instant);
   }
   heading.append(name, date);
-  item.append(heading, message);
+  item.append(heading, bubble);
+  if (receipt) {
+    const state = document.createElement('p');
+    state.textContent = receipt;
+    state.className = 'sms-receipt';
+    item.append(state);
+  }
+  return item;
+}
+
+export function noteElement(note, lang, guest, owner) {
+  const item = document.createElement('li');
+  item.className = 'gb-entry';
+  item.dataset.noteId = String(note.id);
+  item.append(messageElement({ ...note, sender: note.nickname || guest }, lang));
+  if (typeof note.reply?.message === 'string' && Number.isSafeInteger(note.reply.createdAt)) {
+    item.append(messageElement({ ...note.reply, sender: owner, outgoing: true }, lang));
+  }
   return item;
 }

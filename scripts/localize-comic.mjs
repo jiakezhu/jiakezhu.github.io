@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const COMIC_ASSET_VERSION = 10;
+export const COMIC_ASSET_VERSION = 11;
 const languages = ['en','zh','fr','es'];
 const pad = number => String(number).padStart(2,'0');
 const present = value => typeof value === 'string' && value.trim().length > 0;
@@ -11,7 +11,7 @@ const openArtwork = {
   fr:'Ouvrir l’illustration complète en grand format',es:'Abrir la ilustración completa a tamaño original'
 };
 const pageCounts = {en:'{pages} illustrated pages',zh:'{pages}页成长故事',fr:'{pages} pages illustrées',es:'{pages} páginas ilustradas'};
-const required = ['eyebrow','intro','description','skip','navLabel','myStory','languagesLabel','choosePage','previous','next','previousLink','nextLink','chaptersLabel','continues','backStory','textVersion','wordsEyebrow','wordsTitle','illustratedVersion','backIllustrated','seeFrames','noScript','noScriptLink','resume','pageStatus','loadError','darkTheme','lightTheme','entryLabel','entryLead','entryAccent','entryIntro','entryCoverRead','entryReadAria','entryCoverAlt','entryReadAtPace','range'];
+const required = ['eyebrow','intro','description','skip','navLabel','myStory','languagesLabel','choosePage','previous','next','previousLink','nextLink','chaptersLabel','continues','backStory','textVersion','wordsEyebrow','wordsTitle','illustratedVersion','backIllustrated','seeFrames','noScript','noScriptLink','resume','pageStatus','loadError','darkTheme','lightTheme','entryLabel','entryLead','entryAccent','entryIntro','entryCoverRead','entryReadAria','entryCoverAlt','entryReadAtPace','range','lockTicket','lockTitle','lockLead','lockQuestion','lockOptionCite','lockOptionParisOne','lockOptionSciences','lockSubmit','lockClue','lockEmpty','lockWrong','lockNoScript'];
 
 export function comicDictionaries(base,data) {
   const translations = JSON.parse(fs.readFileSync(path.join(base,'content/story/comic-translations.json'),'utf8'));

@@ -167,6 +167,23 @@ html[lang="zh"] .s-title { font-size:clamp(2.1rem,3vw,2.8rem); line-height:1.4; 
 .tl-bullets li { font-size:.92rem; line-height:1.85; padding-bottom:7px; }
 .tl-period { font-size:.72rem; }
 .tl-item:last-child { margin-bottom:0; }
+#experience .tl-meta { min-width:0; }
+#experience .tl-role { font-weight:650; text-wrap:pretty; }
+#experience .tl-period { display:flex; flex-direction:column; align-items:flex-end; gap:3px; padding:0; text-align:end; line-height:1.45; white-space:normal; }
+#experience .tl-dates { display:inline-flex; align-items:baseline; gap:.36em; color:var(--text); font-variant-numeric:tabular-nums; white-space:nowrap; }
+html:has(#experience:target) .music-notice { visibility:hidden; pointer-events:none; }
+#experience .tl-place { letter-spacing:.025em; text-transform:none; }
+#experience .tl-kind { color:var(--muted); font-size:.67rem; letter-spacing:.02em; text-transform:none; }
+#experience .tl-roles { display:grid; gap:19px; margin-inline-start:54px; }
+#experience .tl-position + .tl-position { padding-top:19px; border-top:1px solid var(--border-s); }
+#experience .tl-position-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:9px 16px; margin-bottom:8px; }
+#experience .tl-position .tl-role { font-size:.95rem; line-height:1.45; }
+#experience .tl-logo--tiktok { padding:0; background:#010101; }
+@media(max-width:720px) {
+  #experience .tl-roles { margin-inline-start:0; }
+  #experience .tl-position-head { grid-template-columns:1fr; gap:6px; }
+  #experience .tl-period { flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:3px 11px; text-align:start; }
+}
 /* Product covers give each project an identity, while agents stay compact. */
 .project-controls { display:flex; gap:20px; flex-wrap:wrap; margin:0 0 20px; border-bottom:1px solid var(--border-s); }
 .project-filter { position:relative; overflow:hidden; color:var(--muted); background:none; border:0; border-bottom:2px solid transparent; border-radius:0; padding:12px 0; font:500 .83rem var(--sans); transition:border-color .25s,color .25s; }
@@ -273,9 +290,6 @@ html[lang="zh"] .s-title { font-size:clamp(2.1rem,3vw,2.8rem); line-height:1.4; 
 .life-text { font-size:.91rem; line-height:1.9; text-wrap:pretty; }
 .life-cta { color:var(--sage); font-size:.77rem; }
 .life-thumbs { border-radius:3px; }
-.life-video-title-main { font-family:var(--sans); font-weight:600; font-size:clamp(2.4rem,4vw,3.8rem); line-height:1.08; letter-spacing:-.05em; }
-.life-video-title-sub { font-family:var(--sans); }
-.life-video-desc { font-size:.89rem; line-height:1.85; }
 .life-modal { background:var(--surface); border-radius:10px; border-color:var(--border); }
 .modal-title { font-family:var(--sans); }
 .marquee-wrap { background:var(--bg); border-color:var(--border-s); padding:16px 0; }
@@ -432,10 +446,8 @@ footer { border-color:var(--border-s); padding:40px max(var(--gutter),calc((100v
   .honors-grid { grid-template-columns:1fr; gap:38px; }
   .map-tabs-wrap { padding-bottom:28px; }
   .life-grid { grid-template-columns:1fr; }
-  .life-video-card { grid-column:auto; }
   .life-card { padding:26px 24px; }
   .life-card-title { font-size:1.2rem; }
-  .life-video-title-main { font-size:2.35rem; }
   .back-to-top { right:16px; bottom:16px; width:38px; height:38px; }
 }
 @media(max-width:375px) {

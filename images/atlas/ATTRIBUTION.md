@@ -4,6 +4,9 @@ Retrieved 2026-10-29. Images are bundled locally; WebP derivatives are resized a
 
 ## Xianxiang · Ningbo
 
+- Current photo: `images/atlas/xianxiang-ponds-aerial.webp`. Supplied by the site owner; photographer, original URL, and public reuse license were not specified. White margins cropped from the original supplied image before WebP encoding.
+- Earlier reference (retained in the repository):
+
 - Local file: `images/atlas/xianxiang-ningbo.webp`
 - Creator / collection: Glabb
 - Source: https://commons.wikimedia.org/wiki/File:The_Xiangshan_Harbor_Bridge_1.jpg
@@ -586,3 +589,15 @@ These are reference photographs, resized and converted to WebP without color cha
 | New Taipei | `images/atlas/east-asia-new-taipei.webp` | Artemas Liu | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Sunset_over_Tamsui,_New_Taipei_20170222.jpg) |
 | Tokyo · Tokyo Tower from Roppongi | `images/atlas/east-asia-tokyo.webp` | Prcmise | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:View_from_Roppingi_Hills_Mori_tower_to_Tokyo_tower.jpg) |
 | Kamakura · Shichirigahama and Mount Fuji | `images/atlas/east-asia-kamakura.webp` | 663highland | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:230128_At_Shichirigahama_Kamakura_Kanagawa_pref_Japan01s3.jpg) |
+
+## Sichuan city postcards
+
+These reference photographs have been resized and converted to WebP without recoloring or new elements. Previews use responsive framing; the full image view preserves the source framing. Each derivative retains the source license below.
+
+| Place and subject | Local file | Photographer | License | Source |
+|---|---|---|---|---|
+| Deyang · Sanxingdui bronze mask, Guanghan | `images/atlas/sichuan-deyang.webp` | Gary Todd | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Ancient_Bronze_Mask_from_Sanxingdui_(9951438235).jpg) |
+| Zigong · Chinese Lantern World at night | `images/atlas/sichuan-zigong.webp` | PermanentM | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:Zigong_Chinese_Lantern_World,Feb_2023.jpg) |
+| Leshan · Giant Buddha seen from the river | `images/atlas/sichuan-leshan.webp` | Bernt Rostad · Wikimedia edit by Rbmk | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source photograph](https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha.jpg) |
+| Mianyang · Yuewang Tower at night | `images/atlas/sichuan-mianyang.webp` | 沧海夜风 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Original photograph](https://commons.wikimedia.org/wiki/File:%E8%B6%8A%E7%8E%8B%E6%A5%BC%E5%A4%9C%E6%99%AF.jpg) |
+| Dujiangyan · Fish Mouth levee and Anlan Suspension Bridge | `images/atlas/sichuan-dujiangyan.webp` | 星星 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source photograph (Commons crop)](https://commons.wikimedia.org/wiki/File:Dujiang_Weir_(cropped).jpg) |

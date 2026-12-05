@@ -28,7 +28,8 @@ for(const region of Object.values(data.places)) for(const point of [...region.mi
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)) throw new Error(`Missing local photo: ${point.label}`);
   const bytes=fs.readFileSync(file);
   if(bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP') throw new Error(`Invalid photo format: ${point.label}`);
-  if(!image.credit?.author?.trim()||!image.credit.url?.startsWith('https://')||!image.credit.license?.trim()) throw new Error(`Incomplete photo credit: ${point.label}`);
+  if(!image.credit?.author?.trim()||!image.credit.license?.trim()||
+     ((image.kind==='reference'||image.credit.url!==undefined)&&!image.credit.url?.startsWith('https://'))) throw new Error(`Incomplete photo credit: ${point.label}`);
   }
 }
 fs.writeFileSync(path.join(root,'assets/maps/atlas-data.js'),'window.JIAKE_ATLAS_DATA='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n');

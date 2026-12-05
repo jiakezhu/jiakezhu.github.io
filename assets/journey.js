@@ -72,15 +72,16 @@
     es:{open:'Ver esta parada',memory:'Mi paso por aquí',source:'Sobre este lugar ↗',photo:'Foto ↗',story:'Historia relacionada ↗'}
   };
   const photoCopy={
-    zh:{open:'放大照片',close:'关闭照片',personal:'我的旅行照片',reference:'地点参考图',credit:'影像'},
-    en:{open:'Enlarge photo',close:'Close photo',personal:'My travel photo',reference:'Place photograph',credit:'Photo'},
-    fr:{open:'Agrandir la photo',close:'Fermer la photo',personal:'Ma photo de voyage',reference:'Photo du lieu',credit:'Photo'},
-    es:{open:'Ampliar foto',close:'Cerrar foto',personal:'Mi foto de viaje',reference:'Foto del lugar',credit:'Foto'}
+    zh:{open:'放大照片',close:'关闭照片',personal:'我的旅行照片',reference:'地点参考图',supplied:'站主提供',credit:'影像'},
+    en:{open:'Enlarge photo',close:'Close photo',personal:'My travel photo',reference:'Place photograph',supplied:'Photo supplied by the site owner',credit:'Photo'},
+    fr:{open:'Agrandir la photo',close:'Fermer la photo',personal:'Ma photo de voyage',reference:'Photo du lieu',supplied:'Photo fournie par le propriétaire du site',credit:'Photo'},
+    es:{open:'Ampliar foto',close:'Cerrar foto',personal:'Mi foto de viaje',reference:'Foto del lugar',supplied:'Foto facilitada por el propietario del sitio',credit:'Foto'}
   };
   const photoDialog=document.createElement('dialog');photoDialog.className='atlas-photo-dialog';photoDialog.setAttribute('aria-labelledby','atlas-photo-title');
   photoDialog.innerHTML='<header><h2 id="atlas-photo-title"></h2><button type="button">×</button></header><div class="atlas-place-layout"><figure><img alt=""><figcaption></figcaption></figure><div class="atlas-place-details" hidden></div></div><a class="atlas-dialog-credit" target="_blank" rel="noopener"></a>';
   document.body.append(photoDialog);
-  function creditText(media){const t=photoCopy[language()];return media.kind==='personal'?t.personal:t.credit+': '+media.credit.author+' · '+media.credit.license;}
+  const photoKind=media=>photoCopy[language()][media.kind==='personal'&&!media.credit.url?'supplied':media.kind];
+  function creditText(media){const t=photoCopy[language()];return media.kind==='personal'?photoKind(media):t.credit+': '+media.credit.author+' · '+media.credit.license;}
   function showPhoto(withDetails=false){
     const guide=data?.guide[selected],media=currentImage(guide);if(!media)return;
     const i=localIndex(),img=photoDialog.querySelector('img'),t=readerCopy[language()],story=stories[selected];img.src=media.src;img.alt=media.alt[i];img.width=media.width;img.height=media.height;
@@ -96,7 +97,9 @@
     }
     photoDialog.querySelector('h2').textContent=placeName({label:selected});photoDialog.querySelector('button').setAttribute('aria-label',photoCopy[language()].close);
     photoDialog.querySelector('figcaption').textContent=media.caption?.[i]||guide.names[i];
-    const source=photoDialog.querySelector('.atlas-dialog-credit');source.href=media.credit.url;source.textContent=creditText(media)+' ↗';
+    const source=photoDialog.querySelector('.atlas-dialog-credit');
+    if(media.credit.url) source.href=media.credit.url;else source.removeAttribute('href');
+    source.textContent=creditText(media)+(media.credit.url?' ↗':'');
     if(!photoDialog.open){photoDialog.showModal();photoDialog.scrollTop=0;}
   }
   photoDialog.querySelector('button').addEventListener('click',()=>photoDialog.close());
@@ -109,10 +112,11 @@
     const media=currentImage(guide),art=section.querySelector('[data-atlas-art]');art.replaceChildren();art.classList.toggle('is-academic',Boolean(!media&&story?.academic));art.classList.toggle('has-photo',Boolean(media));
     if(media||story?.image){const img=new Image();img.src=media?.src||story.image;img.alt=media?.alt[i]||story.names[i];img.loading='lazy';img.decoding='async';if(media){img.width=media.width;img.height=media.height;img.style.objectPosition=media.position;}
       art.append(img);if(media){const open=document.createElement('button');open.type='button';open.dataset.atlasPhoto='';open.className='atlas-photo-open';open.setAttribute('aria-label',photoCopy[language()].open+' · '+placeName(point));open.textContent='↗';
-        const kind=document.createElement('span');kind.className='atlas-photo-kind';kind.textContent=photoCopy[language()][media.kind];art.append(kind,open);}}
+        const kind=document.createElement('span');kind.className='atlas-photo-kind';kind.textContent=photoKind(media);art.append(kind,open);}}
     else {const icon=document.createElement('span');icon.textContent=story?.icon||'🧭';icon.setAttribute('aria-hidden','true');art.append(icon);}
-    const imageCredit=section.querySelector('[data-atlas-image-credit]');imageCredit.hidden=!media;
-    if(media){imageCredit.href=media.credit.url;imageCredit.textContent=readerCopy[language()].photo;imageCredit.title=creditText(media);imageCredit.setAttribute('aria-label',creditText(media));}
+    const imageCredit=section.querySelector('[data-atlas-image-credit]');imageCredit.hidden=!media?.credit.url;
+    if(media?.credit.url){imageCredit.href=media.credit.url;imageCredit.textContent=readerCopy[language()].photo;imageCredit.title=creditText(media);imageCredit.setAttribute('aria-label',creditText(media));}
+    else imageCredit.removeAttribute('href');
     const imageCaption=section.querySelector('[data-atlas-photo-caption]');imageCaption.textContent=media?.caption?.[i]||'';imageCaption.hidden=!media?.caption;
     const choices=section.querySelector('[data-atlas-photo-choices]');choices.hidden=!guide?.personalImage;choices.replaceChildren();
     if(guide?.personalImage){const names=[['地方实景','我的照片'],['The place','My photo'],['Le lieu','Ma photo'],['El lugar','Mi foto']][i];['place','personal'].forEach((value,n)=>{const b=document.createElement('button');b.type='button';b.dataset.atlasPhotoVariant=value;b.textContent=names[n];b.setAttribute('aria-pressed',String(photoVariant===value));choices.append(b);});}
@@ -149,7 +153,7 @@
   }
   function loadData(){
     if(window.JIAKE_ATLAS_DATA)return Promise.resolve(window.JIAKE_ATLAS_DATA);
-    return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('maps/atlas-data.js?v=11',baseURL).href;script.async=true;script.onload=()=>window.JIAKE_ATLAS_DATA?resolve(window.JIAKE_ATLAS_DATA):reject(new Error('Atlas data missing'));script.onerror=()=>reject(new Error('Atlas data unavailable'));document.head.append(script);});
+    return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('maps/atlas-data.js?v=13',baseURL).href;script.async=true;script.onload=()=>window.JIAKE_ATLAS_DATA?resolve(window.JIAKE_ATLAS_DATA):reject(new Error('Atlas data missing'));script.onerror=()=>reject(new Error('Atlas data unavailable'));document.head.append(script);});
   }
   function styleCountry(feature){const p=palette(),seen=countries.has(feature.properties.iso)||feature.properties.iso==='TWN';return {color:seen?p.sage:p.muted,weight:seen?1.1:.55,opacity:seen?.85:.3,fillColor:seen?p.sage:p.muted,fillOpacity:seen?.3:.07};}
   function styleProvince(){return {color:palette().sage,weight:.7,opacity:.35,fillOpacity:0};}

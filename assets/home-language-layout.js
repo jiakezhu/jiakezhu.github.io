@@ -2,9 +2,31 @@
   const applyLanguage=window.setLang;
   const languages=['zh','en','fr','es'];
   // Reserve each component's longest translation at its actual responsive width.
-  // Measure only on load, font readiness, resize, or a portfolio layout change.
-  const selector='.s-title,.hero-name,.hero-tagline,.hero-actions,.hero-contact,.hero-now,.hero-footer,.about-text,.stat-box,.edu-card,.tl-item,.project-controls,.proj-group-head,.proj-body,.proj-action,.project-proof,#honors .honors-grid,.journey-panel,.life-card,.jp-ms,.jp-eu-ms,.portal-copy,.footer-sub';
+  // Measure only on load, font readiness, resize, or a map layout change.
+  const selector='.s-title,.hero-name,.hero-tagline,.hero-actions,.hero-contact,.hero-now,.hero-footer,.about-text,.stat-box,.edu-card,.tl-item,#honors .honors-grid,.journey-panel,.life-card,.jp-ms,.jp-eu-ms,.portal-copy,.footer-sub';
   const components=[...document.querySelectorAll(selector)];
+  const initialHash=location.hash;
+  const homeStyles=document.getElementById('home-styles');
+  // Direct chapter links can land before the deferred stylesheet and fonts.
+  let pendingTarget=/^#(?:experience|projects|work-[a-z]+|project-[a-z-]+|paris-video)$/.test(initialHash)&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'
+    ? document.getElementById(initialHash.slice(1)) : null;
+  function alignDeepLink() {
+    if(!pendingTarget||location.hash!==initialHash||(homeStyles&&homeStyles.media!=='all'))return false;
+    const navBottom=document.getElementById('nav')?.getBoundingClientRect().bottom||0;
+    const delta=pendingTarget.getBoundingClientRect().top-navBottom-18;
+    if(Math.abs(delta)>2)window.scrollTo({top:scrollY+delta,behavior:'instant'});
+    return true;
+  }
+  if(pendingTarget){
+    const observer=new ResizeObserver(alignDeepLink);
+    const cancel=()=>{pendingTarget=null;observer.disconnect();};
+    observer.observe(document.body);
+    for(const type of ['pointerdown','wheel','touchstart','keydown','hashchange']) window.addEventListener(type,cancel,{once:true,passive:true});
+    homeStyles?.addEventListener('load',()=>{if(pendingTarget)document.fonts.ready.then(scheduleMeasure);},{once:true});
+    window.addEventListener('load',alignDeepLink,{once:true});
+    // Stop correcting once the startup measurements settle, or immediately on input.
+    setTimeout(()=>{alignDeepLink();cancel();},1600);
+  }
   let measuring=false, resizeTimer, scheduled=false;
   function readingAnchor() {
     if(scrollY<100) return null;
@@ -13,6 +35,7 @@
     return element?{element,top:element.getBoundingClientRect().top}:null;
   }
   function keepAnchor(anchor) {
+    if(alignDeepLink())return;
     if(anchor) window.scrollBy({top:anchor.element.getBoundingClientRect().top-anchor.top,behavior:'instant'});
   }
   function measure() {
@@ -50,8 +73,6 @@
     else setTimeout(run,0);
   }
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(scheduleMeasure,120);});
-  document.querySelector('.project-controls')?.addEventListener('click',scheduleMeasure);
-  document.querySelectorAll('.project-expand').forEach(button=>button.addEventListener('click',scheduleMeasure));
   document.querySelector('.map-tabs-wrap')?.addEventListener('click',scheduleMeasure);
   document.addEventListener('jiake:introend',scheduleMeasure);
   document.fonts.ready.then(scheduleMeasure);

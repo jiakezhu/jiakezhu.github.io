@@ -74,16 +74,24 @@ async function rateKey(request, secret, now) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
+function cleanMessage(value) {
+  if (typeof value !== 'string' || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)) return { error: 'invalid' };
+  const message = value.replace(/\r\n?/g, '\n').normalize('NFC').trim();
+  if (!message) return { error: 'required' };
+  if (message.length > 600) return { error: 'tooLong' };
+  return { message };
+}
+
 export function validateNote(input) {
-  if (typeof input.nickname !== 'string' || typeof input.message !== 'string' ||
+  if (typeof input.nickname !== 'string' ||
       typeof input.submission !== 'string' || !submissionPattern.test(input.submission) ||
       (input.website !== undefined && input.website !== '') ||
-      /[\u0000-\u001f\u007f]/.test(input.nickname) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(input.message)) return { error: 'invalid' };
+      /[\u0000-\u001f\u007f]/.test(input.nickname)) return { error: 'invalid' };
   const nickname = input.nickname.normalize('NFC').trim();
-  const message = input.message.replace(/\r\n?/g, '\n').normalize('NFC').trim();
-  if (!message) return { error: 'required' };
-  if (nickname.length > 32 || message.length > 600) return { error: 'tooLong' };
-  return { nickname, message, submission: input.submission };
+  const cleaned = cleanMessage(input.message);
+  if (cleaned.error) return cleaned;
+  if (nickname.length > 32) return { error: 'tooLong' };
+  return { nickname, message: cleaned.message, submission: input.submission };
 }
 
 async function listNotes(url, env, headers, state) {
@@ -91,9 +99,11 @@ async function listNotes(url, env, headers, state) {
   const before = raw === null ? Number.MAX_SAFE_INTEGER : Number(raw);
   if (raw !== null && (!/^[1-9]\d{0,15}$/.test(raw) || !Number.isSafeInteger(before))) return error('invalid', 400, headers);
   const { results } = await env.DB.prepare(
-    'SELECT id, nickname, message, created_at AS createdAt FROM notes WHERE state = ? AND id < ? ORDER BY id DESC LIMIT ?'
+    'SELECT n.id, n.nickname, n.message, n.created_at AS createdAt, r.message AS replyMessage, r.created_at AS replyAt ' +
+    'FROM notes n LEFT JOIN replies r ON r.note_id = n.id WHERE n.state = ? AND n.id < ? ORDER BY n.id DESC LIMIT ?'
   ).bind(state, before, notesPerPage + 1).all();
-  const notes = results.slice(0, notesPerPage);
+  const notes = results.slice(0, notesPerPage).map(({ replyMessage, replyAt, ...note }) =>
+    replyMessage ? { ...note, reply: { message: replyMessage, createdAt: replyAt } } : note);
   return json({ notes, before: results.length > notesPerPage ? notes.at(-1).id : null }, 200, headers);
 }
 
@@ -120,6 +130,27 @@ async function submit(request, env, headers) {
   return error('slowDown', 429, headers);
 }
 
+async function replyToNote({ id, state, message: input }, env, headers) {
+  if (state !== 'pending' && state !== 'public') return error('invalid', 400, headers);
+  const { message, error: code } = cleanMessage(input);
+  if (code) return error(code, 400, headers);
+  const save = env.DB.prepare(
+    'INSERT INTO replies (note_id, message, created_at) ' +
+    'SELECT id, ?, ? FROM notes WHERE id = ? AND state = ? ' +
+    'ON CONFLICT(note_id) DO UPDATE SET created_at = CASE WHEN replies.message = excluded.message ' +
+    'THEN replies.created_at ELSE excluded.created_at END, message = excluded.message RETURNING note_id'
+  ).bind(message, Date.now(), id, state);
+  const changes = [save];
+  if (state === 'pending') {
+    // The public note and its reply become visible together, never half-published.
+    changes.push(env.DB.prepare(
+      "UPDATE notes SET state = 'public' WHERE state = 'pending' AND id = ? AND EXISTS (SELECT 1 FROM replies WHERE note_id = ?)"
+    ).bind(id, id));
+  }
+  const [result] = await env.DB.batch(changes);
+  return result.results.length ? json({ status: 'public' }, 200, headers) : error('stateChanged', 409, headers);
+}
+
 async function review(request, url, env, headers) {
   if (!await reviewAuthorized(request, env)) return error('unauthorized', 401, headers);
   if (request.method === 'GET') {
@@ -129,7 +160,9 @@ async function review(request, url, env, headers) {
   const body = await readJson(request);
   if (body.error) return error(body.error, body.status, headers);
   const { id, action } = body.value;
-  if (!Number.isSafeInteger(id) || id < 1 || !['publish', 'hide'].includes(action)) return error('invalid', 400, headers);
+  if (!Number.isSafeInteger(id) || id < 1) return error('invalid', 400, headers);
+  if (action === 'reply') return replyToNote(body.value, env, headers);
+  if (!['publish', 'hide'].includes(action)) return error('invalid', 400, headers);
   const state = action === 'publish' ? 'public' : 'hidden';
   const result = await env.DB.prepare('UPDATE notes SET state = ? WHERE id = ? RETURNING id').bind(state, id).first();
   return result ? json({ status: state }, 200, headers) : error('notFound', 404, headers);

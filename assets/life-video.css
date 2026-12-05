@@ -1,0 +1,32 @@
+#life .life-video-card {
+  grid-column:1/-1; display:block; min-width:0; padding:0; overflow:hidden; border-radius:clamp(14px,2vw,20px);
+  background:var(--bg); border:1px solid var(--border-s); color:var(--text); text-decoration:none; text-align:start;
+  scroll-margin-top:calc(var(--nav-height) + 18px);
+}
+#life .life-video-card:hover { border-color:var(--border); }
+#life .life-video-card:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+html:has(#paris-video:target) .music-notice { visibility:hidden; pointer-events:none; }
+#life .life-video-media { display:block; position:relative; overflow:hidden; aspect-ratio:16/9; background:#191815; }
+/* The source is a YouTube screenshot. Crop to its 780 × 439 video area, not the page chrome. */
+#life .life-video-media img { display:block; position:absolute; width:102.57%; max-width:none; height:auto; left:50%; top:-16.9%; transform:translateX(-50%); }
+#life .life-video-play {
+  position:absolute; left:50%; top:50%; display:grid; place-items:center; transform:translate(-50%,-50%); pointer-events:none;
+  width:clamp(48px,6vw,74px); height:clamp(48px,6vw,74px); border-radius:50%; border:1px solid #fff9;
+  color:#fff; background:#161616ad; box-shadow:0 3px 22px #0004; backdrop-filter:blur(5px); transition:background .25s,transform .25s;
+}
+#life .life-video-card:is(:hover,:focus-visible) .life-video-play { background:#161616e6; transform:translate(-50%,-50%) scale(1.06); }
+#life .life-video-copy { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px 25px; padding:clamp(17px,2.7vw,30px); }
+#life .life-video-info { min-width:0; }
+#life .life-video-meta { display:flex; flex-wrap:wrap; gap:5px 11px; align-items:center; margin-bottom:8px; color:var(--gold); font:720 .69rem/1.45 var(--sans); letter-spacing:.06em; }
+#life .life-video-meta>span + span::before { content:'·'; padding-inline-end:11px; color:var(--muted); }
+#life .life-video-title { color:var(--text); margin:0 0 8px; line-height:1.13; }
+#life .life-video-title-main { display:block; font:650 clamp(1.65rem,3.5vw,3rem)/1.12 var(--sans); letter-spacing:-.045em; }
+#life .life-video-title-sub { display:block; margin-top:4px; color:var(--muted); font:630 clamp(.84rem,1.43vw,1rem)/1.4 var(--sans); }
+#life .life-video-desc { max-width:680px; color:var(--muted); font-size:.86rem; line-height:1.72; text-wrap:pretty; }
+#life .life-video-cta { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; color:var(--gold); font:740 .76rem/1.4 var(--sans); }
+#life .life-video-card:hover .life-video-cta { border-color:var(--gold); }
+@media(max-width:600px) {
+  #life .life-video-copy { grid-template-columns:minmax(0,1fr); }
+  #life .life-video-cta { justify-self:start; }
+}
+@media(prefers-reduced-motion:reduce) { #life .life-video-play { transition:none; } }

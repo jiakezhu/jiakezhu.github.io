@@ -61,6 +61,44 @@ test('validates origin, required text, byte limits and configured CORS', async (
   } finally { await runtime.dispose(); }
 });
 
+test('only the owner can reply to a selected note; publishing, editing and hiding preserve the pair', async () => {
+  const runtime = await open();
+  try {
+    const post = body => request(runtime, '/notes', { method: 'POST', body });
+    await post(note('First visit', { nickname: 'Guest A' }));
+    await post(note('What a lovely atlas!', { nickname: 'Guest B' }));
+    const pending = await notesFrom(runtime, '/review?state=pending', { authorized: true });
+    const selected = pending.find(item => item.nickname === 'Guest B');
+    const patch = (body, authorized = true) => request(runtime, '/review', { method: 'PATCH', body, authorized });
+    const reply = { id: selected.id, action: 'reply', state: 'pending', message: '谢谢你！\r\nThanks for reading.' };
+    assert.equal((await patch(reply, false)).status, 401);
+    assert.equal((await patch({ ...reply, message: '  ' })).status, 400);
+    assert.equal((await patch({ ...reply, message: '好'.repeat(601) })).status, 400);
+    assert.equal((await patch({ ...reply, state: 'public' })).status, 409);
+    assert.deepEqual(await notesFrom(runtime, '/notes'), []);
+    assert.equal((await patch(reply)).status, 200);
+    const [published, ...others] = await notesFrom(runtime, '/notes');
+    assert.equal(others.length, 0);
+    assert.equal(published.id, selected.id);
+    assert.equal(published.reply.message, '谢谢你！\nThanks for reading.');
+    assert(Number.isSafeInteger(published.reply.createdAt));
+    assert.deepEqual(Object.keys(published.reply).sort(), ['createdAt', 'message']);
+    const [stillPending] = await notesFrom(runtime, '/review?state=pending', { authorized: true });
+    assert.equal(stillPending.nickname, 'Guest A');
+    assert(!stillPending.reply);
+    assert.equal((await patch({ ...reply, state: 'public', message: 'Edited response.' })).status, 200);
+    const [edited] = await notesFrom(runtime, '/notes');
+    assert.equal(edited.reply.message, 'Edited response.');
+    assert.equal((await patch({ id: selected.id, action: 'hide' })).status, 200);
+    assert.equal((await patch({ ...reply, state: 'public' })).status, 409);
+    assert.deepEqual(await notesFrom(runtime, '/notes'), []);
+    const [hidden] = await notesFrom(runtime, '/review?state=hidden', { authorized: true });
+    assert.equal(hidden.reply.message, 'Edited response.');
+    assert.equal((await patch({ id: selected.id, action: 'publish' })).status, 200);
+    assert.deepEqual(await notesFrom(runtime, '/notes'), [edited]);
+  } finally { await runtime.dispose(); }
+});
+
 test('limits a burst of submissions atomically and does not store a raw address', async () => {
   const runtime = await open();
   try {
@@ -91,15 +129,22 @@ test('public notes paginate by cursor and skip hidden entries', async () => {
   } finally { await runtime.dispose(); }
 });
 
-test('a stored note survives a worker restart', async () => {
+test('a stored note and owner reply survive a worker restart', async () => {
   const location = await mkdtemp(path.join(tmpdir(), 'jiake-guestbook-test-'));
   let runtime = await open(location);
   try {
     assert.equal((await request(runtime, '/notes', { method: 'POST', body: note('Persisted across restart') })).status, 201);
+    const [noteToAnswer] = await notesFrom(runtime, '/review', { authorized: true });
+    const result = await request(runtime, '/review', {
+      method: 'PATCH', authorized: true,
+      body: { id: noteToAnswer.id, action: 'reply', state: 'pending', message: 'Saved from the owner’s inbox.' }
+    });
+    assert.equal(result.status, 200);
     await runtime.dispose();
     runtime = await open(location);
-    const pending = await notesFrom(runtime, '/review', { authorized: true });
-    assert.equal(pending[0].message, 'Persisted across restart');
+    const [published] = await notesFrom(runtime, '/notes');
+    assert.equal(published.message, 'Persisted across restart');
+    assert.equal(published.reply.message, 'Saved from the owner’s inbox.');
   } finally {
     await runtime.dispose();
     await rm(location, { recursive: true, force: true });

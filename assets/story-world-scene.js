@@ -1,4 +1,4 @@
-import { createStoryTerminals } from './story-world-terminals.js?v=12';
+import { createStoryTerminals } from './story-world-terminals.js?v=13';
 import * as T from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 import { OrbitControls } from './story-vendor/controls/OrbitControls.js';
@@ -194,7 +194,6 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   const photo=async(path,ratio)=>{const image=await new T.TextureLoader().loadAsync(path);return makeCanvas(ratio,(ctx,w,h)=>{
     ctx.fillStyle='#08151c';ctx.fillRect(0,0,w,h);const scale=Math.min(w/image.image.width,h/image.image.height),dw=image.image.width*scale,dh=image.image.height*scale;ctx.drawImage(image.image,(w-dw)/2,(h-dh)/2,dw,dh);image.dispose();
   });};
-  const comicPages=await Promise.all([1,2,3,4].map(n=>photo(new URL(`../images/comic/page-${String(n).padStart(2,'0')}-small.webp`,document.baseURI).href,1.63)));
   const covers=await Promise.all([...document.querySelectorAll('.journal-card-cover img')].slice(0,6).map(img=>photo(img.src,1.17)));
   const vendingCovers=await Promise.all([...document.querySelectorAll('.journal-card-cover img')].slice(0,6).map(img=>photo(img.src,.854)));
   const slides=[],screenMaterials={};

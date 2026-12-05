@@ -44,28 +44,26 @@
       "China"
     ],
     "image": {
-      "src": "images/atlas/scene-xianxiang-ningbo-e873c753.webp",
-      "width": 1600,
-      "height": 771,
+      "src": "images/atlas/xianxiang-ponds-aerial.webp",
+      "width": 900,
+      "height": 1488,
       "alt": [
-        "咸祥象山港北岸的渔船、蓝色海湾与潮汐滩涂",
-        "Fishing boats, blue water and tidal flats on the Xianxiang shore of Xiangshan Bay",
-        "Bateaux de pêche, baie bleue et vasière sur le rivage de Xianxiang",
-        "Barcos pesqueros, bahía azul y marisma en la costa de Xianxiang"
+        "咸祥山脚下成片水塘的航拍",
+        "Aerial view of ponds below forested hills in Xianxiang",
+        "Vue aérienne des étangs au pied des collines boisées de Xianxiang",
+        "Vista aérea de los estanques al pie de las colinas boscosas de Xianxiang"
       ],
-      "kind": "reference",
+      "kind": "personal",
       "credit": {
-        "author": "Cz4523",
-        "url": "https://commons.wikimedia.org/wiki/File:Xiangshan_Harbor_Bridge_(Line_12,_Ningbo_Rail_Transit),_2026-10-18_02.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "author": "Photograph supplied by the site owner; photographer not specified",
+        "license": "No public reuse license specified"
       },
-      "position": "0% 50%",
+      "position": "50% 26%",
       "caption": [
-        "咸祥 · 象山港北岸的渔船与潮汐海岸",
-        "Xianxiang · fishing boats and tidal shore on northern Xiangshan Bay",
-        "Xianxiang · bateaux de pêche et rivage à marée au nord de la baie de Xiangshan",
-        "Xianxiang · barcos pesqueros y costa de mareas al norte de la bahía de Xiangshan"
+        "咸祥 · 山脚下的水塘",
+        "Xianxiang · ponds at the foot of the hills",
+        "Xianxiang · les étangs au pied des collines",
+        "Xianxiang · estanques al pie de las colinas"
       ]
     },
     "summary": [
@@ -5150,6 +5148,246 @@
       "Luxembourg-ville mêle plateaux, vallées et fortifications historiques, qui donnent au paysage urbain un relief singulier.",
       "La ciudad de Luxemburgo combina alturas, valles y fortificaciones históricas, creando un paisaje urbano de relieve singular."
     ]
+  },
+  "Deyang": {
+    "names": ["德阳", "Deyang", "Deyang", "Deyang"],
+    "intro": [
+      "三星堆在德阳下辖的广汉，遗址就在鸭子河畔。宽眉大眼的青铜面具、青铜神树和玉器，让几千年前的古蜀有了具体的模样。",
+      "Sanxingdui lies by the Yazi River in Guanghan, part of Deyang. Wide-eyed bronze masks, bronze trees and jade objects give the ancient kingdom of Shu a face.",
+      "À Guanghan, dans la préfecture de Deyang, le site de Sanxingdui borde la rivière Yazi. Masques de bronze aux grands yeux, arbres de bronze et objets en jade donnent un visage à l’ancien royaume de Shu.",
+      "Sanxingdui está a orillas del río Yazi, en Guanghan, dentro de Deyang. Máscaras de bronce de ojos enormes, árboles de bronce y piezas de jade dan rostro al antiguo reino de Shu."
+    ],
+    "summary": [
+      "从广汉三星堆的青铜面具，看见古蜀的模样。",
+      "The bronze faces of ancient Shu, at Sanxingdui in Guanghan.",
+      "Les visages de bronze de l’ancien Shu à Sanxingdui, à Guanghan.",
+      "Los rostros de bronce del antiguo Shu en Sanxingdui, Guanghan."
+    ],
+    "highlights": [
+      ["三星堆博物馆", "青铜面具", "鸭子河畔遗址"],
+      ["Sanxingdui Museum", "Bronze masks", "Yazi River archaeological site"],
+      ["Musée de Sanxingdui", "Masques de bronze", "Site archéologique au bord de la Yazi"],
+      ["Museo de Sanxingdui", "Máscaras de bronce", "Yacimiento junto al río Yazi"]
+    ],
+    "country": ["中国", "China", "Chine", "China"],
+    "source": {"url": "https://zhuanti.mct.gov.cn/sxdbwg2022.html"},
+    "image": {
+      "src": "images/atlas/sichuan-deyang.webp",
+      "width": 1080,
+      "height": 720,
+      "alt": [
+        "德阳广汉三星堆博物馆展出的青铜面具，宽眉大眼、双耳外展",
+        "Wide-eyed bronze mask with flared ears at Sanxingdui Museum in Guanghan, Deyang",
+        "Masque de bronze aux grands yeux et aux oreilles évasées, au musée de Sanxingdui à Guanghan",
+        "Máscara de bronce de ojos grandes y orejas abiertas en el Museo de Sanxingdui, Guanghan"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "Gary Todd",
+        "url": "https://commons.wikimedia.org/wiki/File:Ancient_Bronze_Mask_from_Sanxingdui_(9951438235).jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "position": "50% 55%",
+      "caption": [
+        "德阳广汉 · 三星堆博物馆的青铜面具",
+        "Guanghan, Deyang · bronze mask at Sanxingdui Museum",
+        "Guanghan, Deyang · masque de bronze au musée de Sanxingdui",
+        "Guanghan, Deyang · máscara de bronce en el Museo de Sanxingdui"
+      ]
+    }
+  },
+  "Zigong": {
+    "names": ["自贡", "Zigong", "Zigong", "Zigong"],
+    "intro": [
+      "入夜后，中华彩灯大世界的大型灯组一片片亮起来。自贡也不只有灯：老盐井讲的是这座城的井盐历史，大山铺的化石则把时间推回了恐龙时代。",
+      "After dark, lantern installations light up the Chinese Lantern World in Zigong. The city’s old wells tell a different story, of a town built on salt; the fossils at Dashanpu go back much further.",
+      "À la nuit tombée, les grandes lanternes s’allument au parc des lanternes de Zigong. Les anciens puits racontent l’histoire d’une ville bâtie sur le sel ; les fossiles de Dashanpu remontent bien plus loin encore.",
+      "Al caer la noche se encienden los grandes conjuntos de faroles de Zigong. Los antiguos pozos cuentan la historia de una ciudad que creció con la sal; los fósiles de Dashanpu se remontan mucho más atrás."
+    ],
+    "summary": [
+      "彩灯照亮自贡的夜，盐井和恐龙化石讲着更久远的故事。",
+      "Lanterns after dark, salt wells and dinosaur fossils in Zigong.",
+      "À Zigong : lanternes à la nuit tombée, puits de sel et fossiles de dinosaures.",
+      "Zigong entre faroles encendidos, pozos de sal y fósiles de dinosaurios."
+    ],
+    "highlights": [
+      ["中华彩灯大世界", "燊海井", "自贡恐龙博物馆"],
+      ["Chinese Lantern World", "Shenhai Salt Well", "Zigong Dinosaur Museum"],
+      ["Parc des lanternes", "Puits de sel de Shenhai", "Musée des dinosaures de Zigong"],
+      ["Parque de los Faroles", "Pozo de sal de Shenhai", "Museo de Dinosaurios de Zigong"]
+    ],
+    "country": ["中国", "China", "Chine", "China"],
+    "source": {"url": "https://www.mct.gov.cn/whzx/qgwhxxlb/sc/201812/t20181228_836710.htm"},
+    "image": {
+      "src": "images/atlas/sichuan-zigong.webp",
+      "width": 1080,
+      "height": 608,
+      "alt": [
+        "自贡中华彩灯大世界的彩色大型灯组横跨夜色",
+        "Large multicolored lantern installations at the Chinese Lantern World in Zigong at night",
+        "Grandes installations de lanternes multicolores au parc des lanternes de Zigong, de nuit",
+        "Grandes conjuntos de faroles multicolores en el parque de Zigong, de noche"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "PermanentM",
+        "url": "https://commons.wikimedia.org/wiki/File:Zigong_Chinese_Lantern_World,Feb_2023.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "position": "50% 45%",
+      "caption": [
+        "自贡 · 入夜后的中华彩灯大世界",
+        "Zigong · Chinese Lantern World after dark",
+        "Zigong · le parc des lanternes à la nuit tombée",
+        "Zigong · el Parque de los Faroles al anochecer"
+      ]
+    }
+  },
+  "Leshan": {
+    "names": ["乐山", "Leshan", "Leshan", "Leshan"],
+    "intro": [
+      "岷江、青衣江和大渡河在乐山相汇。大佛就坐在临江的红崖里；从江上看，凌云山的石壁衬着整座坐佛。",
+      "Three rivers meet at Leshan: the Min, the Qingyi and the Dadu. Seen from the water, the seated Giant Buddha is framed by the red cliffs of Lingyun Mountain.",
+      "Trois rivières se rejoignent à Leshan : la Min, la Qingyi et la Dadu. Vu de l’eau, le grand Bouddha assis se découpe dans les falaises rouges du mont Lingyun.",
+      "En Leshan confluyen tres ríos: el Min, el Qingyi y el Dadu. Desde el agua, los acantilados rojizos del monte Lingyun enmarcan la figura sentada del Gran Buda."
+    ],
+    "summary": [
+      "三江相汇的地方，乐山大佛坐在一整面红崖里。",
+      "The Giant Buddha sits in a red cliff where three rivers meet.",
+      "Le grand Bouddha est assis dans une falaise rouge au confluent de trois rivières.",
+      "El Gran Buda está esculpido en un acantilado rojo donde confluyen tres ríos."
+    ],
+    "highlights": [
+      ["乐山大佛", "凌云山红崖", "三江汇流"],
+      ["Leshan Giant Buddha", "Lingyun Mountain cliffs", "Three rivers' confluence"],
+      ["Grand Bouddha de Leshan", "Falaises du mont Lingyun", "Confluent des trois rivières"],
+      ["Gran Buda de Leshan", "Acantilados del monte Lingyun", "Confluencia de los tres ríos"]
+    ],
+    "country": ["中国", "China", "Chine", "China"],
+    "source": {"url": "https://whc.unesco.org/en/list/779/"},
+    "image": {
+      "src": "images/atlas/sichuan-leshan.webp",
+      "width": 1080,
+      "height": 720,
+      "alt": [
+        "从江面方向看乐山大佛，完整的坐佛嵌在凌云山红色崖壁之间",
+        "Full frontal view of the seated Leshan Giant Buddha between red cliffs, from the river",
+        "Vue de face, depuis la rivière, du grand Bouddha assis entre les falaises rouges de Leshan",
+        "Vista frontal desde el río del Gran Buda de Leshan, sentado entre acantilados rojos"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "Bernt Rostad · Wikimedia edit by Rbmk",
+        "url": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "position": "50% 62%",
+      "caption": [
+        "乐山 · 从江上看凌云山崖壁上的大佛",
+        "Leshan · the Giant Buddha from the river",
+        "Leshan · le grand Bouddha vu depuis la rivière",
+        "Leshan · el Gran Buda visto desde el río"
+      ]
+    }
+  },
+  "Mianyang": {
+    "names": ["绵阳", "Mianyang", "Mianyang", "Mianyang"],
+    "intro": [
+      "越王楼立在涪江边，入夜后，一层层檐角和桥上的灯一起映在水里。沿岸是三江半岛一带，从富乐山又能换个角度俯瞰绵阳。",
+      "Yuewang Tower rises above the Fu River. After dark, its tiers and the lights on the bridge reflect in the water. The Sanjiang Peninsula is nearby; Fule Hill offers a view back over Mianyang.",
+      "La tour Yuewang domine la rivière Fu. La nuit, ses étages illuminés et les lumières du pont se reflètent dans l’eau. Tout près, la péninsule de Sanjiang longe la rivière ; depuis le mont Fule, on voit Mianyang d’en haut.",
+      "La torre Yuewang se alza junto al río Fu. Por la noche sus pisos iluminados y las luces del puente se reflejan en el agua. Cerca queda la península de Sanjiang; el monte Fule ofrece otra vista de Mianyang."
+    ],
+    "summary": [
+      "入夜后，越王楼的灯倒映在绵阳的涪江里。",
+      "Yuewang Tower lights up the banks of Mianyang’s Fu River.",
+      "La tour Yuewang se reflète dans la rivière Fu à Mianyang.",
+      "La torre Yuewang se refleja en el río Fu a su paso por Mianyang."
+    ],
+    "highlights": [
+      ["越王楼", "涪江与三江半岛", "富乐山"],
+      ["Yuewang Tower", "Fu River and Sanjiang Peninsula", "Fule Hill"],
+      ["Tour Yuewang", "Rivière Fu et péninsule de Sanjiang", "Mont Fule"],
+      ["Torre Yuewang", "Río Fu y península de Sanjiang", "Monte Fule"]
+    ],
+    "country": ["中国", "China", "Chine", "China"],
+    "source": {"url": "https://www.cicphoto.com/cn/view14424666"},
+    "image": {
+      "src": "images/atlas/sichuan-mianyang.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": [
+        "绵阳越王楼的金色灯光和桥灯映在夜晚的涪江上",
+        "The illuminated Yuewang Tower and bridge lights reflected in the Fu River in Mianyang",
+        "La tour Yuewang éclairée et les lumières du pont se reflètent dans la rivière Fu à Mianyang",
+        "La torre Yuewang iluminada y las luces del puente se reflejan en el río Fu, en Mianyang"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "沧海夜风",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%B6%8A%E7%8E%8B%E6%A5%BC%E5%A4%9C%E6%99%AF.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "position": "50% 48%",
+      "caption": [
+        "绵阳 · 涪江边的越王楼夜景",
+        "Mianyang · Yuewang Tower on the Fu River at night",
+        "Mianyang · la tour Yuewang de nuit au bord de la rivière Fu",
+        "Mianyang · la torre Yuewang de noche junto al río Fu"
+      ]
+    }
+  },
+  "Dujiangyan": {
+    "names": ["都江堰", "Dujiangyan", "Dujiangyan", "Dujiangyan"],
+    "intro": [
+      "岷江出山进入成都平原，在鱼嘴处分成内江和外江。俯看安澜索桥和两道水流，比起只看一段河岸，更能看清都江堰是怎么分水的。",
+      "The Min River enters the Chengdu Plain at Dujiangyan, where the Fish Mouth levee divides it into two channels. From above, the footbridge and the split in the river make the workings of the old irrigation system easy to see.",
+      "En arrivant dans la plaine de Chengdu, la rivière Min se divise en deux bras à la digue dite du « Bec de poisson ». Depuis les hauteurs, le pont suspendu d’Anlan et les deux bras permettent de comprendre comment l’aménagement répartit l’eau.",
+      "Al llegar a la llanura de Chengdu, el río Min se divide en dos brazos en el dique conocido como Boca de Pez. Desde lo alto, el puente colgante de Anlan y ambos brazos permiten ver cómo se reparte el agua."
+    ],
+    "summary": [
+      "鱼嘴把岷江分成两道水流，安澜索桥横跨其上。",
+      "The Fish Mouth levee sends the Min River into two channels beneath Anlan Bridge.",
+      "La digue du « Bec de poisson » sépare la rivière Min en deux bras sous le pont d’Anlan.",
+      "El dique Boca de Pez divide el río Min en dos brazos bajo el puente de Anlan."
+    ],
+    "highlights": [
+      ["鱼嘴分水堤", "安澜索桥", "岷江内江与外江"],
+      ["Fish Mouth levee", "Anlan Suspension Bridge", "Min River’s two channels"],
+      ["Digue du « Bec de poisson »", "Pont suspendu d’Anlan", "Deux bras de la rivière Min"],
+      ["Dique Boca de Pez", "Puente colgante de Anlan", "Dos brazos del río Min"]
+    ],
+    "country": ["中国", "China", "Chine", "China"],
+    "source": {"url": "https://whc.unesco.org/en/list/1001/"},
+    "image": {
+      "src": "images/atlas/sichuan-dujiangyan.webp",
+      "width": 1080,
+      "height": 757,
+      "alt": [
+        "从高处看都江堰鱼嘴分水堤、横跨两道水流的安澜索桥和远山",
+        "View from above of Dujiangyan’s Fish Mouth levee, Anlan Suspension Bridge over both river channels, and distant mountains",
+        "Vue en hauteur de la digue du « Bec de poisson », du pont d’Anlan sur les deux bras de la rivière et des montagnes",
+        "Vista elevada del dique Boca de Pez, del puente de Anlan sobre los dos brazos del río y de las montañas"
+      ],
+      "kind": "reference",
+      "credit": {
+        "author": "星星",
+        "url": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "position": "50% 66%",
+      "caption": [
+        "都江堰 · 鱼嘴分水堤与安澜索桥",
+        "Dujiangyan · Fish Mouth levee and Anlan Suspension Bridge",
+        "Dujiangyan · digue du « Bec de poisson » et pont suspendu d’Anlan",
+        "Dujiangyan · dique Boca de Pez y puente colgante de Anlan"
+      ]
+    }
   },
   "Mont-Saint-Michel": {
     "names": [

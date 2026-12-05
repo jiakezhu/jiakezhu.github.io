@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { Miniflare } from 'miniflare';
@@ -16,8 +16,12 @@ export async function localGuestbook({ origin, ownerToken, rateKey = randomBytes
   });
   try {
     const database = await runtime.getD1Database('DB');
-    const sql = await readFile(new URL('migrations/0001_notes.sql', import.meta.url), 'utf8');
-    await database.batch(sql.split(';').map(statement => statement.trim()).filter(Boolean).map(statement => database.prepare(statement)));
+    const directory = new URL('migrations/', import.meta.url);
+    const files = (await readdir(directory)).filter(name => /^\d+_\w+\.sql$/.test(name)).sort();
+    for (const file of files) {
+      const sql = await readFile(new URL(file, directory), 'utf8');
+      await database.batch(sql.split(';').map(statement => statement.trim()).filter(Boolean).map(statement => database.prepare(statement)));
+    }
     return runtime;
   } catch (error) {
     await runtime.dispose();
