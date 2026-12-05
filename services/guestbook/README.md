@@ -18,7 +18,7 @@ npm test 使用本地 D1，覆盖投稿去重、未审核不可读、回复权�
 
 1. 以站主授权的 Cloudflare 账号建专用 D1 库，把 wrangler.example.toml 复制为本地 wrangler.toml，填入数据库 ID；保留正式 GitHub Pages 页面来源 SITE_ORIGIN。
 2. 按 [Cloudflare D1 文档](https://developers.cloudflare.com/d1/get-started/) 应用 migrations 下的迁移。分别以 Workers 私密变量设置 OWNER_TOKEN 和 RATE_KEY（随机生成、至少 32 字符，仅使用字母、数字和 -_）。不把口令放进前端、链接、命令输出或提交。
-3. 部署 Worker，将确认可用的 HTTPS 地址填到 assets/guestbook-service.json 的 api 字段。首页只读这份配置来判断是否露出入口；未配置时，导航、页尾和蜘蛛侠邀请均保持隐藏，本机预览不受影响。
+3. 部署 Worker，两项私密变量均已设置后，确认公开的 /notes 可读，再将 HTTPS 地址填到 assets/guestbook-service.json 的 api 字段。未配置时，首页入口与 Story 小屋绿牌均不开放，本机预览不受影响。
 4. 用正式地址跨会话验证一条测试消息：待审不可见，站主通过并回复后消息和回复一起出现，撤下后两者都消失。确认后再交付公开入口。
 
 公开接口只返回审核通过的昵称、文字和日期（以及分页用的编号），如有站主回复另含回复文本与时间。内容按纯文本显示，不收集手机号或邮箱。不保存原始 IP；仅对短期频率限制保留带密钥的按日标识，定时清除超过 24 小时的旧值。Worker 请求必须通过服务端口令校验才可读待审留言、通过、撤下或回复。口令识别的是持有者，不绑定姓名、昵称或 GitHub 账号；如果口令泄露，需要在 Worker 配置中轮换。Worker 和 D1 生产资源尚未从本项目创建；配置的 api 留空表示尚未开放。

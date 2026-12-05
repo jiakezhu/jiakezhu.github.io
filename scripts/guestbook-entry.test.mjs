@@ -83,6 +83,29 @@ test('the local site preview serves the Story models, textures, and decoder type
   }
 });
 
+test('the Story green sign and its accessible control share one gated Notes link', () => {
+  const story = read('../story/index.html');
+  assert.match(story, /<button type="button" data-world-notes hidden>/);
+  const world = read('../assets/story-world.js');
+  assert.match(world, /get\('lang'\)|url\.searchParams\.set\('lang',root\.lang\)/);
+  assert.match(world, /serviceUrl\(\)\)\.then\(service=>[\s\S]*?notesEnabled=Boolean\(service\)/);
+  assert.match(world, /onPick:id=>id==='notes'\?openNotes\(\):showSection\(id\)/);
+  assert.match(world, /notesButton\?\.addEventListener\('click',openNotes\)/);
+  const open = world.match(/function openNotes\(\)\{[\s\S]*?\n\}/)[0];
+  for (const enabled of [false, true]) {
+    let address;
+    runInNewContext(open+'\nopenNotes();', {
+      URL, notesEnabled: enabled, root: {lang:'zh'}, sound: null,
+      location: {href:'https://jiakezhu.github.io/story/?lang=zh', assign: url => { address = url.href; }}
+    });
+    assert.equal(address, enabled ? 'https://jiakezhu.github.io/guestbook/?lang=zh' : undefined);
+  }
+  const scene = read('../assets/story-world-scene.js');
+  assert.match(scene, /const greenBoard=objects\.greenSignSquare/);
+  assert.match(scene, /notesFace\.userData\.section='notes'/);
+  assert.match(scene, /if\(enabled\)greenBoard\.add\(notesFace\);else notesFace\?\.removeFromParent\(\)/);
+});
+
 test('the notice and guestbook stay focused on a single SMS conversation', () => {
   const home = read('../index.html');
   const guestbook = read('../guestbook/index.html');

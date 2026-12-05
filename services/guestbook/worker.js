@@ -108,7 +108,6 @@ async function listNotes(url, env, headers, state) {
 }
 
 async function submit(request, env, headers) {
-  if (!tokenPattern.test(env.RATE_KEY || '')) return error('unavailable', 503, headers);
   const body = await readJson(request);
   if (body.error) return error(body.error, body.status, headers);
   const note = validateNote(body.value);
@@ -186,6 +185,12 @@ export default {
     }
     if (!allowed.includes(request.method)) return error('method', 405, headers);
     if (!env.DB || !env.SITE_ORIGIN) return error('unavailable', 503, headers);
+    // Do not collect public messages before an owner can moderate them and the
+    // submission limits are configured.
+    if (url.pathname === '/notes' &&
+        (!tokenPattern.test(env.OWNER_TOKEN || '') || !tokenPattern.test(env.RATE_KEY || ''))) {
+      return error('unavailable', 503, headers);
+    }
     try {
       if (url.pathname === '/review') return await review(request, url, env, headers);
       if (request.method === 'GET') return await listNotes(url, env, headers, 'public');
