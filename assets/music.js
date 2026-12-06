@@ -1,6 +1,8 @@
 /* Owner-supplied full track: try autoplay, then resume within a real user gesture. */
 (() => {
-  const source=document.currentScript.dataset.audioSrc;if(!source)return;
+  const script=document.currentScript;
+  const source=script.dataset.audioSrc;if(!source)return;
+  const manual=script.hasAttribute('data-manual-start');
   const copy={
     zh:{play:'播放 Sunflower',pause:'关闭音乐',details:'音乐设置',close:'关闭音乐设置',idle:'背景音乐',loading:'正在加载…',playing:'正在播放',paused:'已关闭',blocked:'等待点击开启',error:'音频暂不可用 · 点击重试',hint:'Sunflower · 完整歌曲循环播放。',volume:'音量',loop:'单曲循环',player:'Sunflower 音乐播放器',noticePaused:'想边看边听？可以在这里打开 Sunflower。',noticePlaying:'Sunflower 正在播放，可以随时关闭。',noticeBlocked:'点一下页面，开启 Sunflower 背景音乐。',dismiss:'收起音乐提示'},
     en:{play:'Play Sunflower',pause:'Turn music off',details:'Music settings',close:'Close music settings',idle:'Background music',loading:'Loading…',playing:'Playing',paused:'Off',blocked:'Tap to start',error:'Audio unavailable · Try again',hint:'Sunflower · The full track on repeat.',volume:'Volume',loop:'On repeat',player:'Sunflower music player',noticePaused:'Music for your visit? Turn on Sunflower here.',noticePlaying:'Sunflower is playing. Turn it off any time.',noticeBlocked:'Tap the page to start Sunflower.',dismiss:'Dismiss music tip'},
@@ -113,5 +115,6 @@
   document.addEventListener('jiake:languagechange',event=>{language=event.detail.language;render();});
   document.addEventListener('jiake:introstart',()=>{introPlaying=true;hideNotice();if(wanted)startPlayback(true);});
   document.addEventListener('jiake:introend',()=>{introPlaying=false;showNotice();});
-  render();if(wanted)startPlayback(true);else {setState('paused');showNotice();}
+  render();if(manual){if(!wanted)setState('paused');}
+  else if(wanted)startPlayback(true);else {setState('paused');showNotice();}
 })();

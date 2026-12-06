@@ -22,8 +22,25 @@
   const otherOverlay = 'dialog[open], .life-modal.open, #nav-links.is-open, .book-transition';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let eligible = false, invited = false, closing = false, hovered = false, retryTimer = 0;
+  let readingRemaining = 18000, readingTimer = 0, readingSince = 0, lastScroll = -Infinity;
+  const scrollQuietPeriod = 1500;
   let remaining = 8000, hideTimer = 0, runningSince = 0;
 
+  function pauseReading() {
+    if (!readingTimer) return;
+    clearTimeout(readingTimer);
+    readingTimer = 0;
+    readingRemaining = Math.max(0, readingRemaining - (performance.now() - readingSince));
+  }
+  function resumeReading() {
+    if (readingTimer || eligible || invited || closing || document.hidden) return;
+    readingSince = performance.now();
+    readingTimer = setTimeout(() => {
+      readingTimer = 0;
+      eligible = true;
+      maybeInvite();
+    }, readingRemaining);
+  }
   function pause() {
     if (!hideTimer) return;
     clearTimeout(hideTimer);
@@ -48,6 +65,11 @@
   }
   function maybeInvite() {
     if (!eligible || invited || closing || document.hidden) return;
+    const settling = scrollQuietPeriod - (performance.now() - lastScroll);
+    if (settling > 0) {
+      if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = 0; maybeInvite(); }, settling);
+      return;
+    }
     if (document.querySelector(otherOverlay) || document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) {
       if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = 0; maybeInvite(); }, 450);
       return;
@@ -67,14 +89,16 @@
     if (event.key === 'Escape' && !document.querySelector(otherOverlay)) dismiss();
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause();
-    else { maybeInvite(); resume(); }
+    if (document.hidden) { pauseReading(); pause(); }
+    else { resumeReading(); maybeInvite(); resume(); }
   });
+  addEventListener('scroll', () => { if (!invited) lastScroll = performance.now(); }, { passive: true });
   addEventListener('pagehide', () => {
     clearTimeout(retryTimer);
     closing = true;
+    pauseReading();
     pause();
     post.hidden = true;
   });
-  setTimeout(() => { eligible = true; maybeInvite(); }, 2600);
+  resumeReading();
 })();

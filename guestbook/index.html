@@ -6,27 +6,41 @@
   <meta name="description" content="Leave a message for Jiake Zhu.">
   <meta name="color-scheme" content="dark light">
   <title>Messages · Jiake ZHU</title>
+  <script src="../assets/subpage-nav.js?v=1"></script>
+  <script src="../assets/navigation.js?v=4" defer></script>
   <link rel="stylesheet" href="../assets/guestbook.css?v=7">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=2">
+  <script src="../assets/music.js?v=14" data-audio-src="../assets/audio/sunflower.mp3" data-manual-start defer></script>
   <script src="../assets/verse-figure.js?v=5" defer></script>
-  <script src="../assets/spider-post.js?v=3" defer></script>
+  <script src="../assets/spider-post.js?v=4" defer></script>
 </head>
-<body class="gb-page gb-visitor">
+<body class="gb-page gb-visitor site-subpage">
   <a href="#main" class="gb-skip" data-copy="skip">Skip to content</a>
-  <header class="gb-nav">
-    <a class="gb-home" href="../" data-language-link>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
-      <span>Jiake ZHU</span>
-    </a>
-    <div class="gb-controls">
-      <div class="gb-languages" role="group" aria-label="Language" data-language-group>
-        <button type="button" data-note-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        <button type="button" data-note-lang="zh" lang="zh" aria-label="简体中文" aria-pressed="false">CN</button>
-        <button type="button" data-note-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
-        <button type="button" data-note-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
-      </div>
-      <button type="button" class="gb-theme" aria-label="Switch to light theme" data-note-theme>☀</button>
-    </div>
-  </header>
+  <!-- SITE_NAV_START -->
+<nav id="nav" aria-label="Main navigation / 主导航">
+  <div class="nav-brand">
+    <a href="../index.html#hero" data-language-link class="nav-logo">Jiake ZHU</a>
+  </div>
+  <div class="nav-center" id="nav-links">
+    <a href="../index.html#about" data-language-link class="nav-link"><span class="il en show">About</span><span class="il fr">À propos</span><span class="il es">Sobre mí</span><span class="il zh">关于我</span></a>
+    <a href="../index.html#education" data-language-link class="nav-link"><span class="il en show">Education</span><span class="il fr">Formation</span><span class="il es">Formación</span><span class="il zh">学习</span></a>
+    <a href="../index.html#experience" data-language-link class="nav-link"><span class="il en show">Experience</span><span class="il fr">Expériences</span><span class="il es">Experiencia</span><span class="il zh">工作</span></a>
+    <a href="../index.html#projects" data-language-link class="nav-link"><span class="il en show">AI Portfolio</span><span class="il fr">Portfolio IA</span><span class="il es">Portfolio IA</span><span class="il zh">AI作品集</span></a>
+    <a href="../index.html#journey" data-language-link class="nav-link"><span class="il en show">Journey</span><span class="il fr">Parcours</span><span class="il es">Trayecto</span><span class="il zh">足迹</span></a>
+    <a href="../index.html#life" data-language-link class="nav-link"><span class="il en show">Life</span><span class="il fr">Vie</span><span class="il es">Vida</span><span class="il zh">生活</span></a>
+    <a href="../story/index.html" data-language-link class="nav-link"><span class="il en show">My story</span><span class="il fr">Mon histoire</span><span class="il es">Mi historia</span><span class="il zh">我的故事</span></a>
+    <a href="../guestbook/index.html" data-language-link aria-current="page" class="nav-link active nav-note-link"><span class="il en show">Notes</span><span class="il fr">Messages</span><span class="il es">Notas</span><span class="il zh">留言</span></a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" type="button" data-code="en" data-note-lang="en" aria-pressed="true" aria-label="English"><span class="lang-flag">🇬🇧</span> EN</button>
+    <button class="lang-btn" type="button" data-code="zh" data-note-lang="zh" aria-pressed="false" aria-label="简体中文"><span class="lang-flag">🇨🇳</span> CN</button>
+    <button class="lang-btn" type="button" data-code="fr" data-note-lang="fr" aria-pressed="false" aria-label="Français"><span class="lang-flag">🇫🇷</span> FR</button>
+    <button class="lang-btn" type="button" data-code="es" data-note-lang="es" aria-pressed="false" aria-label="Español"><span class="lang-flag">🇪🇸</span> ES</button>
+  </div>
+  <div class="nav-tools"></div>
+  <button class="nav-menu-button" id="nav-menu" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation · 打开导航">☰</button>
+</nav>
+<!-- SITE_NAV_END -->
 
   <main id="main" class="gb-main gb-stage" tabindex="-1">
     <section class="gb-hero" aria-labelledby="gb-title">
@@ -115,12 +129,12 @@
       document.title = title + ' · Jiake ZHU';
       document.querySelector('#gb-title').textContent = title;
       document.querySelector('.gb-lead').textContent = detail;
-      document.querySelector('.gb-home').href = '../index.html?lang=' + lang + '#hero';
-      for (const selector of ['.gb-controls', '.gb-layout', '.gb-footer a']) {
+      document.querySelector('#nav .nav-logo').href = '../index.html?lang=' + lang + '#hero';
+      for (const selector of ['#nav .lang-switcher', '#nav .nav-tools', '.gb-layout', '.gb-footer a']) {
         document.querySelector(selector).hidden = true;
       }
     } else {
-      import('../assets/guestbook.js?v=7');
+      import('../assets/guestbook.js?v=9');
     }
   </script>
 </body>
