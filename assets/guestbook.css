@@ -77,8 +77,10 @@ html[lang="zh"] .gb-hero h1{font-family:"Songti SC","STSong","Noto Serif SC",ser
 .sms-contact{min-width:0}
 .sms-contact h2{font-size:1rem;line-height:1.3;letter-spacing:-.015em;margin:0}
 .sms-contact p{margin-top:2px;color:var(--sms-muted);font-size:.8125rem}
+.sms-owner-link{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:5px;min-height:44px;margin-inline-start:auto;padding:0 8px;border-radius:9px;color:var(--sms-link)!important;font-size:.78rem;font-weight:800;white-space:nowrap}
+.sms-owner-link:hover{background:var(--sms-screen)}
+.sms-owner-link svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .sms-avatar{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:50%;color:var(--sms-ink);font-size:.9375rem;font-weight:820;letter-spacing:-.03em;background:var(--sms-in);border:1px solid var(--sms-rule)}
-.sms-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sms-thread{height:clamp(242px,41svh,391px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--sms-rule) transparent;padding:17px 17px 19px;min-width:0}
 .sms-older{display:block;margin:0 auto 10px;padding:9px 12px;min-height:44px;background:none;border:0;border-radius:10px;color:var(--sms-link)!important;font-size:.875rem!important;font-weight:650!important}
 .sms-older:hover{background:var(--sms-chrome)}
@@ -109,31 +111,39 @@ html[lang="zh"] .gb-hero h1{font-family:"Songti SC","STSong","Noto Serif SC",ser
 .sms-compose{border-top:1px solid var(--sms-rule);padding:11px 13px 12px;background:var(--sms-screen)}
 .sms-compose fieldset{min-width:0;border:0;padding:0;margin:0}
 .sms-compose fieldset:disabled{opacity:.56}
-.sms-compose-row{display:flex;align-items:flex-end;gap:7px}
-.sms-add{width:44px;height:44px;padding:0;flex:none;display:grid;place-items:center;background:var(--sms-chrome);color:var(--sms-link)!important;border:1px solid var(--sms-rule);border-radius:50%}
-.sms-add[aria-expanded="true"]{background:var(--sms-in)}
+.sms-signature{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 2px 8px;color:var(--sms-muted);font-size:.8rem;font-weight:760}
+.sms-signature-options{display:flex;max-width:100%;gap:2px;padding:2px;border:1px solid var(--sms-rule);border-radius:22px;background:var(--sms-chrome)}
+.sms-signature-choice{display:flex;position:relative;cursor:pointer}
+.sms-signature-choice span{display:grid;place-items:center;min-height:36px;border-radius:20px;padding:2px 10px;text-align:center}
+.sms-signature-choice input:checked+span{background:var(--sms-in);color:var(--sms-ink)}
+.sms-signature-choice input:focus-visible+span{outline:2px solid var(--sms-link);outline-offset:2px}
+.sms-compose-row{display:flex;align-items:flex-end}
 .sms-input,.sms-name-field input{background:var(--sms-screen);color:var(--sms-ink);border:1px solid var(--sms-rule);border-radius:23px}
 .sms-input{display:flex;flex:1;min-width:0;align-items:flex-end;min-height:44px}
 .sms-input:focus-within,.sms-name-field input:focus{border-color:var(--sms-link)}
 .sms-input textarea,.sms-name-field input{padding:10px 12px;font-size:1rem;line-height:1.35}
 .sms-input textarea{box-sizing:border-box;flex:1;min-width:0;min-height:42px;max-height:115px;resize:none;field-sizing:content;color:var(--sms-ink);background:none;border:0;outline:none}
 .sms-input textarea::placeholder,.sms-name-field input::placeholder{color:var(--sms-muted);opacity:1}
-.sms-name-field{display:block;margin:0 0 8px 51px}
+.sms-name-field{display:block;margin:0 0 8px}
 .sms-name-field input{width:100%;min-height:42px}
 .sms-send{display:grid;place-items:center;flex:none;width:44px;height:42px;padding:0;isolation:isolate;position:relative;background:none;border:0;color:var(--sms-out-ink)!important;border-radius:50%}
 .sms-send::before{content:"";position:absolute;inset:5px 6px;border-radius:50%;z-index:-1;background:var(--sms-out)}
 .sms-send svg{width:18px;height:18px;fill:currentColor;stroke:var(--sms-out);stroke-width:1.4;stroke-linecap:round}
 .sms-send:disabled{opacity:.44}
 .sms-send:hover:not(:disabled)::before{filter:brightness(1.18)}
-.sms-compose-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin:7px 6px 0 51px;color:var(--sms-muted);font-size:.75rem;line-height:1.45}
+.sms-compose-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin:7px 6px 0 4px;color:var(--sms-muted);font-size:.75rem;line-height:1.45}
 .sms-compose-foot #gb-count{flex:none;font-variant-numeric:tabular-nums}
-.sms-compose .gb-status{font-size:.8125rem;margin:6px 6px 0 51px}
+.sms-compose .gb-status{font-size:.8125rem;margin:6px 6px 0 4px}
 .sms-compose .gb-status[data-tone="error"]{color:var(--sms-error)}
 .gb-visitor .gb-footer{margin-top:clamp(20px,3vw,35px)}
 
 /* The owner's inbox uses the same bubbles with an explicit reply target. */
 .gb-admin .gb-card{--sms-screen:var(--gb-paper);--sms-ink:var(--gb-text);--sms-muted:var(--gb-muted)}
 .gb-admin .gb-lead{margin:-8px 0 20px;color:var(--gb-muted)}
+.gb-owner-help{color:var(--gb-muted);font-size:.875rem}
+.gb-owner-help summary{width:fit-content;min-height:36px;padding:5px 0;color:var(--gb-text);font-weight:760;cursor:pointer}
+.gb-owner-help p{margin:3px 0 8px}
+.gb-owner-help code,.gb-owner-help kbd{color:var(--gb-text);overflow-wrap:anywhere}
 .gb-review-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-inline:5px}
 .gb-review-actions button{min-height:44px}
 .gb-review-actions [aria-pressed="true"]{background:var(--sms-out);color:var(--sms-out-ink);border-color:var(--sms-out)}
