@@ -28,7 +28,6 @@ test('the web-slinger pushes in a temporary, non-modal invitation without a floa
   assert.match(home, /class="spider-post-sender"[^\n]*蜘蛛侠/);
   const post = read('../assets/spider-post.js');
   assert.match(post, /window\.VerseFigure/);
-  assert.match(post, /setTimeout\(\(\) => \{ eligible = true; maybeInvite\(\); \}, 2600\)/);
   assert.match(post, /setTimeout\(dismiss, remaining\)/);
   assert.doesNotMatch(post, /localStorage|sessionStorage|scrollY/);
   assert.match(post, /event\.key === 'Escape'/);
@@ -38,6 +37,43 @@ test('the web-slinger pushes in a temporary, non-modal invitation without a floa
   assert.match(styling, /@keyframes post-retract/);
   assert.match(read('../guestbook/index.html'), /data-spider-avatar="thread"/);
   assert.match(read('../assets/guestbook-copy.js'), /想说什么都行/);
+});
+
+test('the invitation waits for foreground reading time and a break in scrolling', () => {
+  const code = read('../assets/spider-post.js');
+  const timers = new Map(), handlers = {};
+  let time = 0, serial = 0;
+  const post = { hidden: true, contains: () => false, querySelector: () => ({ addEventListener() {} }), addEventListener() {} };
+  const on = (event, handler) => { handlers[event] = handler; };
+  const document = { hidden: false, querySelectorAll: () => [], querySelector: () => null, getElementById: () => post, addEventListener: on };
+  runInNewContext(code, {
+    document, addEventListener: on, matchMedia: () => ({ matches: true }), performance: { now: () => time },
+    setTimeout: (fn, ms) => { const id = ++serial; timers.set(id, { at: time + ms, fn }); return id; },
+    clearTimeout: id => timers.delete(id)
+  });
+  const advance = target => {
+    for (;;) {
+      const next = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
+      if (!next || next[1].at > target) break;
+      timers.delete(next[0]); time = next[1].at; next[1].fn();
+    }
+    time = target;
+  };
+  advance(9000);
+  assert.equal(post.hidden, true);
+  document.hidden = true; handlers.visibilitychange();
+  advance(39000);
+  assert.equal(post.hidden, true);
+  document.hidden = false; handlers.visibilitychange();
+  advance(47700); handlers.scroll();
+  advance(48000);
+  assert.equal(post.hidden, true, 'wait for the visitor to finish scrolling');
+  advance(49200);
+  assert.equal(post.hidden, false);
+  advance(57200);
+  assert.equal(post.hidden, true, 'withdraw after eight seconds');
+  advance(80000); handlers.scroll();
+  assert.equal(post.hidden, true, 'do not interrupt with a second invitation');
 });
 
 test('the production site hides Notes unless its service is configured', async () => {
@@ -187,7 +223,7 @@ test('the standalone guestbook gives a localized preview notice instead of a dis
     runInNewContext(script, { document, location: { protocol: 'file:', search: '?lang=' + lang }, URLSearchParams });
     const active = lang === 'invalid' ? 'en' : lang;
     assert.equal(document.documentElement.lang, active);
-    assert.equal(querySelector('.gb-home').href, '../index.html?lang=' + active + '#hero');
+    assert.equal(querySelector('#nav .nav-logo').href, '../index.html?lang=' + active + '#hero');
     assert.equal(querySelector('.gb-layout').hidden, true);
     assert.match(querySelector('.gb-lead').textContent, active === 'zh' ? /本地文件/ : /local/);
   }

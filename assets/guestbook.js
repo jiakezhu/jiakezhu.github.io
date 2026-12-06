@@ -1,10 +1,10 @@
-import { languages, messageElement, noteElement, preference, requestNotes, restoreTheme, serviceUrl } from './guestbook-shared.js?v=2';
+import { languages, messageElement, noteElement, preference, requestNotes, serviceUrl } from './guestbook-shared.js?v=2';
 import { copy } from './guestbook-copy.js?v=7';
 
 const $ = selector => document.querySelector(selector);
 const form = $('#gb-write-form'), fields = $('#gb-fields'), count = $('#gb-count');
 const archiveState = $('#gb-archive-state'), archiveText = $('#gb-archive-text'), list = $('#gb-entries'), more = $('#gb-more');
-const themeButton = $('[data-note-theme]'), formStatus = $('#gb-form-status');
+const formStatus = $('#gb-form-status');
 const thread = $('#gb-thread'), receipts = $('#gb-receipts'), sendButton = $('#gb-send');
 const nicknameInput = $('#gb-nickname'), nicknameField = $('#gb-nickname-field');
 const hasSignature = () => form.elements.signature.value === 'named';
@@ -21,20 +21,22 @@ function languageView() {
   document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = words[el.dataset.copy]; });
   document.querySelectorAll('[data-placeholder]').forEach(el => { el.placeholder = words[el.dataset.placeholder]; });
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', words[el.dataset.label]));
-  document.querySelectorAll('[data-note-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.noteLang === language)));
-  $('[data-language-group]').setAttribute('aria-label', words.language);
+  document.querySelectorAll('#nav .il').forEach(el => el.classList.toggle('show', el.classList.contains(language)));
+  document.querySelectorAll('[data-note-lang]').forEach(el => {
+    const selected = el.dataset.noteLang === language;
+    el.classList.toggle('active', selected);
+    el.setAttribute('aria-pressed', String(selected));
+  });
   list.setAttribute('aria-label', words.archiveList);
   document.querySelectorAll('[data-language-link]').forEach(link => {
     const url = new URL(link.href, location.href);
     url.searchParams.set('lang', language);
     link.href = url.href;
   });
-  const light = document.documentElement.dataset.theme === 'light';
-  themeButton.textContent = light ? '☾' : '☀';
-  themeButton.setAttribute('aria-label', light ? words.dark : words.light);
   renderArchive(true);
   renderReceipts();
   renderForm();
+  document.dispatchEvent(new CustomEvent('jiake:languagechange', { detail: { language } }));
 }
 
 function renderArchive(rebuild = false) {
@@ -147,11 +149,5 @@ document.querySelectorAll('[data-note-lang]').forEach(button => button.addEventL
   history.replaceState(null, '', url);
   languageView();
 }));
-themeButton.addEventListener('click', () => {
-  const theme = restoreTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
-  preference('jiake-theme', theme);
-  languageView();
-});
-restoreTheme();
 languageView();
 refresh();

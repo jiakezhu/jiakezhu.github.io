@@ -3,12 +3,16 @@
   const buttons = [...document.querySelectorAll('[data-language]')];
   const copy = window.STORY_I18N || {};
   function setLanguage(language) {
-    if (!supported.includes(language)) language = 'zh';
+    if (!supported.includes(language)) language = 'en';
     document.documentElement.lang = language;
     document.title = (copy[language]?.storyName || '我的故事') + ' · Jiake Zhu';
     document.querySelectorAll('[data-lang]').forEach(element => element.classList.toggle('show',element.dataset.lang === language));
     document.querySelectorAll('.il').forEach(element => element.classList.toggle('show',element.classList.contains(language)));
-    buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.language === language)));
+    buttons.forEach(button => {
+      const selected = button.dataset.language === language;
+      button.setAttribute('aria-pressed',String(selected));
+      button.classList.toggle('active',selected);
+    });
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const value = copy[language]?.[element.dataset.i18n];
       if (value) element.textContent = value;
@@ -50,7 +54,7 @@
   }
   buttons.forEach(button => button.addEventListener('click',() => setLanguage(button.dataset.language)));
   window.addEventListener('storage',event => { if (event.key === 'jiake-language') setLanguage(event.newValue); });
-  let language = navigator.language.startsWith('zh') ? 'zh' : 'en';
+  let language = 'en';
   try { language = localStorage.getItem('jiake-language') || language; } catch {}
   const requested = new URLSearchParams(location.search).get('lang');
   if(supported.includes(requested)) language = requested;

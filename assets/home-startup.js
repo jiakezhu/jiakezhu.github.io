@@ -28,7 +28,7 @@
     }
     document.querySelectorAll('[data-guestbook-gated]').forEach(entry => { entry.hidden = false; });
     // The invitation waits for the intro, not for the animated backgrounds.
-    afterIntro(() => loadScript('spider-post.js?v=3', false).catch(error => console.warn(error.message)));
+    afterIntro(() => loadScript('spider-post.js?v=4', false).catch(error => console.warn(error.message)));
   }
   openNotesEntries().catch(() => { /* No usable configuration: leave the public entries hidden. */ });
   afterIntro(() => {

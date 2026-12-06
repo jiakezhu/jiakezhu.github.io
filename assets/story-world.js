@@ -35,6 +35,8 @@ notesButton?.addEventListener('click',openNotes);
 import('./guestbook-shared.js?v=2').then(({serviceUrl})=>serviceUrl()).then(service=>{
   notesEnabled=Boolean(service);
   if(notesButton){refreshNotesLabel();notesButton.hidden=!notesEnabled;}
+  const navNotes=document.querySelector('#nav [data-guestbook-gated]');
+  if(navNotes)navNotes.hidden=!notesEnabled;
   world?.setNotesEnabled(notesEnabled);
 }).catch(()=>{});
 function setHash(id){const url=new URL(location.href);url.hash=id||'scene';if(url.href!==location.href)history.pushState(null,'',url);}
