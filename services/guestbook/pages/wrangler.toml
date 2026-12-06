@@ -1,0 +1,7 @@
+name = "jiake-notes-api"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-05-01"
+
+[[services]]
+binding = "NOTES"
+service = "jiake-guestbook"
