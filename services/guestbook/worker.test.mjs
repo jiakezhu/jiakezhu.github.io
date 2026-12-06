@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { localGuestbook } from './local.mjs';
 import { copy } from '../../assets/guestbook-copy.js';
+import worker from './worker.js';
 
 const origin = 'https://jiakezhu.github.io';
 const base = 'https://guestbook.test';
@@ -19,6 +20,18 @@ function request(runtime, route, { method = 'GET', body, authorized = false, vis
   return runtime.dispatchFetch(base + route, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
 }
 const notesFrom = async (...args) => (await (await request(...args)).json()).notes;
+
+test('public Notes stays closed when either moderation or rate-limit credentials are missing', async () => {
+  const noDatabaseAccess = { prepare: () => assert.fail('Should not read or write the database') };
+  const common = { SITE_ORIGIN: origin, DB: noDatabaseAccess };
+  for (const secrets of [{OWNER_TOKEN: ownerToken}, {RATE_KEY: ownerToken}]) {
+    for (const method of ['GET', 'POST']) {
+      const response = await worker.fetch(new Request(base + '/notes', {method, headers:{Origin:origin}}), {...common, ...secrets});
+      assert.equal(response.status, 503);
+      assert.deepEqual(await response.json(), {error:'unavailable'});
+    }
+  }
+});
 
 test('anonymous submissions are private until approved; a retry does not duplicate the note', async () => {
   const runtime = await open();

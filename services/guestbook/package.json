@@ -5,7 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "preview": "node preview.mjs",
-    "test": "node --test worker.test.mjs"
+    "test": "node --test worker.test.mjs pages.test.mjs"
   },
   "devDependencies": {
     "miniflare": "4.20260515.0"

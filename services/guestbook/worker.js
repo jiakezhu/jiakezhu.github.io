@@ -66,10 +66,10 @@ async function reviewAuthorized(request, env) {
   return different === 0;
 }
 
-async function rateKey(request, secret, now) {
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+async function rateKey(request, env, now) {
+  const ip = request.headers.get(env.RATE_FROM_PAGES === '1' ? 'X-Notes-Client-IP' : 'CF-Connecting-IP') || 'unknown';
   const day = Math.floor(now / 86400000);
-  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey('raw', encoder.encode(env.RATE_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const digest = await crypto.subtle.sign('HMAC', key, encoder.encode(day + ':' + ip));
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -108,13 +108,12 @@ async function listNotes(url, env, headers, state) {
 }
 
 async function submit(request, env, headers) {
-  if (!tokenPattern.test(env.RATE_KEY || '')) return error('unavailable', 503, headers);
   const body = await readJson(request);
   if (body.error) return error(body.error, body.status, headers);
   const note = validateNote(body.value);
   if (note.error) return error(note.error, 400, headers);
   const now = Date.now(), start = now - windowMs;
-  const key = await rateKey(request, env.RATE_KEY, now);
+  const key = await rateKey(request, env, now);
   // One atomic statement enforces both limits even for simultaneous requests.
   const row = await env.DB.prepare(
     'INSERT INTO notes(submission, nickname, message, created_at, rate_key) SELECT ?, ?, ?, ?, ? ' +
@@ -186,6 +185,12 @@ export default {
     }
     if (!allowed.includes(request.method)) return error('method', 405, headers);
     if (!env.DB || !env.SITE_ORIGIN) return error('unavailable', 503, headers);
+    // Do not collect public messages before an owner can moderate them and the
+    // submission limits are configured.
+    if (url.pathname === '/notes' &&
+        (!tokenPattern.test(env.OWNER_TOKEN || '') || !tokenPattern.test(env.RATE_KEY || ''))) {
+      return error('unavailable', 503, headers);
+    }
     try {
       if (url.pathname === '/review') return await review(request, url, env, headers);
       if (request.method === 'GET') return await listNotes(url, env, headers, 'public');

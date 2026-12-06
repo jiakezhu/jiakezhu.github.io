@@ -264,6 +264,35 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   const hoverLetters=['projectsWhite','articlesWhite','aboutMeBlack','visitsSign'];for(const name of hoverLetters)objects[name].material=objects[name].material.clone();
   for(const [id,names] of Object.entries(sectionNames))for(const name of names)objects[name].userData.section=id;
   identity.userData.section='growth';objects.jZhouBlack.userData.section='comic';objects.jZhouPink.userData.section='comic';objects.creditsBlack.userData.section='visits';objects.creditsOrange.userData.section='visits';
+  // Fit the Notes face to the square part of the original green sign. Leave
+  // the sign's support, other neon and the geometry underneath untouched.
+  const greenBoard=objects.greenSignSquare;
+  let notesFace=null;
+  function setNotesEnabled(enabled){
+    if(!greenBoard)return;
+    if(enabled&&!notesFace){
+      greenBoard.geometry.computeBoundingBox();
+      const {min,max}=greenBoard.geometry.boundingBox,size=max.z-min.z;
+      const texture=makeCanvas(1,(ctx,w,h)=>{
+        ctx.fillStyle='#24fa5c';ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle='#0b3a20';ctx.lineWidth=w*.016;
+        ctx.strokeRect(w*.067,h*.067,w*.866,h*.866);
+        ctx.lineWidth=w*.035;ctx.lineJoin='round';ctx.lineCap='round';
+        const x=w*.214,y=h*.2,iw=w*.572,ih=h*.34;
+        ctx.beginPath();ctx.rect(x,y,iw,ih);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x+w*.022,y+h*.025);ctx.lineTo(w*.5,y+ih*.61);ctx.lineTo(x+iw-w*.022,y+h*.025);ctx.stroke();
+        ctx.fillStyle='#0b3a20';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.font=`bold ${Math.round(h*.179)}px ui-monospace, monospace`;ctx.fillText('NOTES',w*.5,h*.742,w*.78);
+      });texture.flipY=true;
+      notesFace=new T.Mesh(new T.PlaneGeometry(size*.976,size*.976),new T.MeshBasicMaterial({map:texture}));
+      notesFace.rotation.y=-Math.PI/2;
+      notesFace.position.set(min.x-.008,min.y+size/2,(min.z+max.z)/2);
+      notesFace.userData.section='notes';
+    }
+    if(enabled)greenBoard.add(notesFace);else notesFace?.removeFromParent();
+    canvas.dataset.notesSign=enabled?'ready':'closed';
+    dirty=true;
+  }
   const hitTargets=[];
   function hitbox(x,y,z,w,h,d,id){const box=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));box.position.set(x,y,z);box.userData.section=id;box.userData.hitbox=true;box.visible=false;scene.add(box);hitTargets.push(box);}
   hitbox(1.15,-1.1,2.1,1.6,3.1,1.6,'journal');hitbox(-.58,-1.5,2.25,1.3,2.9,1.8,'wechat');
@@ -278,7 +307,7 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   function pick(event){const bounds=canvas.getBoundingClientRect();pointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);ray.setFromCamera(pointer,camera);
     const hits=ray.intersectObjects([...model.children,identity,...hitTargets],true);return hits[0]?.object.userData.section||null;
   }
-  function updateHover(id){hover=id;onHover(id==='hologram'?null:id);for(const name of hoverLetters){objects[name].material.color.set(id===objects[name].userData.section?'#f6ef9b':name==='aboutMeBlack'||name==='visitsSign'?'#000000':'#ffffff');}canvas.style.setProperty('cursor',id?'pointer':'grab','important');dirty=true;}
+  function updateHover(id){hover=id;onHover(id==='hologram'?null:id);for(const name of hoverLetters){objects[name].material.color.set(id===objects[name].userData.section?'#f6ef9b':name==='aboutMeBlack'||name==='visitsSign'?'#000000':'#ffffff');}notesFace?.material.color.set(id==='notes'?'#dcffbf':'#ffffff');canvas.style.setProperty('cursor',id?'pointer':'grab','important');dirty=true;}
   updateHover(null);
   canvas.addEventListener('pointerdown',event=>{down={x:event.clientX,y:event.clientY};});
   canvas.addEventListener('pointerup',event=>{if(down&&Math.hypot(event.clientX-down.x,event.clientY-down.y)<7){const id=pick(event);if(id==='hologram'){burst=performance.now();onEffect?.('hologram');}else if(id==='visits'){onEffect?.('click');onVisits?.();}else if(id==='comic'){onEffect?.('click');onComic?.();}else if(id&&id!==focused)onPick(id);}down=null;});
@@ -299,5 +328,5 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelAnimationFrame(raf);setActive(false);onFailure();});
   resize();controls.update();requestAnimationFrame(tick);
   canvas.dataset.sceneSource='Ramen-Shop';canvas.dataset.sceneMeshes=String(Object.keys(objects).length);canvas.dataset.sceneAngles='360';
-  return {focus,reset:()=>focus(null),resize,setActive,back:()=>terminals.back(),refresh:()=>terminals.refresh()};
+  return {focus,reset:()=>focus(null),resize,setActive,setNotesEnabled,back:()=>terminals.back(),refresh:()=>terminals.refresh()};
 }
