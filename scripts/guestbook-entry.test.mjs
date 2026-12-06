@@ -151,6 +151,29 @@ test('the owner reply composer quotes and sends only the selected, authenticated
   assert.doesNotMatch(review, /localStorage|sessionStorage/);
 });
 
+test('the owner entry and the signing choices are visible without the old plus button', async () => {
+  const page = read('../guestbook/index.html');
+  const visitor = read('../assets/guestbook.js');
+  assert.match(page, /<a class="sms-owner-link" href="\.\/manage\/">[\s\S]*?data-copy="ownerInbox"/);
+  assert.match(page, /name="signature" value="anonymous" checked/);
+  assert.match(page, /name="signature" value="named"/);
+  assert.doesNotMatch(page, /gb-nickname-toggle/);
+  assert.match(visitor, /const nickname = signed \? nicknameInput\.value\.trim\(\) : '';/);
+  assert.match(visitor, /status = nickname \? 'signatureTooLong' : 'signatureRequired'/);
+  assert.match(visitor, /received\.push\(\{ nickname, message, createdAt:/);
+  const { copy } = await import('../assets/guestbook-copy.js');
+  for (const words of Object.values(copy)) {
+    for (const key of ['signatureRequired','signatureTooLong']) assert(words[key], 'Missing copy for ' + key);
+  }
+});
+
+test('the owner inbox tells the owner how to retrieve the key without shortening it', () => {
+  const admin = read('../guestbook/manage/index.html');
+  assert.match(admin, /id="gb-review-token" required minlength="32" maxlength="128"/);
+  assert.match(admin, /id="gb-owner-help"[\s\S]*?Jiake Notes Owner Key/);
+  assert.match(read('../assets/guestbook-review.js'), /if \(error\.message === 'unauthorized'\)[\s\S]*?\$\('#gb-owner-help'\)\.open = true/);
+});
+
 test('the standalone guestbook gives a localized preview notice instead of a disabled form', () => {
   const page = read('../guestbook/index.html');
   const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];

@@ -1,12 +1,13 @@
 import { languages, messageElement, noteElement, preference, requestNotes, restoreTheme, serviceUrl } from './guestbook-shared.js?v=2';
-import { copy } from './guestbook-copy.js?v=6';
+import { copy } from './guestbook-copy.js?v=7';
 
 const $ = selector => document.querySelector(selector);
 const form = $('#gb-write-form'), fields = $('#gb-fields'), count = $('#gb-count');
 const archiveState = $('#gb-archive-state'), archiveText = $('#gb-archive-text'), list = $('#gb-entries'), more = $('#gb-more');
 const themeButton = $('[data-note-theme]'), formStatus = $('#gb-form-status');
 const thread = $('#gb-thread'), receipts = $('#gb-receipts'), sendButton = $('#gb-send');
-const nicknameToggle = $('#gb-nickname-toggle'), nicknameField = $('#gb-nickname-field');
+const nicknameInput = $('#gb-nickname'), nicknameField = $('#gb-nickname-field');
+const hasSignature = () => form.elements.signature.value === 'named';
 const requested = new URLSearchParams(location.search).get('lang'), saved = preference('jiake-language');
 let language = languages.includes(requested) ? requested : languages.includes(saved) ? saved : 'en';
 let base, notes = [], before = null, pending = null, canWrite = false, sending = false, loading = false;
@@ -47,13 +48,14 @@ function renderArchive(rebuild = false) {
 }
 
 function renderReceipts() {
-  const { you, pending: receipt } = copy[language];
-  receipts.replaceChildren(...received.map(note => messageElement({ ...note, sender: you, outgoing: true, receipt }, language)));
+  const { you, anonymous, pending: receipt } = copy[language];
+  receipts.replaceChildren(...received.map(note => messageElement({ ...note, sender: you + ' · ' + (note.nickname || anonymous), outgoing: true, receipt }, language)));
 }
 
 function renderForm() {
   const words = copy[language];
   fields.disabled = sending || !canWrite;
+  nicknameField.hidden = nicknameInput.disabled = !hasSignature();
   sendButton.disabled = !form.elements.message.value.trim();
   $('[data-submit-label]').textContent = sending ? words.sending : words.send;
   count.textContent = form.elements.message.value.length + ' / 600';
@@ -96,7 +98,8 @@ form.addEventListener('input', () => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (sending || !canWrite) return;
-  const nickname = form.elements.nickname.value.trim();
+  const signed = hasSignature();
+  const nickname = signed ? nicknameInput.value.trim() : '';
   const message = form.elements.message.value.trim();
   const website = form.elements.website.value;
   if (!message) {
@@ -105,7 +108,13 @@ form.addEventListener('submit', async event => {
     form.elements.message.focus();
     return;
   }
-  if (message.length > 600 || nickname.length > 32) { status = 'tooLong'; renderForm(); return; }
+  if (signed && (!nickname || nickname.length > 32)) {
+    status = nickname ? 'signatureTooLong' : 'signatureRequired';
+    renderForm();
+    nicknameInput.focus();
+    return;
+  }
+  if (message.length > 600) { status = 'tooLong'; renderForm(); return; }
   const draft = JSON.stringify([nickname, message, website]);
   // A retry after a dropped response reuses the same id, so it cannot publish duplicate notes.
   if (pending?.draft !== draft) pending = { draft, id: crypto.randomUUID() };
@@ -116,7 +125,7 @@ form.addEventListener('submit', async event => {
     const confirmation = await requestNotes(base, 'notes', { method: 'POST', body: { nickname, message, website, submission: pending.id } });
     if (confirmation.status !== 'received') throw new Error('unavailable');
     form.elements.message.value = '';
-    received.push({ message, createdAt: Date.now() });
+    received.push({ nickname, message, createdAt: Date.now() });
     renderReceipts();
     thread.scrollTop = thread.scrollHeight;
     pending = null;
@@ -130,12 +139,6 @@ form.addEventListener('submit', async event => {
 });
 
 more.addEventListener('click', () => refresh(Boolean(before)));
-nicknameToggle.addEventListener('click', () => {
-  const open = nicknameField.hidden;
-  nicknameField.hidden = !open;
-  nicknameToggle.setAttribute('aria-expanded', String(open));
-  if (open) form.elements.nickname.focus();
-});
 document.querySelectorAll('[data-note-lang]').forEach(button => button.addEventListener('click', () => {
   language = button.dataset.noteLang;
   preference('jiake-language', language);

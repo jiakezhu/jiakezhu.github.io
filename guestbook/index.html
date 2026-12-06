@@ -6,7 +6,7 @@
   <meta name="description" content="Leave a message for Jiake Zhu.">
   <meta name="color-scheme" content="dark light">
   <title>Messages · Jiake ZHU</title>
-  <link rel="stylesheet" href="../assets/guestbook.css?v=6">
+  <link rel="stylesheet" href="../assets/guestbook.css?v=7">
   <script src="../assets/verse-figure.js?v=5" defer></script>
   <script src="../assets/spider-post.js?v=3" defer></script>
 </head>
@@ -42,6 +42,10 @@
             <h2 id="gb-thread-title">Jiake ZHU</h2>
             <p data-copy="archiveTitle">Public guestbook</p>
           </div>
+          <a class="sms-owner-link" href="./manage/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
+            <span data-copy="ownerInbox">Owner inbox</span>
+          </a>
         </header>
 
         <div class="sms-thread" id="gb-thread" role="region" tabindex="0" data-label="archiveList" aria-label="Published messages">
@@ -58,16 +62,28 @@
 
         <form id="gb-write-form" class="sms-compose" novalidate>
           <fieldset id="gb-fields" disabled>
+            <div class="sms-signature">
+              <span id="gb-signature-label" data-copy="signature">Sign as</span>
+              <div class="sms-signature-options" role="radiogroup" aria-labelledby="gb-signature-label">
+                <label class="sms-signature-choice">
+                  <input class="gb-visually-hidden" type="radio" name="signature" value="anonymous" checked>
+                  <span data-copy="anonymous">Anonymous</span>
+                </label>
+                <label class="sms-signature-choice">
+                  <input class="gb-visually-hidden" type="radio" name="signature" value="named">
+                  <span data-copy="customSignature">Use a name</span>
+                </label>
+              </div>
+            </div>
             <label class="sms-name-field" for="gb-nickname" id="gb-nickname-field" hidden>
-              <span class="gb-visually-hidden" data-copy="nickname">Nickname</span>
-              <input id="gb-nickname" name="nickname" maxlength="32" autocomplete="nickname" dir="auto" data-placeholder="optional" placeholder="Nickname (optional)">
+              <span class="gb-visually-hidden" data-copy="nickname">Display name</span>
+              <input id="gb-nickname" name="nickname" maxlength="32" autocomplete="nickname" dir="auto" data-placeholder="namePlaceholder" placeholder="Name or nickname" required disabled>
             </label>
             <div class="gb-trap" hidden>
               <label for="gb-website">Leave this blank</label>
               <input id="gb-website" name="website" tabindex="-1" autocomplete="off">
             </div>
             <div class="sms-compose-row">
-              <button type="button" class="sms-add" id="gb-nickname-toggle" aria-controls="gb-nickname-field" aria-expanded="false" data-label="nickname" aria-label="Set a nickname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
               <div class="sms-input">
                 <label for="gb-message" class="gb-visually-hidden" data-copy="message">Your message</label>
                 <textarea id="gb-message" name="message" maxlength="600" required rows="1" dir="auto" aria-describedby="gb-count gb-policy" data-placeholder="message" placeholder="Message"></textarea>
@@ -104,7 +120,7 @@
         document.querySelector(selector).hidden = true;
       }
     } else {
-      import('../assets/guestbook.js?v=6');
+      import('../assets/guestbook.js?v=7');
     }
   </script>
 </body>

@@ -7,7 +7,7 @@ const tokenField = $('#gb-review-token');
 const replyForm = $('#gb-reply-form'), replyField = $('#gb-reply'), replySend = $('#gb-reply-send');
 const drafts = new Map();
 const words = {
-  unauthorized: '审核口令不对，或尚未设置。', unavailable: '暂时连不上收件箱，请再试一次。',
+  unauthorized: '审核口令不正确，请从钥匙串复制完整口令。', unavailable: '暂时连不上收件箱，请再试一次。',
   notOpen: '留言服务还没有接入。', notFound: '这条留言已不存在，请刷新。',
   stateChanged: '这条留言的状态已变化。请刷新收件箱，再到对应列表查看。',
   required: '先写一句再发送。', tooLong: '回复最多 600 字。', invalid: '回复内容有误，请检查后重试。'
@@ -46,7 +46,7 @@ function renderReply() {
     return;
   }
   const { note, state: targetState } = selected;
-  $('#gb-reply-to').textContent = '回复给 ' + (note.nickname || '访客');
+  $('#gb-reply-to').textContent = '回复给 ' + (note.nickname || '匿名访客');
   $('#gb-reply-original').textContent = note.message;
   replyField.value = drafts.get(note.id) ?? note.reply?.message ?? '';
   replySend.textContent = targetState === 'pending' ? '通过并回复' : note.reply ? '保存回复' : '发送回复';
@@ -67,7 +67,10 @@ function signedIn(value) {
 }
 
 function showError(error) {
-  if (error.message === 'unauthorized') signedIn(false);
+  if (error.message === 'unauthorized') {
+    signedIn(false);
+    $('#gb-owner-help').open = true;
+  }
   announce(words[error.message] || words.unavailable, true);
 }
 
@@ -81,7 +84,7 @@ async function readPage(append = false) {
   if (!append) list.replaceChildren();
   const host = document.createDocumentFragment();
   result.notes.forEach(note => {
-    const entry = noteElement(note, 'zh', '访客', 'Jiake ZHU · 站主');
+    const entry = noteElement(note, 'zh', '匿名访客', 'Jiake ZHU · 站主');
     const actions = document.createElement('div');
     actions.className = 'gb-review-actions';
     const labels = state.value === 'public' ? [['hide', '撤下']] : state.value === 'hidden'
