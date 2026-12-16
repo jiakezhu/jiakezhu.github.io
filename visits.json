@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-15T15:18:39.073Z",
+  "updatedAt": "2026-12-16T08:24:40.078Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -185,17 +185,21 @@
     {
       "date": "2026-12-15",
       "pageViews": 2
+    },
+    {
+      "date": "2026-12-16",
+      "pageViews": 1
     }
   ],
   "detail": {
-    "since": "2026-11-15T16:00:00.000Z",
-    "until": "2026-12-15T15:18:39.073Z",
-    "pageViews": 80,
-    "visits": 40,
+    "since": "2026-11-16T16:00:00.000Z",
+    "until": "2026-12-16T08:24:40.078Z",
+    "pageViews": 90,
+    "visits": 50,
     "pages": [
       {
         "key": "/",
-        "pageViews": 40
+        "pageViews": 50
       },
       {
         "key": "/story/",
@@ -216,19 +220,28 @@
         "pageViews": 30
       },
       {
-        "key": "SG",
-        "pageViews": 10
+        "key": "US",
+        "pageViews": 20
       },
       {
-        "key": "US",
+        "key": "SG",
         "pageViews": 10
       }
     ],
-    "devices": [],
+    "devices": [
+      {
+        "key": "desktop",
+        "pageViews": 50
+      },
+      {
+        "key": "mobile",
+        "pageViews": 40
+      }
+    ],
     "sources": [
       {
         "key": "direct",
-        "visits": 20
+        "visits": 30
       },
       {
         "key": "gemini.google.com",
