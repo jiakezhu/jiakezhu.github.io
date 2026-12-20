@@ -1,16 +1,15 @@
-/* Hero backdrop: a web-slinger working a sunset skyline behind the hero, timed to Sunflower.
-   His webs hang from the underside of the nav bar, he clings to the edge of the portrait
-   between runs, and every web fires on a beat — phase-locked to the track while it plays.
-   Click the sky to send him there, click him for a flip, hover the portrait to call him
-   over, hover "Explore my work" while he rests and he'll tug it; click the sun for the moon.
-   The city shifts in depth with the pointer and the scroll. Paused offscreen, in
-   background tabs and under reduced motion. */
+/* The site's original VerseFigure, VerseCity and Sunflower clock.
+   Use the painted bay for the cover and draw the original moving city on entry.
+   The same release, free flight and web-swing states run in either view. */
 (() => {
   const hero = document.getElementById('hero'), canvas = document.getElementById('hero-canvas');
   const Figure = window.VerseFigure, City = window.VerseCity;
   if (!hero || !canvas || !Figure || !City) return;
   const ctx = canvas.getContext('2d'); if (!ctx) return;
   const root = document.documentElement;
+  const bay = hero.querySelector('.bd-bay');
+  const compact = matchMedia('(max-width:740px)');
+  let byWindow = false, coast = false, track = [], leg = 0;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const env = window.SUNFLOWER_ENVELOPE;
@@ -33,8 +32,8 @@
   let moon = new Date().getHours() < 5, palette = City.palette({ moon });
 
   let width = 0, height = 0, dpr = 1, ground = 0, sky = 0, top = 0, unit = 1, size = 40, anchorY = 70, pageTop = 0;
-  let layers = [], sun = null, stars = [], petals = [], clouds = [], wall = null;
-  const cta = hero.querySelector('.hero-actions .btn-primary');
+  let layers = [], sun = null, stars = [], petals = [], clouds = [];
+
 
   function spawnPetal(rand, anywhere) {
     return {
@@ -45,32 +44,42 @@
   }
 
   function measure() {
-    const r = hero.getBoundingClientRect();
-    width = r.width; height = r.height; dpr = Math.min(devicePixelRatio || 1, finePointer.matches ? 2 : 1); pageTop = r.top + scrollY;
+    byWindow = hero.dataset.view==='portrait';
+    coast = Boolean(bay && !bay.inert);
+    const r = canvas.getBoundingClientRect();
+    width = r.width; height = r.height; pageTop = r.top + scrollY;
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4000000 / Math.max(1,width*height)));
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // On stacked mobile layouts the hero is taller than the screen; keep the scene in the first view.
-    ground = Math.min(height, Math.max(innerHeight, 560)); sky = Math.min(ground, 820); top = ground - sky;
-    unit = clamp(width / 1300, .7, 1.25); size = clamp(sky * .11, 40, 92);
-    // Webs hang from the underside of the fixed nav bar.
-    const nav = document.querySelector('nav');
-    anchorY = clamp((nav ? nav.offsetHeight : 0) - pageTop + 3, 12, sky * .3);
-    measureWall();
-  }
-  // He clings to the portrait's left edge, frog-style, but only where the gap to the text
-  // column fits him. Re-measured before each visit: the portrait animates in on load.
-  function measureWall() {
-    const r = hero.getBoundingClientRect(), photo = hero.querySelector('.hero-photo-clip')?.getBoundingClientRect(), text = hero.querySelector('.hero-left')?.getBoundingClientRect();
-    wall = null;
-    if (!photo || !text || !text.width || photo.height < 120 || photo.left - text.right < size * .5) return;
-    const p = Figure.pose({ tuck: .8, web: 'rest' }), reach = Math.max(p.free.x, p.webHand.x, p.legs[0][0].x, p.legs[1][0].x, Figure.HEAD.x + .34);
-    wall = { x: photo.left - r.left, y: photo.top - r.top + photo.height * .32 };
-    wall.center = { x: wall.x - (reach - Figure.CENTER.x) * size + 1, y: wall.y };
+    ground = height; top = 0;
+    anchorY = coast && compact.matches ? .435 * height : 2;
+    sky = ground - anchorY;
+    unit = clamp(width / 1300, .64, 1.25);
+    size = coast ? clamp(sky * .098, 37, 85) : clamp(sky * .127, 42, 110);
+    if (!coast && width < 560) size = clamp(width * .15, 46, 70);
+    if (byWindow) size = clamp(sky*.17,29,79);
+    leg = 0;
+    // On the painted cover, follow the waterfront below the paper plane.
+    // Each tuple is a pair of release points, a web anchor height, and a flight time in beats.
+    if (coast) {
+      if (compact.matches) {
+        // Account for object-fit cropping on larger portrait screens.
+        const h = Math.max(height, width * 1673 / 940);
+        const oy = parseFloat(getComputedStyle(bay.querySelector('.bd-day')).objectPosition.split(' ')[1])/100;
+        const horizon = (h*.764 + (height-h)*oy) / height;
+        const a = Math.max(.49,horizon - .157), z = Math.min(.49,a-.064);
+        track = [[.04,a,.525,a+.01,z,2],[.513,a-.025,.125,a-.025,z-.035,2],
+                 [.13,a+.035,.511,a+.035,z,2],[.48,a,.035,a,z,2]];
+      } else {
+        track = [[.685,.303,.448,.303,0,2],[.445,.36,.655,.36,.02,2],
+                 [.688,.305,.48,.305,.015,2],[.462,.254,.678,.254,0,2]];
+      }
+    }
   }
   function build() {
     palette = City.palette({ moon });
-    // Touch screens keep a separate, once-painted skyline; no unused full-height strips.
-    layers = finePointer.matches ? [0, 1, 2].map(index => City.strip({ index, width, tileH: Math.ceil(height), ground, sky, unit, dpr, pal: palette })) : [];
+    if (coast || byWindow) { layers=[]; sun=null; return; }
+    layers = [0, 1, 2].map(index => City.strip({ index, width, tileH: Math.ceil(height), ground, sky, unit, dpr, pal: palette }));
     sun = City.sun(Math.min(width, sky) * .2, palette, dpr, moon);
     const rand = mulberry(11);
     stars = Array.from({ length: Math.round(width / 26) }, () => ({ x: rand() * width, y: top + rand() * sky * .5, r: .5 + rand() * 1.1, phase: rand() * TAU }));
@@ -81,14 +90,9 @@
   }
 
   // ── Choreography ────────────────────────────────────────────────────────────
-  // A queue of segments in beat time: swing (3 beats), air (1), perch (8+), hidden (2).
-  let queue = [], seg = null, last = null, planAt = 0, heading = 1, passes = 0, wantPerch = true;
+  // The clock runs even with the music muted.
+  let queue = [], seg = null, last = null, planAt = 0, heading = 1;
   let blend = null, lastWeb = null, current = null, prevCenter = null;
-  const margin = () => size * 2.2;
-  const handY = () => anchorY + sky * (.24 + Math.random() * .1);
-  const span = y => 2 * (y - anchorY) * Math.tan((48 + Math.random() * 8) * Math.PI / 180);
-
-  function swingSeg(S, R, b0, dur, thwip) { return { kind: 'swing', b0, dur, path: Figure.swing(S, R, anchorY), thwip }; }
   function airSeg(from, to, b0, dur, opts = {}) {
     return { kind: 'air', b0, dur, from: { center: from.center, rot: from.rot }, to: { center: to.center, rot: from.rot + wrap(to.rot - from.rot) }, dir: opts.dir ?? from.dir ?? 1, flip: opts.flip, lift: opts.lift ?? sky * .05 };
   }
@@ -104,57 +108,50 @@
         rot: s.from.rot + (r1 - s.from.rot) * e, dir: s.dir, size, pose: Figure.pose({ tuck: .95, mood: s.flip ? 'wide' : 'normal', time: (b ?? 0) * BEAT })
       };
     }
-    if (s.kind === 'perch') {
-      const bob = Math.sin((b ?? 0) * Math.PI) * .6 + kick * 3;
-      const f = { center: { x: wall.center.x, y: wall.center.y + bob }, rot: 0, dir: 1, size, perched: true };
-      f.pose = Figure.pose({ tuck: .8 - .06 * kick, web: tugging ? 'up' : 'rest', wave, side: -1, time: (b ?? 0) * BEAT, look, mood: wave > .5 || tugging ? 'happy' : 'normal' });
-      return f;
-    }
     return null;
   }
   const handOf = f => f.hand || Figure.toWorld(f, f.pose.webHand);
 
-  function enter(b) {
-    const dir = wantPerch && wall ? 1 : heading, S = { x: dir > 0 ? -margin() : width + margin(), y: handY() };
-    let R = { x: S.x + dir * span(S.y), y: handY() };
-    if (wantPerch && wall) R.x = Math.min(R.x, wall.x - sky * .22);
-    return [swingSeg(S, R, b, 3, true)];
-  }
-  function hop(from, b, dir, opts = {}) {
-    const hand = handOf(from), S = { x: opts.x ?? hand.x + dir * sky * .12, y: handY() };
-    const sw = swingSeg(S, { x: S.x + dir * span(S.y), y: handY() }, b + (opts.air ?? 1), 3, opts.thwip ?? Math.random() < .2);
-    const start = stateOf(sw, 0);
-    return [airSeg(from, start, b, opts.air ?? 1, { dir, flip: opts.flip ?? Math.random() < .3, lift: opts.lift }), sw];
-  }
-  function plan(state, b) {
-    if (!state) return enter(b);
-    if (state.perched) return hop(state, b, -1, { x: wall.x - sky * .3, air: 1, flip: false, lift: sky * .12, thwip: true });
-    if (wantPerch) measureWall();
-    if (wantPerch && wall) {
-      wantPerch = false;
-      const perch = { kind: 'perch', b0: b + 2, dur: 8 };
-      return [airSeg(state, stateOf(perch, 0, b + 2), b, 2, { dir: 1, flip: false, lift: sky * .08 }), perch];
+  function plan(state,b) {
+    const release = state ? 1 : 0;
+    let path, dur, flip;
+    if (coast) {
+      const [x0,y0,x1,y1,anchor,span] = track[leg % track.length];
+      path = Figure.swing({ x:width*x0,y:height*y0 },{ x:width*x1,y:height*y1 },anchor*height);
+      dur=span; flip = leg % 2 === 1;
+      leg++;
+    } else {
+      // Rehook on the next block, turn at the edges without pausing offscreen.
+      const margin = -size * 1.08;
+      const hops = clamp(Math.round(width / (sky * .85)), 1, 4);
+      const lane = (width + 2 * margin) / hops;
+      const i = leg % hops;
+      if (leg && !i) heading = -heading;
+      const start = heading > 0 ? -margin + i * lane : width + margin - i * lane;
+      const y = sky * (.306 + Math.random() * .115);
+      const gap = Math.min(sky*.075, lane*.072);
+      const S = {x:start+heading*(i?gap:0),y};
+      const R = {x:start+heading*(lane-(i<hops-1?gap:0)),y};
+      // Put the anchor above the viewport on ultrawide displays.
+      const lift = Math.max(0,(R.x-S.x)**2/(8*sky*.27) - sky*.32);
+      path = Figure.swing(S,R,anchorY-lift);
+      dur=hops===1?3:2.5; flip=i>0 && leg%3!==0;
+      leg++;
     }
-    const dir = state.dir, next = handOf(state).x + dir * sky * .12;
-    if (next < -margin() || next > width + margin()) {
-      heading = -dir; passes++;
-      if (wall && passes % 2 === 0) wantPerch = true;
-      return [{ kind: 'hidden', b0: b, dur: 2 }];
-    }
-    return hop(state, b, dir);
+    const sw = { kind:'swing',b0:b+release,dur,path,thwip:!coast && leg%3===1 };
+    if (!state) return [sw];
+    const entry = stateOf(sw,0,b+release);
+    return [airSeg(state,entry,b,release,{dir:path.dir,flip,lift:sky*(flip ? .126 : .075)}),sw];
   }
   function step(b) {
     for (let guard = 0; guard < 10; guard++) {
       if (!seg) {
         if (!queue.length) queue = plan(last, planAt);
         seg = queue.shift();
-        if (seg.kind === 'perch') puff = { b: seg.b0 };
       }
       const end = seg.b0 + seg.dur;
-      // Keep resting while someone is playing with him.
-      if (seg.kind === 'perch' && (near || tugging) && b > end - .2 && seg.dur < 40) seg.dur += 4;
       if (b < end) return;
-      last = seg.kind === 'hidden' ? null : stateOf(seg, 1, end);
+      last = stateOf(seg, 1, end);
       if (seg.kind === 'swing') lastWeb = { A: seg.path.A, hand: last.hand, b: end };
       planAt = end; seg = null;
     }
@@ -178,15 +175,14 @@
 
   // ── Interaction ─────────────────────────────────────────────────────────────
   const pointer = { x: -1e4, y: -1e4, inside: false };
-  let parallaxX = 0, parallaxY = 0, wave = 0, look = 0, near = false, tugging = false, ctaHover = false, puff = null;
+  let parallaxX = 0, parallaxY = 0;
 
   function sendTo(p) {
     const b = beats, dur = Math.max(1, Math.ceil(b) + 1 - b);
-    const S = current ? handOf(current) : { x: p.x < width / 2 ? -margin() : width + margin(), y: handY() };
-    const T = { x: p.x, y: clamp(p.y, anchorY + sky * .12, ground - size) };
-    if (Math.abs(T.x - S.x) < size * 1.5) T.x = S.x + (T.x >= S.x ? 1 : -1) * size * 1.5;
-    wantPerch = false;
-    interrupt([swingSeg(S, T, b, dur, true)]);
+    const S = current ? handOf(current) : {x:0,y:sky*.3};
+    const T = { x:p.x, y:clamp(p.y,anchorY + sky*.12,ground - size*1.4) };
+    const path = Figure.swing(S, T, anchorY);
+    interrupt([{kind:'swing',b0:b,dur,path,thwip:true}]);
   }
   function flip() {
     if (!current) return;
@@ -197,25 +193,36 @@
     moon = !moon; build();
     if (moon) document.dispatchEvent(new CustomEvent('verse:egg', { detail: { id: 'moon' } }));
   }
-  const sunCenter = () => ({ x: width * .5 - parallaxX * 3, y: ground - sky * .42 + scrollShift() * .45 });
+  const sunCenter = () => ({ x: width * .5 - parallaxX * 3, y: ground - sky * .545 + scrollShift() * .45 });
   const scrollShift = () => clamp(scrollY - pageTop, 0, height);
 
   hero.addEventListener('click', e => {
-    if (motion.matches || e.target.closest('a,button,input,textarea,select,label,[role="button"]')) return;
-    const r = hero.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, s = sunCenter();
-    if (Math.hypot(p.x - s.x, p.y - s.y) < sun.r) { toggleMoon(); return; }
-    if (e.target.closest('.hero-img-wrap')) { if (wall && !current?.perched) { sendTo({ x: wall.x - sky * .26, y: handY() }); wantPerch = true; } return; }
-    if (current && Math.hypot(p.x - current.center.x, p.y - current.center.y) < size * .75) { flip(); return; }
-    if (p.y < ground) sendTo(p);
+    if (motion.matches || e.target.closest('a,button,input,textarea,select,label,[role="button"]') || (!byWindow && e.target.closest('.hero-img-wrap'))) return;
+    const r = canvas.getBoundingClientRect(), p = { x:e.clientX-r.left,y:e.clientY-r.top };
+    if (p.y<anchorY || p.y>ground || p.x<0 || p.x>width) return;
+    if (current && Math.hypot(p.x-current.center.x,p.y-current.center.y)<size*.8) { flip(); return; }
+    const s = sunCenter();
+    if (sun && Math.hypot(p.x-s.x,p.y-s.y)<sun.r) { toggleMoon(); return; }
+    sendTo(p);
+  });
+  // At the tower a tap on the character still means a flip. A tap on the building
+  // opens the city. Keyboard activation always uses the building.
+  bay?.querySelector('.bd-hit-city')?.addEventListener('click',e=>{
+    if (!e.detail || !current || motion.matches) return;
+    const r=canvas.getBoundingClientRect();
+    if (Math.hypot(e.clientX-r.left-current.center.x,e.clientY-r.top-current.center.y)<size*.65) {
+      e.stopImmediatePropagation();flip();
+    }
+  },true);
+  document.querySelector('.theme-toggle')?.addEventListener('click',()=>{
+    if(root.dataset.theme==='dark')document.dispatchEvent(new CustomEvent('verse:egg',{detail:{id:'moon'}}));
   });
   hero.addEventListener('pointermove', e => {
     if (!finePointer.matches) return;
-    const r = hero.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.inside = true;
+    const r=canvas.getBoundingClientRect();
+    pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.inside=true;
   });
-  hero.addEventListener('pointerleave', () => { pointer.inside = false; pointer.x = pointer.y = -1e4; });
-  hero.querySelector('.hero-img-wrap')?.addEventListener('pointerenter', () => { if (wall && !current?.perched && seg?.kind !== 'perch') wantPerch = true; });
-  cta?.addEventListener('pointerenter', () => { ctaHover = true; });
-  cta?.addEventListener('pointerleave', () => { ctaHover = false; });
+  hero.addEventListener('pointerleave',()=>{pointer.inside=false});
 
   // ── Music clock: free-runs at 90 BPM and phase-locks to the bar when the song plays ──
   let beats = 0, lastNow = 0, level = 0, bass = 0, prevBass = 0, kick = 0, split = 0, bar = -1;
@@ -304,14 +311,6 @@
       ctx.stroke(); ctx.globalAlpha = 1;
     }
     if (!f) return;
-    if (f.perched && tugging && cta) {
-      const r = hero.getBoundingClientRect(), c = cta.getBoundingClientRect(), hand = Figure.toWorld(f, f.pose.webHand);
-      const tx = c.left + c.width * .85 - r.left, ty = c.top + c.height * .2 - r.top;
-      ctx.strokeStyle = palette.web; ctx.lineWidth = 1.3 * unit; ctx.globalAlpha = .85;
-      ctx.beginPath(); ctx.moveTo(hand.x, hand.y); ctx.quadraticCurveTo((hand.x + tx) / 2, (hand.y + ty) / 2 + 6 * Math.sin(b * Math.PI), tx, ty); ctx.stroke();
-      ctx.globalAlpha = 1; Figure.splat(ctx, tx, ty, 7 * unit, palette.web, .15);
-      return;
-    }
     if (seg?.kind !== 'swing') return;
     const u = b - seg.b0, shot = ease(clamp(u / .18, 0, 1)), hand = handOf(f), A = seg.path.A;
     const tip = { x: lerp(hand.x, A.x, shot), y: lerp(hand.y, A.y, shot) };
@@ -357,13 +356,6 @@
       ctx.globalCompositeOperation = 'source-over';
     }
     Figure.paint(ctx, f, palette.figure);
-    // Landing dust where he grabs the portrait.
-    if (puff && b - puff.b < .7 && wall) {
-      const k = (b - puff.b) / .7;
-      ctx.strokeStyle = palette.web; ctx.lineWidth = 1.2; ctx.globalAlpha = .5 * (1 - k);
-      for (const o of [-1, 0, 1]) { ctx.beginPath(); ctx.arc(wall.x - 3, wall.y + o * size * .3 + o * k * 10 - size * .2, 3 + k * 9, 0, TAU); ctx.stroke(); }
-      ctx.globalAlpha = 1;
-    }
   }
 
   function paintPetals(time, dt) {
@@ -379,28 +371,17 @@
 
   function paint(now) {
     const dt = advance(now), time = now / 1000;
-    // Pointer: depth parallax, and where he looks and waves while resting.
+    // Original depth parallax in the city.
     const px = pointer.inside ? clamp(pointer.x / width * 2 - 1, -1, 1) : 0, py = pointer.inside ? clamp(pointer.y / ground * 2 - 1, -1, 1) : 0;
     parallaxX += (px - parallaxX) * Math.min(1, dt * 3); parallaxY += (py - parallaxY) * Math.min(1, dt * 3);
     step(beats);
     current = figureAt(beats);
-    near = Boolean(current?.perched && pointer.inside && Math.hypot(pointer.x - current.center.x, pointer.y - current.center.y) < size * 2.6);
-    tugging = Boolean(current?.perched && ctaHover);
-    cta?.classList.toggle('verse-tug', tugging);
-    wave += ((near && !tugging ? 1 : 0) - wave) * Math.min(1, dt * 6);
-    let targetLook = 0;
-    if (current?.perched && pointer.inside) {
-      const head = Figure.toWorld(current, Figure.HEAD);
-      targetLook = clamp(wrap(Math.atan2(pointer.y - head.y, pointer.x - head.x) - (current.rot - Math.PI / 2)), -.7, .7);
-    }
-    look += (targetLook - look) * Math.min(1, dt * 8);
-
     ctx.clearRect(0, 0, width, height);
-    if (finePointer.matches) paintBackdrop(time);
+    if (!coast && !byWindow) paintBackdrop(time);
     hero.classList.add('hero-scene-ready');
     paintWebs(current, beats);
     paintFigure(current, beats, dt);
-    paintPetals(time, dt);
+    if (!coast && !byWindow) paintPetals(time, dt);
   }
 
   let animation = 0, visible = true, lastPaint = 0;
@@ -411,16 +392,28 @@
     animation = requestAnimationFrame(frame);
   }
   function restart() {
-    cancelAnimationFrame(animation); animation = 0; lastNow = 0;
-    if (visible && !document.hidden && !motion.matches && !root.classList.contains('intro-playing')) animation = requestAnimationFrame(frame);
-    else { hero.classList.remove('hero-scene-ready');ctx.clearRect(0, 0, width, height); cta?.classList.remove('verse-tug'); }
+    cancelAnimationFrame(animation); animation=0; lastNow=0;
+    ctx.clearRect(0,0,width,height);
+    if (!visible || document.hidden || root.classList.contains('intro-playing')) return;
+    if (motion.matches) {
+      if(!coast && !byWindow)paintBackdrop(0);
+      // A still mid-swing composition, without scheduling any animation frames.
+      const pose=plan(null,0)[0];
+      seg=pose;const b=pose.dur*.5;
+      const f=stateOf(pose,.5,b);paintWebs(f,b);Figure.paint(ctx,f,palette.figure);
+      seg=null;leg=0;hero.classList.add('hero-scene-ready');return;
+    }
+    animation=requestAnimationFrame(frame);
   }
-  function reset() { measure(); build(); queue = []; seg = null; last = null; blend = null; planAt = Math.ceil(beats); }
-
-  new ResizeObserver(() => { reset(); restart(); }).observe(hero);
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; restart(); }).observe(hero);
-  new MutationObserver(() => { build(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  document.addEventListener('visibilitychange', restart);document.addEventListener('jiake:introstart',restart);document.addEventListener('jiake:introend',restart); motion.addEventListener('change', restart);
+  function reset() {
+    measure();build();queue=[];seg=null;last=blend=current=prevCenter=lastWeb=null;planAt=beats;heading=1;
+  }
+  const resize=()=>{reset();restart()};
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()}).observe(hero);
+  new MutationObserver(resize).observe(hero,{attributes:true,attributeFilter:['data-view']});
+  new MutationObserver(()=>{build();if(motion.matches)restart()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  document.addEventListener('visibilitychange', restart);document.addEventListener('jiake:introstart',restart);document.addEventListener('jiake:introend',restart); motion.addEventListener('change',resize);
   finePointer.addEventListener('change', () => { reset(); restart(); });
   reset(); restart();
   // Late-night visitors get the moon; it counts as finding that easter egg.

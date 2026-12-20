@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+<defs>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r="1.6" fill="#0c3161"/></pattern>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="65" height="65"><path d="M65 0H0V65" stroke="#e5f6ff" opacity=".46" stroke-width="2" fill="none"/></pattern>
+ <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="#1754a6" d="M0 0H960V600H0z"/><path fill="url(#grid)" d="M0 0H960V600H0z"/>
+<g transform="rotate(-12 500 300)">
+<circle cx="727" cy="325" r="295" fill="url(#dots)"/>
+<circle cx="707" cy="290" r="287" fill="#ffebc9"/>
+<circle cx="707" cy="290" r="218" fill="#f05024"/>
+<circle cx="707" cy="290" r="148" fill="#ffebc9"/>
+<circle cx="707" cy="290" r="74" fill="#f05024"/>
+<path d="m-80 220 750 125-440 29-6 130-98-125z" fill="url(#dots)"/>
+<path d="m-130 85 838 206-545 56z" fill="#fff2cd"/>
+<path d="m164 347 544-56-455 187z" fill="#73b6d2"/>
+<path d="m252 479 456-188-437 120z" fill="#162d55"/>
+<path d="m274 411 434-120-330 223z" fill="#f7ce8d"/>
+<path d="m274 411 434-120-330 223z" fill="url(#dots)" opacity=".65"/>
+<path d="M-20 380H127m-180 34h218m-156 44h110" stroke="#ffdeae" stroke-width="7"/>
+</g>
+<path filter="url(#noise)" opacity=".31" style="mix-blend-mode:soft-light" d="M0 0H960V600H0z"/>
+</svg>

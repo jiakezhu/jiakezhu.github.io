@@ -32,7 +32,7 @@
       try{return /^[A-Za-z]{2}$/.test(key)?new Intl.DisplayNames([lang()],{type:'region'}).of(key.toUpperCase())||key:key;}catch{return key;}
     }
     if(name==='pages'){
-      const routes={'/':'home','/story/':'story','/story/comic/':'comic','/story/comic/transcript.html':'transcript','/sales-buddy.html':'sales','/sales-buddy-deck/':'deck'};
+      const routes={'/':'home','/story/':'story','/guestbook/':'notes','/story/comic/':'comic','/story/comic/transcript.html':'transcript','/sales-buddy.html':'sales','/sales-buddy-deck/':'deck'};
       if(routes[key])return c[routes[key]];
       const slug=key.match(/^\/journal\/posts\/([a-z0-9-]+)\/$/)?.[1];
       const post=(window.JOURNAL_POSTS||[]).find(item=>item.slug===slug);
@@ -49,7 +49,10 @@
   function drawBreakdown(name,detail,c){
     const list=$(name);list.replaceChildren();
     if(!detail||!detail[name].length){const row=document.createElement('li');row.className='visits-no-data';row.textContent=detail?c.none:c.collecting;list.append(row);return;}
-    const unit=name==='sources'?'visits':'pageViews', rows=topRows(detail[name],unit),max=Math.max(1,...rows.map(row=>row[unit]));
+    const data=name==='pages'?detail.pages.map(row=>
+      /^\/story\/comic(?:\/|$)/.test(row.key)?{...row,key:'other'}:row
+    ):detail[name];
+    const unit=name==='sources'?'visits':'pageViews', rows=topRows(data,unit),max=Math.max(1,...rows.map(row=>row[unit]));
     for(const row of rows){
       const item=document.createElement('li'),line=document.createElement('div'),value=document.createElement('strong'),meter=document.createElement('div'),fill=document.createElement('i');
       const text=label(name,row.key,c),safePath=name==='pages'&&/^\/(?:[A-Za-z0-9_-]+\/)*(?:[A-Za-z0-9_-]+\.html)?$/.test(row.key);
@@ -61,33 +64,80 @@
       meter.className='visits-row-meter';meter.setAttribute('aria-hidden','true');fill.style.width=(row[unit]/max*100)+'%';meter.append(fill);item.append(line,meter);list.append(item);
     }
   }
+  // Keep a single register open so the names have room on a narrow page.
+  const topics=['pages','countries','devices','sources'];
+  const tabs=Array.from(dialog.querySelectorAll('[role="tab"]'));
+  const captions={
+    en:{period:'Last 30 days',total:'Page views',today:'Today',week:'Last 7 days',entries:'visits',pages:'Pages',countries:'Places',devices:'Devices',sources:'Sources',notes:'Notes',since:'Since',updated:'Updated',about:'How we count',retry:'Try again',note:'Each page load counts as a view. A visit starts when someone arrives directly or from another site. One person can visit several times. Updated about every three hours, Beijing time.'},
+    zh:{period:'近 30 天',total:'累计浏览',today:'今日浏览',week:'近 7 天浏览',entries:'次访问',pages:'页面',countries:'地区',devices:'设备',sources:'来源',notes:'留言',since:'记录始于',updated:'更新于',about:'统计说明',retry:'重新读取',note:'每次打开页面记一次浏览。直接打开网站或从站外进入记一次访问，同一人可以多次访问。数据约每三小时更新，日期以北京时间为准。'},
+    fr:{period:'30 derniers jours',total:'Pages vues',today:'Aujourd’hui',week:'7 derniers jours',entries:'visites',pages:'Pages',countries:'Régions',devices:'Appareils',sources:'Sources',notes:'Messages',since:'Depuis le',updated:'Mise à jour',about:'Mode de calcul',retry:'Réessayer',note:'Chaque chargement de page compte pour une vue. Les visites comptent les entrées directes ou externes. Une même personne peut venir plusieurs fois. Mise à jour toutes les trois heures environ, heure de Pékin.'},
+    es:{period:'Últimos 30 días',total:'Páginas vistas',today:'Hoy',week:'Últimos 7 días',entries:'visitas',pages:'Páginas',countries:'Regiones',devices:'Dispositivos',sources:'Origen',notes:'Notas',since:'Desde el',updated:'Actualizado',about:'Cómo se cuenta',retry:'Reintentar',note:'Cada carga de página cuenta como una vista. Las visitas cuentan las entradas directas o desde otros sitios. Una persona puede venir varias veces. Se actualiza cada tres horas aproximadamente, en horario de Pekín.'}
+  };
+  function select(index,focus=false){
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===index));
+      tab.tabIndex=i===index?0:-1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=i!==index;
+    });
+    if(focus)tabs[index].focus({preventScroll:true});
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(i));
+    tab.addEventListener('keydown',event=>{
+      const next={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+      if(next!==undefined){event.preventDefault();select(next,true);}
+    });
+  });
+  const scroll=dialog.querySelector('.log-scroll'),explanation=dialog.querySelector('details');
+  explanation.addEventListener('toggle',()=>{
+    if(explanation.open&&dialog.open)explanation.scrollIntoView({block:'nearest'});
+  });
+  const stampDate=value=>new Intl.DateTimeFormat(lang(),{timeZone:'Asia/Shanghai',month:'short',day:'numeric'}).format(new Date(value));
   function render(){
-    const c=copy[lang()];
+    const c={...copy[lang()],...captions[lang()]};
+    const total=state?.daily.reduce((n,r)=>n+r.pageViews,0);
     entry.querySelector('[data-visits-label]').textContent=c.open;
-    entry.setAttribute('aria-label',c.open+(state?' · '+number(state.daily.reduce((n,r)=>n+r.pageViews,0))+' '+c.views:''));
-    for(const key of ['title','scope','total','today','week','entries','trend','insights','note'])$(key).textContent=c[key];
-    for(const name of ['pages','countries','devices','sources'])$(name+'-title').textContent=c[name];
-    dialog.querySelectorAll('[data-visits-views-unit]').forEach(el=>el.textContent=c.viewUnit);
-    dialog.querySelector('[data-visits-entry-unit]').textContent=c.entryUnit;
+    entry.setAttribute('aria-label',c.open+(state?' · '+number(total)+' '+c.views:''));
+    $('title').textContent=c.open;
+    $('thanks').textContent=c.title;
+    for(const key of ['total','today','week','entries','period','about','note','retry'])$(key).textContent=c[key];
+    for(const name of topics)$(name+'-title').textContent=c[name];
+    $('chart').setAttribute('aria-label',c.trend+' · '+c.views);
     $('source-hint').textContent=c.sourceHint;
-    dialog.querySelector('[data-visits-close]').setAttribute('aria-label',c.close);
-    const detail=validDetail(state?.detail)?state.detail:null;
-    for(const name of ['pages','countries','devices','sources'])drawBreakdown(name,detail,c);
+    $('close').setAttribute('aria-label',c.close);
+    dialog.dataset.status=state?'ready':failed?'failed':'loading';
+    $('retry').hidden=Boolean(state)||!failed;
     if(!state){$('status').textContent=failed?c.error:c.loading;return;}
-    const total=state.daily.reduce((n,r)=>n+r.pageViews,0),today=day(Date.now());
+    const detail=validDetail(state.detail)?state.detail:null;
+    $('source-hint').hidden=!detail?.sources.some(r=>r.key==='direct');
+    for(const name of topics){
+      drawBreakdown(name,detail,c);
+      const list=$(name);
+      if(detail?.[name].length){
+        const unit=document.createElement('div');
+        unit.className='log-unit';
+        unit.textContent=name==='sources'?c.entryUnit:c.viewUnit;
+        list.parentNode.querySelector('.log-unit')?.remove();
+        list.before(unit);
+      }else list.parentNode.querySelector('.log-unit')?.remove();
+    }
+    const today=day(Date.now());
     const weekStart=new Date(Date.parse(today+'T12:00:00+08:00')-6*86400000);
-    const week=state.daily.filter(r=>r.date>=day(+weekStart)).reduce((n,r)=>n+r.pageViews,0);
+    const rows=Array.from({length:7},(_,i)=>{
+      const d=day(+weekStart+i*86400000);
+      return {date:d,value:state.daily.find(r=>r.date===d)?.pageViews??null};
+    });
+    const week=rows.reduce((sum,r)=>sum+(r.value??0),0);
     entry.querySelector('[data-visits-count]').textContent=number(total);
     $('total-value').textContent=number(total);
-    $('today-value').textContent=state.daily.find(r=>r.date===today)?number(state.daily.find(r=>r.date===today).pageViews):'—';
-    $('week-value').textContent=number(week);
+    $('today-value').textContent=rows[6].value===null?'—':number(rows[6].value);
+    $('week-value').textContent=rows.some(r=>r.value!==null)?number(week):'—';
     $('entries-value').textContent=detail?number(detail.visits):'—';
-    $('range').textContent=detail?date(detail.since,true)+' – '+date(detail.until,true):'';
+    $('range').textContent=detail?stampDate(detail.since)+' – '+stampDate(detail.until):'';
     $('since').textContent=c.since+' '+date(state.startDate+'T00:00:00+08:00');
-    $('updated').textContent=c.updated+' '+new Intl.DateTimeFormat(lang(),{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(state.updatedAt));
-    $('status').textContent=Date.now()-Date.parse(state.updatedAt)>12*3600000?c.stale:(total===0?c.empty:'');
+    $('updated').textContent=c.updated+' '+new Intl.DateTimeFormat(lang(),{timeZone:'Asia/Shanghai',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(state.updatedAt));
+    $('status').textContent=failed||Date.now()-Date.parse(state.updatedAt)>12*3600000?c.stale:(total===0?c.empty:'');
     const chart=$('chart');chart.replaceChildren();
-    const rows=Array.from({length:7},(_,i)=>{const d=day(+weekStart+i*86400000);return{date:d,value:state.daily.find(r=>r.date===d)?.pageViews??null};});
     const max=Math.max(1,...rows.map(r=>r.value||0));
     for(const row of rows){
       const column=document.createElement('li'),value=document.createElement('span'),track=document.createElement('span'),bar=document.createElement('i'),label=document.createElement('time');
@@ -99,19 +149,40 @@
       column.append(value,track,label);chart.append(column);
     }
   }
-  entry.addEventListener('click',()=>{render();dialog.showModal();});
-  dialog.querySelector('[data-visits-close]').addEventListener('click',()=>dialog.close());
+  function openBook(){
+    if(dialog.open)return;
+    select(0);
+    explanation.open=false;
+    render();
+    dialog.showModal();
+    scroll.scrollTop=0;
+  }
+  entry.addEventListener('click',openBook);
+  $('close').addEventListener('click',()=>dialog.close());
+  $('retry').addEventListener('click',()=>{$('close').focus({preventScroll:true});refresh();});
+  dialog.addEventListener('close',()=>{
+    if(location.hash==='#visits'){
+      const url=new URL(location.href);url.hash='';
+      history.replaceState(history.state,'',url);
+    }
+  });
+  window.addEventListener('hashchange',()=>{if(location.hash==='#visits')openBook();else if(dialog.open)dialog.close();});
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   document.addEventListener('jiake:languagechange',render);render();
+  let fetching=false;
   async function refresh(){
+    if(fetching)return;
+    fetching=true;
+    if(!state){failed=false;render();}
     try{
       const response=await fetch(source+'?v='+Math.floor(Date.now()/300000),{credentials:'omit',signal:AbortSignal.timeout(12000)});
       if(!response.ok)throw new Error('Unavailable');
       const data=await response.json();if(!valid(data))throw new Error('Invalid statistics');
       state=data;failed=false;
-    }catch{failed=true;}
+    }catch{failed=true;}finally{fetching=false;}
     render();
   }
+  if(location.hash==='#visits')openBook();
   refresh();
   setInterval(()=>{if(!document.hidden)refresh();},15*60000);
 })();

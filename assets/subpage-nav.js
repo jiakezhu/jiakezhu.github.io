@@ -5,8 +5,7 @@
   };
   const locales = ['en','zh','fr','es'];
   const requested = new URLSearchParams(location.search).get('lang');
-  const saved = read('jiake-language');
-  root.lang = locales.includes(requested) ? requested : locales.includes(saved) ? saved : 'en';
+  root.lang = locales.includes(requested) ? requested : 'en';
   const theme = value => { root.dataset.theme = value === 'light' ? 'light' : 'dark'; };
   theme(read('jiake-theme'));
   document.addEventListener('DOMContentLoaded', () => {

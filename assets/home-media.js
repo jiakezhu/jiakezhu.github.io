@@ -31,7 +31,9 @@
   }
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries) {
-      const image=entry.target,state=states.get(image);state.active=entry.isIntersecting;
+      const image=entry.target,state=states.get(image);
+      if(!state)continue;
+      state.active=entry.isIntersecting;
       if(!state.active) {clearTimeout(state.timer);continue;}
       if(image.complete&&!image.naturalWidth&&image.getAttribute('src')) retry(image,state);
       else begin(image,state);
