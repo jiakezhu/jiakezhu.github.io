@@ -1,0 +1,403 @@
+/* Home masthead. Chinese and Latin typography share a single baseline. */
+html.bay-ready body.portfolio-page{--roman:Baskerville,"Baskerville Old Face","Times New Roman",serif;--fo-song:"Songti SC",STSong,"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;--fo-body:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.hero-role-icon svg{width:100%;overflow:visible}
+.hero-role-icon svg>:first-child{fill:color-mix(in srgb,currentColor 11%,transparent)}
+.hero-role-window .il{position:relative}
+.hero-role-window .il>span{display:inline-block}
+.bay-ready #hero .hero-tagline button{position:absolute;top:0;height:100%;margin:0;cursor:pointer;color:var(--role-color);padding:0;background:transparent;border:0;display:grid;place-items:center}
+.bay-ready #hero .hero-tagline button:focus-visible{outline-offset:1px}
+.role-next{left:0;width:var(--role-edge)}
+.role-pause{left:min(var(--role-edge),calc(100% - 30px));width:32px;opacity:0;transition:opacity .2s}
+.role-pause:before{content:'';width:8px;height:11px;border:solid currentColor;border-width:0 2px;box-sizing:border-box}
+.role-pause.paused:before{border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor}
+.hero-tagline:is(:hover,:focus-within) .role-pause,.role-pause.paused{opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+ html.bay-ready #hero .hero-tagline .hero-line.is-exiting{animation:ink-out .15s ease-in both}
+ .hero-tagline .hero-line.is-active .il>span{animation:ink-rise .32s cubic-bezier(.18,.8,.21,1) calc(.12s + var(--n)*.018s) both}
+ .hero-tagline .hero-line.is-active .hero-role-icon{animation:ink-spring .4s .12s cubic-bezier(.2,.85,.18,1.25) both}
+}
+@keyframes ink-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-78%)}}
+@keyframes ink-rise{from{opacity:0;transform:translateY(100%) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes ink-spring{from{opacity:0;transform:translateY(62%) scale(.66) rotate(-22deg)}to{opacity:1;transform:none}}
+
+/* One row of gallery controls and six large pieces. */
+html.bay-ready #projects.work-section{padding-block:clamp(30px,4.8vh,72px) clamp(60px,7vw,124px);background:var(--bg)}
+html.bay-ready #projects>.si{width:min(100% - var(--gutter)*2,max(870px,124svh),1400px)}
+html.bay-ready #projects .work-intro{
+ display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+ column-gap:clamp(18px,2.3vw,40px);margin:0 0 clamp(23px,3.2vh,56px);
+}
+html.bay-ready #projects .work-kicker,html.bay-ready #projects .work-intro-side p{display:none}
+html.bay-ready #projects .work-intro-side{padding:0}
+html.bay-ready #projects #work-portfolio-title{
+ font:400 clamp(36px,4.3vw,76px)/1.14 var(--roman);letter-spacing:-.05em;outline:none
+}
+html.bay-ready[lang=zh] #projects #work-portfolio-title{
+ font:600 clamp(31px,3.1vw,62px)/1.3 var(--fo-song);letter-spacing:.045em
+}
+html.bay-ready #projects .bd-tools{margin:0;padding:0;border:0;justify-content:end;gap:clamp(20px,2.8vw,50px)}
+html.bay-ready #projects .bd-filters{gap:clamp(15px,1.85vw,32px)}
+html.bay-ready #projects .bd-filters button,
+html.bay-ready #projects .work-repo-link{font:500 clamp(13px,1.05vw,19px)/2.7 var(--fo-body);letter-spacing:.015em}
+html.bay-ready #projects .bd-filters button:after{height:1px;bottom:1px}
+html.bay-ready #projects .bd-modes{border-left:1px solid var(--ruler);padding-left:clamp(10px,1.6vw,28px);gap:0}
+html.bay-ready #projects .bd-modes button{color:var(--muted);border:none;background:none;width:37px;height:32px}
+html.bay-ready #projects .bd-modes button:is(:hover,[aria-pressed=true]){color:var(--gold)}
+html.bay-ready #projects .bd-modes svg{width:21px;height:21px}
+html.bay-ready #projects .bd-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4.3vh,65px) clamp(18px,2.2vw,42px)}
+html.bay-ready #projects .bd-print{aspect-ratio:1.73;border-radius:3px;transform:perspective(840px) rotateY(var(--tilt,0deg));transition:transform .34s var(--flow)}
+html.bay-ready #projects .bd-heading{font:400 clamp(24px,2.2vw,41px)/1.14 var(--roman);margin:13px 0 0;letter-spacing:-.04em;gap:2px}
+html.bay-ready #projects .bd-heading svg{flex:none;margin-right:.24em;transform:none;rotate:-45deg;width:.65em;height:.65em;opacity:.72;transition:translate .32s,opacity .32s}
+html.bay-ready #projects .bd-tile:is(:hover,:focus-visible) svg{translate:2px -2px;color:var(--gold);opacity:1}
+html.bay-ready #projects .bd-desc{margin-top:4px;font:400 clamp(14px,1.05vw,19px)/1.52 var(--fo-body)}
+html.bay-ready #projects .bd-bar strong{font-family:var(--roman);letter-spacing:-.03em}
+@media(max-width:970px){
+ html.bay-ready #projects .bd-tools{gap:13px}
+ html.bay-ready #projects .work-intro{column-gap:14px}
+ html.bay-ready #projects .bd-modes button{width:32px}
+}
+@media(max-width:740px){
+ html.bay-ready .back-to-top{width:31px;height:31px;bottom:8px;right:8px}
+ html.bay-ready #projects.work-section{padding-top:25px}
+ html.bay-ready #projects .work-intro{grid-template-columns:1fr auto;row-gap:12px;margin:0 0 17px}
+ html.bay-ready #projects #work-portfolio-title{font-size:clamp(28px,8.4vw,46px)}
+ html.bay-ready[lang=zh] #projects #work-portfolio-title{font-size:clamp(26px,7.5vw,40px)}
+ html.bay-ready #projects .bd-tools{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:4px}
+ html.bay-ready #projects .bd-filters{gap:clamp(10px,3.8vw,24px)}
+ html.bay-ready #projects .bd-modes{padding:0;border:none}
+ html.bay-ready #projects .bd-modes svg{width:18px;height:18px}
+ html.bay-ready #projects .bd-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ html.bay-ready #projects .bd-print{aspect-ratio:1.54}
+ html.bay-ready #projects .bd-heading{font-size:clamp(16px,4.83vw,29px);margin-top:9px}
+ html.bay-ready #projects .bd-desc{font-size:13px;line-height:1.45;margin-top:4px}
+ html.bay-ready #hero .hero-badge{justify-content:flex-end}
+}
+@media(max-width:385px){
+ html.bay-ready #projects .bd-heading svg{display:none}
+ html.bay-ready #projects .bd-filters button{font-size:12px}
+}
+@media(max-width:560px){
+ html.bay-ready #projects .bd-tools{flex-wrap:nowrap}
+ html.bay-ready #projects .bd-filters{gap:3.35vw}
+ html.bay-ready #projects .bd-modes{margin-left:auto}
+ html.bay-ready #projects .bd-modes button{width:30px}
+ html.bay-ready #projects .bd-filters{flex-wrap:nowrap;white-space:nowrap}
+}
+@media(max-width:370px){
+ html.bay-ready:is([lang=es],[lang=fr]) #projects .bd-filters{gap:7px}
+ html.bay-ready #projects .bd-modes button{width:27px}
+}
+/* Home cover. One action and a greeting drawn beside the headphones. */
+html.bay-ready #nav .nav-link{font-weight:500}
+html.bay-ready #hero :is(.hero-journal-link,.hero-scroll,.hero-footer)[hidden]{display:none!important}
+html.bay-ready #hero .bd-hit i{width:6px;height:6px;opacity:.65;background:#fff5de;box-shadow:0 0 0 4px #fffaf02b,0 1px 4px #0005}
+html.bay-ready #hero .bd-hit:hover i{opacity:1}
+html.bay-ready #hero .bd-hit-wave i{display:none}
+html.bay-ready #hero .hi-ink{position:absolute;right:92%;top:8%;width:7.35vw;color:#163453;filter:drop-shadow(0 1px 2px #fff4dd80);rotate:-4deg;transition:scale .4s,rotate .4s}
+html.bay-ready[data-theme=dark] #hero .hi-ink{color:#ffe6ae;filter:drop-shadow(0 1px 3px #03192b)}
+html.bay-ready #hero .bd-hit-wave:is(:hover,:focus-visible) .hi-ink{rotate:4deg;scale:1.1}
+@media(prefers-reduced-motion:no-preference){.hero-arrived .hi-ink path{animation:hi-pen 1.45s .38s var(--flow) both;stroke-dasharray:350}}
+@keyframes hi-pen{from{stroke-dashoffset:350}to{stroke-dashoffset:0}}
+footer #intro-replay{padding:12px 0 0;font:500 13px/1.5 var(--fo-body);letter-spacing:.04em}
+@media(max-width:740px){
+ html.bay-ready #hero .hi-ink{width:16vw;top:2%;right:92%}
+}
+html.bay-ready #hero{--spread:54%;--edge:7.25%;}
+html.bay-ready #hero .hero-right,html.bay-ready #hero.bd-at-desk .hero-right{position:absolute;inset:0;display:block;width:100%;height:100%;transform:none;margin:0;max-width:none;z-index:2}
+html.bay-ready #hero .hero-right .hero-img-wrap{position:absolute;inset:0 0 0 auto;height:100%;width:var(--spread);padding:0;margin:0;max-width:none;background:none;box-shadow:none;overflow:hidden;border:none;border-radius:0}
+html.bay-ready #hero .hero-photo-clip.has-desk{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;aspect-ratio:auto;mask-image:none;-webkit-mask-image:none}
+html.bay-ready #hero .hero-img-wrap .hero-photo{object-position:center;object-fit:cover;height:100%;width:100%}
+html.bay-ready #hero .hero-right .hero-badge{display:flex;position:absolute;inset:auto 4% 4% auto;z-index:5;min-height:0;padding:0;margin:0;border:0;background:none;width:auto}
+html.bay-ready #hero .hero-real-toggle{display:grid;place-items:center;width:42px;height:42px;border:none;background:#07182baa;backdrop-filter:blur(10px);color:#fff7df;padding:0;border-radius:50%;transition:scale .3s}
+html.bay-ready #hero .hero-real-toggle:hover{scale:1.08}
+html.bay-ready #hero .hero-footer{left:var(--edge);right:auto;bottom:auto;top:5%;z-index:3}
+html.bay-ready #hero .hero-footer .bd-change{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ink-journal.hero-now{margin-top:15px;padding:12px 0 0}
+.ink-journal .hero-now-label{margin-bottom:4px}
+html.bay-ready #hero .bd-hit-wave span{clip-path:inset(50%)}
+html.bay-ready #hero .hi-ink{pointer-events:all}
+body:has(.dk-screen:hover) .cute-cursor .cute-cursor-character{scale:.48;opacity:.72}
+
+
+/* A short heading, one live role and a single destination. */
+html.bay-ready #hero{
+ --ink:#102e43;--rust:#b24321;--cap:8.02vw;--caption:2.62vw;
+ --detail:"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}
+html.bay-ready[data-theme=dark] #hero{--ink:#fff2de;--rust:#ffb27b}
+html.bay-ready[lang=es] #hero{--cap:6.66vw}
+html.bay-ready #hero .hero-left{
+ position:absolute;top:31%;left:6.8%;width:36.8%;transform:translateY(-50%);
+ display:flex;align-items:flex-start;flex-direction:column;justify-content:center;
+ color:var(--ink);text-align:left;transition:opacity .3s,visibility .3s;
+}
+html.bay-ready #hero :is(.hero-name,.hero-name-inner){
+ font:400 var(--cap)/1.04 var(--roman);color:inherit;letter-spacing:.001em;word-spacing:-.012em
+}
+html.bay-ready #hero .hero-name{order:0;margin:0 0 0 -.015em;white-space:nowrap;overflow:visible;justify-content:flex-start}
+html.bay-ready #hero .hero-name-inner{display:inline-block;overflow:visible}
+html.bay-ready #hero .hero-name .hero-period{font:inherit;margin-left:.004em;color:var(--spot)}
+html.bay-ready #hero .hero-tagline,html.bay-ready #hero .hero-role-window{
+ width:100%;height:calc(var(--caption) * 1.55);padding:0;margin:0;order:1;
+}
+html.bay-ready #hero .hero-tagline{margin:2.12vw 0 2.7vw}
+html.bay-ready #hero .hero-tagline .hero-line{
+ display:flex;align-items:center;justify-content:flex-start;gap:.39em;transform:none;transition:none;
+ color:var(--rust);font:600 calc(var(--caption) * var(--role-fit,1))/1.25 var(--detail);
+ letter-spacing:0;white-space:nowrap
+}
+html.bay-ready #hero .hero-tagline .hero-line .il:is(.en,.fr,.es,.zh){
+ font:inherit;letter-spacing:inherit;color:inherit;flex:none;white-space:nowrap
+}
+html.bay-ready[lang=zh] #hero .hero-tagline .hero-line[data-kind=role]:not([data-latin]){letter-spacing:.044em}
+html.bay-ready #hero .hero-tagline .hero-role-icon{flex:none;display:grid;place-items:center;width:1.05em;font-size:1em;filter:none;color:inherit}
+html.bay-ready #hero .hero-tagline .hero-role-icon svg{stroke-width:1.85}
+html.bay-ready #hero .hero-tagline button{color:var(--rust)}
+html.bay-ready #hero .hero-actions{order:3;justify-content:flex-start;margin:0;width:auto}
+
+/* Use the same scene thumbnail, glass surface and directional arrow in both directions. */
+html.bay-ready #hero .hero-actions .btn-primary,html.bay-ready #hero .hero-footer .bd-change{
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;pointer-events:auto;cursor:pointer;white-space:nowrap;appearance:none;
+ font:600 clamp(16px,1.28vw,27px)/1.25 var(--detail);letter-spacing:.02em;
+ gap:.8em;border:1px solid #fffcf2a6;border-radius:100px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ background:var(--panel);color:var(--ink);padding:.32em 1.06em .32em .32em;
+ box-shadow:0 5px 16px #1b34421c,0 1px 3px #102e4314,0 0 0 1px #1b344215;
+ transition:translate .27s ease-out,transform .28s,background .28s,box-shadow .28s;
+}
+html.bay-ready[data-theme=dark] #hero :is(.hero-actions .btn-primary,.hero-footer .bd-change){
+ background:#0a2139cc;border-color:#f9e2c655;box-shadow:0 6px 15px #0003;
+}
+html.bay-ready #hero .hero-actions .btn-primary:before,html.bay-ready #hero .hero-actions .btn-primary:after{content:none}
+html.bay-ready #hero .hero-footer .bd-change{font-size:clamp(14px,1.09vw,24px)}
+html.bay-ready #hero :is(.btn-primary,.bd-change) .bd-thumb{
+ display:block;width:2.6em;height:2.6em;min-width:0;min-height:0;flex:none;
+ transition:rotate .43s,scale .43s;box-shadow:0 0 0 1px #2b171721 inset;background-color:#1e4968;
+}
+html.bay-ready #hero .hero-actions .bd-thumb{background-position:2% 23%;background-size:227%;overflow:hidden;position:relative}
+html.bay-ready #hero .bd-change .bd-thumb{background-image:url(night.webp);background-position:80%}
+html.bay-ready[data-theme=light] #hero .bd-change .bd-thumb{background-image:url(day.webp)}
+html.bay-ready #hero .hero-actions .btn-primary svg,html.bay-ready #hero .hero-footer .bd-change svg{
+ display:block;width:1.24em;height:1.24em;stroke-width:1.7;transform:none;animation:none;transition:translate .32s var(--flow)
+}
+html.bay-ready #hero .hero-footer .bd-change svg{transform:rotate(180deg)}
+html.bay-ready #hero .hero-actions .btn-primary:is(:hover,:focus-visible),
+html.bay-ready #hero .hero-footer .bd-change:is(:hover,:focus-visible){background:var(--bg);transform:translateY(-2px);box-shadow:0 6px 19px #16263326}
+html.bay-ready #hero :is(.btn-primary,.bd-change):is(:hover,:focus-visible) .bd-thumb{rotate:-12deg;scale:1.1}
+html.bay-ready #hero .hero-actions .btn-primary:is(:hover,:focus-visible) svg{translate:4px}
+html.bay-ready #hero .hero-footer .bd-change:is(:hover,:focus-visible) svg{translate:-3px}
+
+/* The original skyline postmark now doubles as the city entrance. */
+html.bay-ready #hero .bd-location{
+ position:absolute;z-index:3;left:46.1%;top:13.65%;translate:-50% -50%;rotate:-12deg;
+ width:clamp(82px,8.05vw,185px);aspect-ratio:1;display:grid;place-items:center;
+ background:transparent;border:none;border-radius:50%;padding:0;cursor:pointer;
+ color:#24435b;opacity:.83;gap:0;transition:opacity .35s,rotate .4s,scale .4s;
+}
+html.bay-ready[data-theme=dark] #hero .bd-location{color:#ffe6bc;opacity:.9}
+html.bay-ready #hero .bd-location:is(:hover,:focus-visible){rotate:-4deg;opacity:1;scale:1.055}
+html.bay-ready #hero .bd-location .postmark{position:absolute;inset:0;width:100%;height:100%;color:inherit}
+html.bay-ready #hero .bd-location time{font:600 clamp(15px,1.43vw,33px)/1 var(--detail);letter-spacing:.018em;font-variant-numeric:tabular-nums}
+html.bay-ready #hero .bd-location span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+html.bay-ready #hero .air-mail{left:48.3%;width:14.4%;top:10.7%}
+@media(min-width:741px) and (max-width:1100px){
+ html.bay-ready #hero{--cap:8.04vw;--caption:3.02vw}
+ html.bay-ready #hero .hero-left{width:40.1%;left:5.9%;top:31%}
+ html.bay-ready #hero .hero-tagline{margin:2.25vw 0 3.2vw}
+ html.bay-ready #hero .bd-location{left:46.6%;top:13.25%}
+ html.bay-ready #hero .air-mail{left:50.3%;width:13.8%}
+}
+@media(max-width:740px){
+ html.bay-ready #hero{--cap:min(18.95vw,110px);--caption:clamp(23px,6.85vw,36px)}
+ html.bay-ready[lang=es] #hero{--cap:min(17.45vw,102px)}
+ html.bay-ready #hero .hero-left{width:86%;left:8%;top:23.25%}
+ html.bay-ready #hero .hero-tagline{margin:min(6vw,33px) 0 min(8.4vw,45px)}
+ html.bay-ready #hero .hero-actions .btn-primary{font-size:clamp(15.5px,4.1vw,18px)}
+ html.bay-ready #hero .bd-location{rotate:11deg;width:clamp(70px,20.8vw,105px);left:81%;top:36.8%}
+ html.bay-ready #hero .bd-location time{font-size:clamp(12.5px,3.72vw,18.7px)}
+ html.bay-ready #hero .air-mail{left:10%;width:min(46%,205px);top:47%}
+}
+@media(min-width:485px) and (max-width:740px){
+ html.bay-ready #hero .air-mail{left:8%;top:44%}
+ html.bay-ready #hero .bd-location{left:79%;top:38.6%}
+}
+
+html.bay-ready #hero .hero-actions .bd-thumb:after{
+ content:"";position:absolute;left:1.3%;top:10.65%;width:113.5%;height:152.96%;
+ background:url(../../images/web/desk/wave-night.webp) left top/100% no-repeat;opacity:0;transition:opacity .22s;
+}
+html.bay-ready[data-theme=light] #hero .hero-actions .bd-thumb:after{background-image:url(../../images/web/desk/wave-day.webp)}
+html.bay-ready #hero .btn-primary:is(:hover,:focus-visible) .bd-thumb:after{opacity:1}
+@media(max-width:370px){
+ html.bay-ready #hero .bd-location{left:82.7%;width:20.5vw}
+ html.bay-ready #hero .bd-location time{font-size:3.68vw}
+ html.bay-ready #hero .hero-actions .btn-primary{font-size:14.5px;gap:.55em;padding-right:.85em}
+}
+@media(min-width:741px){
+ html.bay-ready:not([lang=zh]) #hero .hero-tagline{width:93%}
+}
+@media(min-width:741px) and (max-width:820px){
+ html.bay-ready[lang=es] #hero{--cap:6.51vw}
+}
+html.bay-ready body:has(.press-frame:hover) .cute-cursor .cute-cursor-character{scale:.42;opacity:.86}
+/* The city is also accessible through its clock and the tallest tower. */
+html.bay-ready #hero .bd-hit-city{width:5%;height:19%;min-width:32px}
+html.bay-ready #hero .bd-hit-city i{background:#fff5da;box-shadow:0 0 0 4px #ffffff82,0 0 12px #ffec96}
+html.bay-ready #hero #hero-canvas{display:block;z-index:0;opacity:1;pointer-events:none;mask:none;-webkit-mask:none}
+html.bay-ready #hero .hero-skyline,html.bay-ready #hero.bd-in-city:after{display:none}
+html.bay-ready #hero.bd-in-city{background:linear-gradient(152deg,#14182e,#31213b 68%,#dc753e)}
+html.bay-ready[data-theme=light] #hero.bd-in-city{background:linear-gradient(168deg,#c7e7fc,#fff4da 70%)}
+html.bay-ready #hero.bd-in-city :is(.bd-bay,.hero-left){opacity:0;visibility:hidden;pointer-events:none}
+html.bay-ready #hero.bd-at-desk .hero-right{pointer-events:none}
+html.bay-ready #hero.bd-at-desk .hero-img-wrap{pointer-events:auto}
+/* Motion prints on the two surfaces of the illustration. */
+#hero .press-lid{
+ position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 2px 2px #0719316e);
+ opacity:.91;transition:scale .4s var(--flow),opacity .3s;
+}
+#hero .press-lid .press-art{
+ box-sizing:content-box;position:absolute;top:22%;left:15%;height:46%;width:54%;
+ transform:skewX(17deg) rotate(-7deg);transform-origin:top left;
+ border:clamp(2px,.25vw,6px) solid #fff3d5;border-radius:6%;overflow:hidden;
+}
+#hero .press-frame:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 36px #0003;background:linear-gradient(125deg,#fff6d433,transparent 35%,#ffbe7a09 64%,#04234a21)}
+#hero .bd-bay:has(.bd-hit-computer:is(:hover,:focus-visible)) .press-lid{opacity:1;scale:1.14}
+html.bay-ready #hero .bd-hit-computer i{display:none}
+html.bay-ready #hero .bd-hit-computer{left:56%;top:68%;width:12%;height:16%}
+@media(max-width:740px){
+ html.bay-ready #hero .bd-hit-computer{width:19%;height:8%}
+ #hero .press-lid .press-art{top:23%;left:12%;height:48%;width:56%}
+}
+#hero .press-frame{
+ position:absolute;left:437px;top:272px;width:444px;height:309px;
+ isolation:isolate;z-index:1;overflow:hidden;background:#112439;
+ clip-path:polygon(0 8.7%,100% 0,99.2% 100%,0 88.7%);touch-action:pan-y;
+}
+html.bay-ready #hero .dk-screen{
+ position:absolute;left:0;top:0;width:100%;height:221px;z-index:1;background:none;
+ padding:0;border:0;appearance:none;-webkit-appearance:none;border-radius:0;display:block;
+ overflow:hidden;transition:filter .28s;outline-offset:-5px;
+}
+#hero .press-frame:after{z-index:3}
+#hero .press-art{display:block;position:absolute;top:0;left:0;width:100%;height:177px;overflow:hidden}
+#hero .press-name{
+ position:absolute;left:0;top:163px;height:56px;transform:skewY(1deg);width:100%;display:flex;align-items:center;
+ padding:0 23px 0 18px;box-sizing:border-box;gap:6px;justify-content:space-between;
+ font:600 40px/1.1 var(--roman);letter-spacing:-.025em;color:#fff1cd;background:#112439;
+}
+#hero .press-name svg{width:34px;height:34px;rotate:-45deg;transition:translate .3s}
+#hero .dk-screen:is(:focus-visible,:hover) .press-name svg{translate:4px -4px;color:#ffb059}
+#hero .press-list{position:absolute;top:217px;left:10px;right:12px;height:62px;display:flex;align-items:center;transform-origin:top left;transform:skewY(2.6deg);z-index:2}
+#hero .press-option{position:relative;display:block;width:calc(100% / 6);height:100%;padding:4px 6px 10px;background:none;border:none;cursor:pointer}
+#hero .press-option img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px;opacity:.82;transition:transform .26s,opacity .26s}
+#hero .press-option[aria-pressed=true] img,#hero .press-option:hover img{opacity:1;outline:3px solid #fff3c8;outline-offset:2px;transform:translateY(-2px)}
+html.bay-ready #hero .press-frame button:focus-visible{outline:5px solid #ffdf83;outline-offset:-5px}
+#hero .press-frame.still *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+ #hero .press-art{animation:print-arrive .4s var(--flow)}
+ #hero .jet{animation:print-fly 4.8s cubic-bezier(.27,.68,.37,1) infinite}
+ #hero .rings{animation:print-waves 1.9s ease-out infinite;transform-origin:0 0}
+ #hero .rings.delay{animation-delay:-.8s}
+ #hero .broadcast,#hero .rule,#hero .checkmark{stroke-dasharray:1;animation:print-pencil 2.7s var(--delay,0s) ease-in-out infinite}
+ #hero .book-sun{animation:print-dawn 2s ease-in-out infinite alternate}
+ #hero .talk{animation:print-chat 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+ #hero .two{animation-delay:.45s}
+ #hero .three{animation-delay:.9s}
+ #hero .moon-dot{animation:print-spin 4.8s linear infinite;transform-origin:0 0}
+}
+@keyframes print-arrive{from{opacity:.38}to{opacity:1}}
+@keyframes print-fly{0%{transform:translate(-166px,19px)}36%{transform:translate(0,0)}70%{transform:translate(-11px,6px)}100%{transform:translate(98px,-38px)}}
+@keyframes print-waves{from{transform:scale(.45);opacity:1}to{transform:scale(3.5);opacity:0}}
+@keyframes print-pencil{0%{stroke-dashoffset:1}38%,84%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes print-dawn{from{transform:translateY(28px)}to{transform:translateY(-2px)}}
+@keyframes print-chat{0%,50%,100%{transform:scale(1)}13%{transform:scale(.78)}26%{transform:scale(1.1)}}
+@keyframes print-spin{to{transform:rotate(360deg)}}
+@media(max-width:740px){
+ html.bay-ready #hero .bd-hit-city{height:8.6%;width:9%}
+ html.bay-ready #hero{--edge:6%;--spread:100%;--art-height:min(100vw,61%)}
+ html.bay-ready #hero .hero-right .hero-img-wrap{inset:auto 0 0;height:var(--art-height)}
+ html.bay-ready #hero .hero-photo-clip.has-desk{mask-image:none;-webkit-mask-image:none}
+ html.bay-ready #hero .hero-footer{top:2.7%}
+}
+@media(prefers-reduced-motion:reduce){
+ html.bay-ready #hero *{transition:none!important}
+}
+/* The tabby in the desk illustration follows the desk's own local scale. */
+#hero .desk-kitten{
+ position:absolute;z-index:4;pointer-events:none;
+ left:563px;top:552px;width:323px;height:210px;
+ filter:drop-shadow(0 4px 3px #3b1a1260);transition:filter .35s;
+}
+#hero .desk-kitten img{display:block;width:100%;height:100%;object-fit:fill}
+#hero .desk-scene[data-theme=night] .desk-kitten{filter:brightness(.71) sepia(.18) saturate(1.32) contrast(1.09) drop-shadow(0 5px 4px #150812b3)}
+#hero .dk-cat-hit{left:574px;top:585px;width:264px;height:165px;border-radius:42%}
+#hero .dk-cat{display:none}
+#hero .kit-lid{
+ display:block;position:absolute;width:7.9%;height:8.1%;border-radius:50%;pointer-events:none;
+ opacity:0;background:linear-gradient(155deg,#db7830,#ffbf74 50%,#ffe5bd);
+ box-shadow:0 0 3px 1px #f5b373;transform-origin:center top;
+}
+#hero .kit-lid.left{left:56.42%;top:29.56%;rotate:22deg}
+#hero .kit-lid.right{left:70.55%;top:35.49%;rotate:13deg}
+#hero .kit-lid:after{content:"";position:absolute;inset:8% 2% 26%;border-bottom:2px solid #64321b;border-radius:50%}
+#hero .is-blinking .kit-lid{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #hero .kit-lid{clip-path:inset(0 0 100%);transition:clip-path .084s ease-in, opacity .02s .08s}
+ #hero .is-blinking .kit-lid{clip-path:inset(-25%);transition:clip-path .065s ease-out}
+}
+
+/* The original painted ear sits above the tabby's new shoulder. Continue the
+   monitor stand behind it from the neighboring strip of the same background. */
+#hero .dk-stage:before{
+ content:"";position:absolute;z-index:4;left:684px;top:586px;pointer-events:none;
+ width:40px;height:40px;background:url(../../images/web/desk/day.webp) -715px -586px / 1024px 1024px no-repeat;
+ clip-path:polygon(0 0,100% 5%,100% 97%,0 92%);
+}
+#hero .desk-scene[data-theme=night] .dk-stage:before{background-image:url(../../images/web/desk/night.webp)}
+
+/* One panorama. The original square animation stays pinned to the subject,
+   while the transparent swing canvas is confined to the large pane. */
+@media(min-width:741px){
+ html.bay-ready #hero.bd-at-desk{--high:49.1vw;--spread:54.7%}
+ html.bay-ready #hero .hero-right{background:url(window-night.webp) center/100% 100% no-repeat}
+ html.bay-ready[data-theme=light] #hero .hero-right{background-image:url(window-day.webp)}
+ html.bay-ready #hero .hero-right .dk-stage{top:54.5%}
+ html.bay-ready #hero .hero-img-wrap:not(.is-real) .hero-photo-clip.has-desk{
+   background:transparent;
+   mask-image:linear-gradient(90deg,transparent 4.8%,#000 9.8%),linear-gradient(156deg,transparent 8.9%,#000 12%);
+   mask-composite:intersect;
+ }
+ html.bay-ready #hero.bd-at-desk #hero-canvas{inset:0 auto auto 10.5%;width:29.7%;height:45%;z-index:3}
+ html.bay-ready #hero.bd-at-desk .hero-badge{bottom:10%;right:3%}
+ html.bay-ready #hero .hero-img-wrap.is-real{inset:6% 4% 11% auto;width:47%;height:83%;rotate:1.8deg;box-shadow:0 20px 50px #05142777;border:10px solid #fff8e9;border-bottom-width:20px}
+}
+html.bay-ready #hero.bd-at-desk .hero-footer{left:3.7%;z-index:5;top:5%}
+html.bay-ready #hero .desk-record{
+ position:absolute;left:18.7%;top:47.6%;width:10.8%;height:15.25%;z-index:3;padding:0;border:0;
+ background:none;cursor:pointer;pointer-events:auto;border-radius:6%;
+}
+html.bay-ready #hero .desk-record i{
+ position:absolute;top:5%;left:45%;color:#fff8e5;font:500 24px/1 var(--sans);
+ transform:translateY(3px);background:#142f49da;border-radius:50%;width:36px;height:36px;
+ display:grid;place-items:center;opacity:0;transition:.36s
+}
+html.bay-ready #hero .desk-record:is(:hover,:focus-visible,[aria-pressed=true]) i{transform:translateY(-95%);opacity:1}
+html.bay-ready #hero .desk-record[aria-pressed=true] i{animation:room-song 2s ease-in-out infinite alternate}
+@keyframes room-song{to{translate:4px -9px;rotate:14deg}}
+@media(max-width:740px){
+ html.bay-ready #hero.bd-at-desk{--high:100vw;--art-height:100%}
+ html.bay-ready #hero.bd-at-desk #hero-canvas{inset:0 auto auto 0;width:24.5%;height:20%;z-index:3}
+ html.bay-ready #hero.bd-at-desk .hero-footer{inset:3% 3% auto auto}
+ html.bay-ready #hero.bd-at-desk .hero-badge{bottom:7%}
+ html.bay-ready #hero .desk-record{display:none}
+ html.bay-ready #hero.bd-at-desk .hero-footer .bd-change{font-size:13px;min-height:39px}
+}
+
+html.bay-ready #hero .hero-actions .btn-primary{text-transform:none}
+@media(min-width:741px){
+ html.bay-ready #hero.bd-at-desk #hero-canvas{left:13%;width:27.3%}
+}
+@media(max-width:740px) and (min-aspect-ratio: 5/9) and (max-height:770px) {
+ html.bay-ready #hero .hero-tagline{margin:4.3vw 0 5.1vw}
+ html.bay-ready #hero .bd-location{top:36.5%;background:#132540dd;opacity:.98;box-shadow:0 0 14px 4px #13254066}
+ html.bay-ready[data-theme=light] #hero .bd-location{background:#ffebcde0;box-shadow:0 0 13px 4px #ffebcd88}
+}

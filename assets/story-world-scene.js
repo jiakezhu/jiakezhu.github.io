@@ -27,7 +27,7 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   renderer.outputColorSpace=T.SRGBColorSpace;
   const scene=new T.Scene();scene.background=new T.Color('#000000');
   const camera=new T.PerspectiveCamera(75,1,.1,80);
-  const defaultPosition=new T.Vector3(-11.1,-1,-7.6),defaultTarget=new T.Vector3(0,0,-1);
+  const defaultPosition=new T.Vector3(-12.35,1.15,-7.25),defaultTarget=new T.Vector3(0,0,-1);
   camera.position.copy(defaultPosition);
   const controls=new OrbitControls(camera,canvas);
   controls.target.copy(defaultTarget);controls.enableDamping=true;controls.dampingFactor=.075;
@@ -127,7 +127,7 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   mainLetter.userData.bloomMaterial=basic('#57c9ee');bloomObjects.add(mainLetter);
   signLetter('S T O R Y   C O R N E R',.105,font,basic('#94e4e9'),-.889,.38);
   // White lamp cores with a separate pink halo avoid flat, saturated magenta globes.
-  objects.poleLight.material=basic('#fff3fc');objects.poleLight.userData.bloomMaterial=basic('#e85cc4');
+  objects.poleLight.material=new T.MeshMatcapMaterial({color:'#ffdaa1'});objects.poleLight.userData.bloomMaterial=basic('#b0703b');
   objects.jZhouBlack.visible=false;
   const pixelAlphabet={
     v:['00000','00000','11011','11011','11011','01010','00100','00000'],
@@ -248,7 +248,7 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   mirror.material.fragmentShader=mirror.material.fragmentShader.replace('vec4( blendOverlay( base.rgb, color ), 1.0 )','vec4( blendOverlay( base.rgb, color ), 0.04 )');scene.add(mirror);
   // Original-style selective neon bloom: the baked walls never enter the bloom pass.
   const bloomComposer=new EffectComposer(renderer);bloomComposer.renderToScreen=false;
-  bloomComposer.addPass(new RenderPass(scene,camera));bloomComposer.addPass(new UnrealBloomPass(new T.Vector2(1,1),.35,.25,0));
+  bloomComposer.addPass(new RenderPass(scene,camera));bloomComposer.addPass(new UnrealBloomPass(new T.Vector2(1,1),.22,.18,0));
   const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
   const combine=new ShaderPass(new T.ShaderMaterial({uniforms:{baseTexture:{value:null},bloomTexture:{value:bloomComposer.renderTarget2.texture}},
     vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -302,7 +302,7 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   const focusViews={journal:{position:[1.15,-1.2,4.2],target:[1.15,-1.2,1.7]},wechat:{position:[-.6,-1.05,3.8],target:[-.6,-1.05,2.2]},growth:{position:[.66,3.8,2.2],target:[.66,3.8,.7]}};
   function focus(id){focused=id;terminals.open(id);const sourceView=focusViews[id],view=sourceView?{position:[...sourceView.position],target:[...sourceView.target]}:null;if(view&&width<700){if(id==='journal')view.position[2]=5.0;if(id==='growth')view.position[2]=5.1;}controls.enabled=false;transition={from:camera.position.clone(),targetFrom:controls.target.clone(),to:view?new T.Vector3(...view.position):defaultPosition.clone(),targetTo:view?new T.Vector3(...view.target):defaultTarget.clone(),start:performance.now(),duration:reduced.matches?0:1500};controls.minDistance=!view?7:id==='journal'?2:id==='wechat'?1.5:1;controls.maxDistance=!view?22:id==='journal'?(width<700?4.2:3.5):id==='wechat'?2.5:(width<700?5:2.2);controls.enableRotate=!view;camera.clearViewOffset();camera.updateProjectionMatrix();dirty=true;}
   function resize(){width=canvas.clientWidth;height=canvas.clientHeight;renderer.setSize(width,height,false);bloomComposer.setSize(width,height);composer.setSize(width,height);camera.aspect=width/height;
-    if(width<700){camera.fov=75;defaultPosition.set(-15,2,-11.5);}else{camera.fov=75;defaultPosition.set(-11.1,-1,-7.6);}
+    if(width<700){camera.fov=75;defaultPosition.set(-16.6,1.85,-10.8);}else{camera.fov=75;defaultPosition.set(-12.35,1.15,-7.25);}
     camera.clearViewOffset();if(!focused&&!transition){camera.position.copy(defaultPosition);controls.target.copy(defaultTarget);}if(transition&&!focused)transition.to.copy(defaultPosition);camera.updateProjectionMatrix();dirty=true;}
   function pick(event){const bounds=canvas.getBoundingClientRect();pointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);ray.setFromCamera(pointer,camera);
     const hits=ray.intersectObjects([...model.children,identity,...hitTargets],true);return hits[0]?.object.userData.section||null;
@@ -314,7 +314,9 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   canvas.addEventListener('pointercancel',()=>{down=null;});canvas.addEventListener('pointermove',event=>{if(down)return;const id=pick(event);if(id!==hover)updateHover(id);});canvas.addEventListener('pointerleave',()=>updateHover(null));controls.addEventListener('change',()=>{dirty=true;});
   const terminals=await createStoryTerminals({renderer,camera,canvas,objects,materials:screenMaterials,sourceTextures:textures.slice(9),onExit,onRead,onEffect,reduced});
   const initialHolo=hologramGeometry.attributes.position.array.slice();
-  function tick(now){raf=requestAnimationFrame(tick);if(!active||document.hidden)return;const delta=Math.min(.05,(now-last)/1000);last=now;
+  const visitBook=document.getElementById('story-visits');
+  // Keep the last rendered frame behind the book and avoid repainting the 3D scene over it.
+  function tick(now){raf=requestAnimationFrame(tick);if(!active||document.hidden||(visitBook?.open&&!dirty&&!transition))return;const delta=Math.min(.05,(now-last)/1000);last=now;
     if(transition){const p=transition.duration?T.MathUtils.clamp((now-transition.start)/transition.duration,0,1):1,k=p*p*(3-2*p);camera.position.lerpVectors(transition.from,transition.to,k);controls.target.lerpVectors(transition.targetFrom,transition.targetTo,k);camera.lookAt(controls.target);dirty=true;if(p===1){transition=null;controls.enabled=true;}}
     if(!reduced.matches){objects.fan1.rotation.y=-now*.003;objects.fan2.rotation.y=-now*.003;objects.dish.rotation.y=Math.sin(now*.0005)*.4-Math.PI*.2;holo.rotation.y-=delta*.25;grid.material.uniforms.time.value=now*.001;
       for(const slide of slides){const phase=(now*.001+slide.offset)/slide.duration,index=Math.floor(phase)%slide.images.length;slide.material.uniforms.imageA.value=slide.images[index];slide.material.uniforms.imageB.value=slide.images[(index+1)%slide.images.length];slide.material.uniforms.progress.value=T.MathUtils.smoothstep(phase%1,.86,1);}

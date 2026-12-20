@@ -49,10 +49,17 @@ test('intro pictures are requested only when the animation actually starts',()=>
   assert.equal(returning.picture.dataset.introSrc,'images/web/test-400.webp');
 });
 
-test('language links override the remembered preference, and a returning visitor keeps their choice',()=>{
-  assert.equal(startup({saved:'fr'}).document.documentElement.lang,'fr');
+test('returning visitors start in English unless the link requests a supported language',()=>{
+  assert.equal(startup({saved:'fr',seen:true}).document.documentElement.lang,'en');
+  assert.equal(startup({saved:'zh'}).document.documentElement.lang,'en');
+  assert.equal(startup({saved:'fr',search:'?lang=zh'}).document.documentElement.lang,'zh');
   assert.equal(startup({saved:'fr',search:'?lang=es'}).document.documentElement.lang,'es');
-  assert.equal(startup({saved:'invalid',search:'?lang=invalid'}).document.documentElement.lang,'en');
+  assert.equal(startup({saved:'fr',search:'?lang=invalid'}).document.documentElement.lang,'en');
+});
+
+test('both homepage Instagram links use the current profile',()=>{
+  const links = Array.from(homepage.matchAll(/<a [^>]*href="(https:\/\/(?:www\.)?instagram\.com\/[^"]+)"/g),match=>match[1]);
+  assert.deepEqual(links,Array(2).fill('https://www.instagram.com/jiake_zhu/'));
 });
 
 test('chapter links, reduced motion and an already-seen intro open directly on the page',()=>{

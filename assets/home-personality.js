@@ -90,16 +90,73 @@
     active = (active + 1) % lines.length;
     displayLines();
   }
-  function runCycle() {
-    clearInterval(timer);
-    displayLines();
-    if (!document.hidden && !roleBlock.matches(':hover')) timer = setInterval(() => {
-      if (document.documentElement.classList.contains('intro-playing')) return;
-      advance();
-    }, 3200);
+  const symbols = {
+    cloud:'<path d="M8 24a6 6 0 0 1-1-12 9 9 0 0 1 17-.3A6.4 6.4 0 0 1 24 24Z"/><path d="m11 18 5-5 5 5m-5-5v10"/>',
+    builder:'<path d="M4 6h24v20H4zM4 11h24m-19 5 4 3-4 3m8 0h5"/>',
+    teacher:'<path d="M2 12 16 5l14 7-14 7zM7 15v8q9 6 18 0v-8M29 13v10"/>',
+    language:'<path d="M17 20H9l-5 4V6h19v5M10 12h6"/><path d="M16 14h13v13l-4-3h-9z"/>',
+    connector:'<circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M4 12h24M4 20h24"/>',
+    explorer:'<circle cx="16" cy="16" r="13"/><path d="m23 9-4 10-10 4 4-10zM13 13l6 6"/>',
+    dayone:'<path d="M3 21h26M7 26h18M16 3v4M4 9l3 3M28 9l-3 3M8 21a8 8 0 0 1 16 0"/>',
+    romantic:'<path d="M13 4Q14 16 24 17 14 18 13 29 12 18 2 17 12 16 13 4ZM25 3v9m-4-4h8"/>'
+  };
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const roleWindow=roleBlock.querySelector('.hero-role-window');
+  const next=document.createElement('button'),pause=document.createElement('button');
+  next.type=pause.type='button';next.className='role-next';pause.className='role-pause';
+  roleBlock.append(next,pause);
+  lines.forEach(line=>{
+    line.querySelector('.hero-role-icon').innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+symbols[line.dataset.tone]+'</svg>';
+    for(const text of line.querySelectorAll('.il')){
+      const parts=text.classList.contains('zh')&&!line.dataset.latin&&line.dataset.kind==='role'?[...text.textContent]:text.textContent.split(/(\s+)/);
+      text.replaceChildren(...parts.map((part,i)=>{
+        if(!part.trim())return document.createTextNode(part);
+        const span=document.createElement('span');
+        span.textContent=part;span.style.setProperty('--n',i);return span;
+      }));
+    }
+  });
+  let paused=reduced.matches,seen=false;
+  function sizeRole(){
+    const label=lines[active].querySelector('.il.'+language)||lines[active].querySelector('.il.show');
+    const width=label.getBoundingClientRect().right-roleBlock.getBoundingClientRect().left;
+    if(width>0)roleBlock.style.setProperty('--role-edge',Math.ceil(width)+'px');
   }
-  roleBlock.addEventListener('pointerenter', () => clearInterval(timer));
-  roleBlock.addEventListener('pointerleave', runCycle);
-  document.addEventListener('visibilitychange', runCycle);
-  runCycle();
+  // Only long translations need fitting. Measure once per layout, never during the transition.
+  function fitRoles(){
+    const space=roleWindow.clientWidth;
+    if(!space)return;
+    lines.forEach(line=>line.style.removeProperty('--role-fit'));
+    const factors=lines.map(line=>{
+      const label=line.querySelector('.il.'+language);
+      if(!label||!label.offsetWidth)return 1;
+      const icon=line.querySelector('.hero-role-icon');
+      const natural=label.offsetWidth+icon.offsetWidth+parseFloat(getComputedStyle(line).columnGap);
+      return Math.min(1,(space-28)/(natural+2));
+    });
+    lines.forEach((line,i)=>line.style.setProperty('--role-fit',factors[i]));
+    sizeRole();
+  }
+  function labels(){
+    const list={zh:['下一个身份','暂停轮播','继续轮播'],en:['Next role','Pause','Resume'],fr:['Rôle suivant','Pause','Reprendre'],es:['Siguiente rol','Pausar','Continuar']}[language]||[];
+    next.setAttribute('aria-label',list[0]);pause.setAttribute('aria-label',list[paused?2:1]);
+    pause.classList.toggle('paused',paused);
+    sizeRole();
+  }
+  function runCycle(){
+    clearInterval(timer);
+    if(paused||!seen||document.hidden||document.documentElement.classList.contains('intro-playing')||roleBlock.closest('[inert]'))return;
+    timer=setInterval(()=>{advance();sizeRole()},1800);
+  }
+  next.onclick=()=>{advance();sizeRole();runCycle()};
+  pause.onclick=()=>{paused=!paused;labels();runCycle()};
+  reduced.addEventListener('change',()=>{paused=reduced.matches;labels();runCycle()});
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;runCycle()}).observe(roleWindow);
+  new ResizeObserver(fitRoles).observe(roleWindow);
+  new MutationObserver(runCycle).observe(roleBlock.closest('.hero-left'),{attributes:true,attributeFilter:['inert']});
+  document.fonts.ready.then(fitRoles);
+  document.addEventListener('jiake:languagechange',()=>requestAnimationFrame(fitRoles));
+  document.addEventListener('jiake:languagechange',labels);
+  for(const e of ['visibilitychange','jiake:introstart','jiake:introend'])document.addEventListener(e,runCycle);
+  displayLines();labels();runCycle();
 })();
