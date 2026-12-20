@@ -166,11 +166,11 @@ html.bay-ready .story-world-page{--shop-edge:clamp(24px,5vw,100px);--shop-ink:#f
  background:#091020e8;border-bottom:1px solid #fff1
 }
 .bay-ready .story-world-page:not(.world-list-mode) #nav a.nav-logo img{filter:brightness(0) invert(96%) sepia(14%)}
-.bay-ready .story-world-page:not(.world-list-mode) .world-canvas{filter:saturate(.72) contrast(.94);transition:filter .5s}
+.bay-ready .story-world-page:not(.world-list-mode) .world-canvas{filter:saturate(.96) contrast(1.02);transition:filter .5s}
 .bay-ready .story-world-page.world-terminal-open .world-canvas{filter:none}
 .bay-ready .story-world-page:not(.world-list-mode,.world-terminal-open) .world-stage:after{
  content:'';position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(0deg,#050d1bf0 0%,#060e2480 18%,transparent 42%),radial-gradient(ellipse at 50% 48%,transparent 17%,#121e3c44 55%,#101a32d9 92%),linear-gradient(#14234255,transparent 53%);
+ background:linear-gradient(0deg,#060f20ed 0%,#060e2426 13%,transparent 28%),radial-gradient(ellipse at 50% 48%,transparent 17%,#121e3c18 55%,#101a32d9 92%),linear-gradient(#14234255,transparent 53%);
 }
 html.bay-ready .story-world-page .world-script{display:none}
 html.bay-ready .story-world-page:not(.world-list-mode) .world-copy{left:var(--shop-edge);top:calc(var(--nav-height,74px) + 40px);display:flex;flex-direction:column-reverse;gap:15px;max-width:unset}
@@ -261,3 +261,13 @@ html.bay-ready .story-world-page.world-list-mode #journal #journal-list .journal
 html.bay-ready .story-world-page .shop-hint{white-space:nowrap;width:max-content}
 @media(max-width:920px){html.bay-ready .story-world-page .shop-hint{left:50vw;transform:translateX(-50%);width:max-content}}
 @media(min-width:851px) and (max-width:1120px){html.bay-ready .site-subpage #nav{grid-template-columns:1fr auto auto auto!important}html.bay-ready .site-subpage #nav .nav-brand{grid-row:1;grid-column:1}html.bay-ready .site-subpage #nav .theme-toggle{grid-row:1;grid-column:4}html.bay-ready .site-subpage #nav .bd-picker{grid-row:1;grid-column:3}html.bay-ready .site-subpage #nav .music-dock{grid-row:1;grid-column:2}}
+
+/* The audio control must not sit on top of a column of selections. */
+html.bay-ready .story-world-page.world-terminal-open .world-view-tools{
+  top:auto;bottom:calc(16px + env(safe-area-inset-bottom));height:auto;width:max-content;pointer-events:none;
+}
+html.bay-ready .story-world-page.world-terminal-open [data-world-audio]{pointer-events:auto}
+html.bay-ready .world-device-hit:is(:hover,:focus-visible){
+  background:#fcffed0f;box-shadow:inset 0 0 0 2px #fff0b5ba,0 0 14px #ffcf734a;
+}
+html.bay-ready .world-device-hit[data-project-id]:active{background:#feffc840}

@@ -1,4 +1,6 @@
-import { createStoryTerminals } from './story-world-terminals.js?v=13';
+import { installMachines } from './story-machines.js?v=1';
+import { skyline, marquee, cabinetMenu } from './story-machine-art.js?v=1';
+import { createStoryTerminals } from './story-world-terminals.js?v=14';
 import * as T from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 import { OrbitControls } from './story-vendor/controls/OrbitControls.js';
@@ -37,15 +39,12 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   const gltf=new GLTFLoader().setDRACOLoader(draco);
   const ktx=new KTX2Loader().setTranscoderPath(vendor('basis/')).setWorkerLimit(2).detectSupport(renderer);
   const loadTexture=async path=>{const tx=await ktx.loadAsync(asset(path));tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tx;};
-  const bakedNames=['ramenShop','machines','floor','misc','graphics'];
+  const bakedNames=['ramenShop','machines','floor','misc'];
   const [shop,hologram,...textures]=await Promise.all([
     gltf.loadAsync(asset('models/ramenShop/glTF/ramenShop.gltf')),
     gltf.loadAsync(asset('models/ramenShop/glTF/ramenHologram.gltf')),
-    ...bakedNames.map(name=>loadTexture(`textures/baked/${name}Baked${name==='graphics'?'512':'1024'}.ktx2`)),
-    ...['dishMatCap','fanMatCap','neonBlueMatCap','neonGreenMatCap'].map(name=>loadTexture(`textures/matcaps/${name}.ktx2`)),
-    loadTexture('textures/screens/vendingMachineScreens/vendingMachineMenu.ktx2'),
-    loadTexture('textures/screens/vendingMachineScreens/project1.ktx2'),
-    loadTexture('textures/screens/aboutMeScreens/bigScreenAbout.ktx2')
+    ...bakedNames.map(name=>loadTexture(`textures/baked/${name}Baked1024.ktx2`)),
+    ...['dishMatCap','fanMatCap'].map(name=>loadTexture(`textures/matcaps/${name}.ktx2`))
   ]);
   draco.dispose();ktx.dispose();
   const model=shop.scene;model.position.y=-3;scene.add(model);
@@ -84,9 +83,9 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   const glowing={neonYellow:'#FFF668',neonPink:'#FF3DCB',neonBlue:'#00BBFF',poleLight:'#FF5EF1',neonGreen:'#56FF54',portalLight:'#00BBFF',storageLight:'#00BBFF',arcadeRim:'#00BBFF'};
   const bloomObjects=new Set();for(const [name,color] of Object.entries(glowing)){objects[name].material=basic(color);bloomObjects.add(objects[name]);}
   for(const name of ['chinese','whiteButton','redLED','greenLED'])bloomObjects.add(objects[name]);
-  objects.dish.material=new T.MeshMatcapMaterial({matcap:textures[5],side:T.DoubleSide});objects.dishStand.material=objects.dish.material;
-  objects.fan1.material=new T.MeshMatcapMaterial({matcap:textures[6]});objects.fan2.material=objects.fan1.material;
-  // Keep the complete model and its original UVs. Only identity and content surfaces change.
+  objects.dish.material=new T.MeshMatcapMaterial({matcap:textures[bakedNames.length],side:T.DoubleSide});objects.dishStand.material=objects.dish.material;
+  objects.fan1.material=new T.MeshMatcapMaterial({matcap:textures[bakedNames.length+1]});objects.fan2.material=objects.fan1.material;
+  // Finish loading typefaces before painting signage and screen textures.
   await document.fonts.ready;
   const [font,signFont]=await Promise.all(['helvetiker_regular.typeface.json','helvetiker_bold.typeface.json'].map(async name=>new FontLoader().parse(await fetch(vendor(name)).then(r=>r.json()))));
   model.updateMatrixWorld(true);
@@ -184,6 +183,11 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   }
   const visitsSign=pixelLetters('visit log','visits');
   objects.creditsOrange.add(visitsSign);objects.visitsSign=visitsSign;
+  const cabinets=installMachines(scene,objects,bloomObjects);
+  const glassTexture=art=>{
+    const tx=new T.CanvasTexture(art);tx.flipY=false;tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;
+    return tx;
+  };
   const signCanvas=(title,subtitle,color='#a4eefd',ratio=1.63)=>makeCanvas(ratio,(ctx,w,h)=>{
     ctx.fillStyle='#04141d';ctx.fillRect(0,0,w,h);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.strokeRect(25,25,w-50,h-50);
     ctx.fillStyle=color;let size=74;ctx.font=`600 ${size}px "Jiake Rounded","PingFang SC",sans-serif`;while(ctx.measureText(title).width>w*.85){size-=2;ctx.font=`600 ${size}px "Jiake Rounded","PingFang SC",sans-serif`;}
@@ -192,18 +196,16 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
     ctx.font='18px monospace';ctx.fillStyle=color;ctx.fillText('JIAKE ZHU  /  MY STORY  /  ENTER',w/2,h-65);
   });
   const photo=async(path,ratio)=>{const image=await new T.TextureLoader().loadAsync(path);return makeCanvas(ratio,(ctx,w,h)=>{
-    ctx.fillStyle='#08151c';ctx.fillRect(0,0,w,h);const scale=Math.min(w/image.image.width,h/image.image.height),dw=image.image.width*scale,dh=image.image.height*scale;ctx.drawImage(image.image,(w-dw)/2,(h-dh)/2,dw,dh);image.dispose();
+    ctx.fillStyle='#08151c';ctx.fillRect(0,0,w,h);const scale=Math.max(w/image.image.width,h/image.image.height),dw=image.image.width*scale,dh=image.image.height*scale;ctx.drawImage(image.image,(w-dw)/2,(h-dh)/2,dw,dh);image.dispose();
   });};
-  const covers=await Promise.all([...document.querySelectorAll('.journal-card-cover img')].slice(0,6).map(img=>photo(img.src,1.17)));
-  const vendingCovers=await Promise.all([...document.querySelectorAll('.journal-card-cover img')].slice(0,6).map(img=>photo(img.src,.854)));
+  const postcards=await Promise.all(['xianxiang','budapest','swiss','norway'].map(file=>photo('../assets/bay/'+file+'.webp',1.17)));
   const slides=[],screenMaterials={};
   function screen(name,images,{duration=8}={}) {
     // Upstream screen UVs occupy rotated atlas strips. Normalize only the personal content surfaces.
     const geometry=objects[name].geometry.clone();geometry.computeBoundingBox();const bounds=geometry.boundingBox,position=geometry.attributes.position,uv=new Float32Array(position.count*2);
     const fraction=(value,min,max)=>(value-min)/(max-min);
     for(let i=0;i<position.count;i++){
-      if(name==='sideScreen'){uv[i*2]=fraction(position.getZ(i),bounds.min.z,bounds.max.z);uv[i*2+1]=1-fraction(position.getX(i),bounds.min.x,bounds.max.x);}
-      else if(['vendingMachineScreen','easelFrontGraphic'].includes(name)){uv[i*2]=fraction(position.getX(i),bounds.min.x,bounds.max.x);uv[i*2+1]=1-fraction(position.getY(i),bounds.min.y,bounds.max.y);}
+      if(objects[name].userData.flatScreen || name==='easelFrontGraphic'){uv[i*2]=fraction(position.getX(i),bounds.min.x,bounds.max.x);uv[i*2+1]=1-fraction(position.getY(i),bounds.min.y,bounds.max.y);}
       else {uv[i*2]=fraction(position.getX(i),bounds.min.x,bounds.max.x);uv[i*2+1]=fraction(position.getZ(i),bounds.min.z,bounds.max.z);}
     }
     geometry.setAttribute('uv',new T.BufferAttribute(uv,2));objects[name].geometry=geometry;
@@ -216,15 +218,16 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
     });
     objects[name].material=material;screenMaterials[name]=material;if(images.length>1)slides.push({material,images,duration,offset:slides.length*2.1});
   }
-  screen('bigScreen',[signCanvas('朱佳科 / JIAKE ZHU','Multidisciplinary · Multilingual · Multi-industry')]);
-  screen('vendingMachineScreen',[signCanvas('AI 作品集','Choose a bottle to explore','#98ffb4',.854)]);
-  screen('arcadeScreen',[signCanvas('小朱还在想','Essays & questions worth sharing','#ffad6d',1.14)]);
-  screen('sideScreen',[signCanvas('ALWAYS DAY ONE.','你好，我是朱佳科。','#a4eefd',3.9),signCanvas('STAY CURIOUS.','把好奇心写成故事。','#ff9ce6',3.9)],{duration:9});
-  screen('smallScreen1',covers.slice(0,3));screen('smallScreen2',covers.slice(3,6));
+  screen('bigScreen',[glassTexture(skyline())]);
+  screen('vendingMachineScreen',[glassTexture(cabinetMenu(null,null,true))]);
+  screen('arcadeScreen',[glassTexture(skyline(true))]);
+  screen('sideScreen',[glassTexture(marquee())]);
+  // Four distinct backlit travel photographs, staggered on the display wall.
+  for(let i=0;i<4;i++)screen('smallScreen'+(i+1),[...postcards.slice(i),...postcards.slice(0,i)],{duration:14});
   screen('easelFrontGraphic',[signCanvas('拖动环顾小店','点击招牌，打开我的故事。','#c7d7c3',.6)]);
-  // The original scene's six small moving displays are retained, including its chroma-key treatment.
+  // The remaining video panels keep the original chroma key.
   const videos=[];
-  for(const name of ['littleTVScreen','tallScreen','tvScreen','smallScreen3','smallScreen4','smallScreen5']) {
+  for(const name of ['littleTVScreen','tallScreen','tvScreen','smallScreen5']) {
     const video=document.createElement('video');video.src=asset(`textures/videosTextures/${name}.mp4`);video.muted=true;video.loop=true;video.playsInline=true;video.preload='auto';
     const tx=new T.VideoTexture(video);tx.flipY=false;tx.colorSpace=T.SRGBColorSpace;
     objects[name].material=new T.ShaderMaterial({transparent:true,uniforms:{image:{value:tx}},
@@ -295,40 +298,88 @@ export async function createStoryWorld(canvas,{onPick,onHover,onFailure,onEffect
   }
   const hitTargets=[];
   function hitbox(x,y,z,w,h,d,id){const box=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));box.position.set(x,y,z);box.userData.section=id;box.userData.hitbox=true;box.visible=false;scene.add(box);hitTargets.push(box);}
-  hitbox(1.15,-1.1,2.1,1.6,3.1,1.6,'journal');hitbox(-.58,-1.5,2.25,1.3,2.9,1.8,'wechat');
+
   hitbox(0,4,-1,2,2,2,'hologram');
   const ray=new T.Raycaster(),pointer=new T.Vector2();
   let width=0,height=0,transition=null,focused=null,down=null,hover=null,active=true,dirty=true,last=0,raf=0,burst=0;
-  const focusViews={journal:{position:[1.15,-1.2,4.2],target:[1.15,-1.2,1.7]},wechat:{position:[-.6,-1.05,3.8],target:[-.6,-1.05,2.2]},growth:{position:[.66,3.8,2.2],target:[.66,3.8,.7]}};
-  function focus(id){focused=id;terminals.open(id);const sourceView=focusViews[id],view=sourceView?{position:[...sourceView.position],target:[...sourceView.target]}:null;if(view&&width<700){if(id==='journal')view.position[2]=5.0;if(id==='growth')view.position[2]=5.1;}controls.enabled=false;transition={from:camera.position.clone(),targetFrom:controls.target.clone(),to:view?new T.Vector3(...view.position):defaultPosition.clone(),targetTo:view?new T.Vector3(...view.target):defaultTarget.clone(),start:performance.now(),duration:reduced.matches?0:1500};controls.minDistance=!view?7:id==='journal'?2:id==='wechat'?1.5:1;controls.maxDistance=!view?22:id==='journal'?(width<700?4.2:3.5):id==='wechat'?2.5:(width<700?5:2.2);controls.enableRotate=!view;camera.clearViewOffset();camera.updateProjectionMatrix();dirty=true;}
-  function resize(){width=canvas.clientWidth;height=canvas.clientHeight;renderer.setSize(width,height,false);bloomComposer.setSize(width,height);composer.setSize(width,height);camera.aspect=width/height;
-    if(width<700){camera.fov=75;defaultPosition.set(-16.6,1.85,-10.8);}else{camera.fov=75;defaultPosition.set(-12.35,1.15,-7.25);}
-    camera.clearViewOffset();if(!focused&&!transition){camera.position.copy(defaultPosition);controls.target.copy(defaultTarget);}if(transition&&!focused)transition.to.copy(defaultPosition);camera.updateProjectionMatrix();dirty=true;}
-  function pick(event){const bounds=canvas.getBoundingClientRect();pointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);ray.setFromCamera(pointer,camera);
-    const hits=ray.intersectObjects([...model.children,identity,...hitTargets],true);return hits[0]?.object.userData.section||null;
+  const views={journal:'vendingMachineScreen',wechat:'arcadeScreen',growth:'bigScreen'};
+  let backStreet=location.hash==='#machines';
+  function overview(){
+    if(backStreet){
+      defaultTarget.set(.02,1.54,1.7);
+      defaultPosition.set(-.92,1.58,Math.max(width<700?10.7:9.93,2.9+3.17/camera.aspect));
+    }else{
+      defaultTarget.set(0,0,-1);
+      if(width<700)defaultPosition.set(-16.6,1.85,-10.8);
+      else defaultPosition.set(-12.35,1.15,-7.25);
+    }
   }
-  function updateHover(id){hover=id;onHover(id==='hologram'?null:id);for(const name of hoverLetters){objects[name].material.color.set(id===objects[name].userData.section?'#f6ef9b':name==='aboutMeBlack'||name==='visitsSign'?'#000000':'#ffffff');}notesFace?.material.color.set(id==='notes'?'#dcffbf':'#ffffff');canvas.style.setProperty('cursor',id?'pointer':'grab','important');dirty=true;}
+  function framing(id){
+    if(!id)return {eye:defaultPosition.clone(),aim:defaultTarget.clone()};
+    const mesh=objects[views[id]],box=new T.Box3().setFromObject(mesh);
+    const size=box.getSize(new T.Vector3()),aim=box.getCenter(new T.Vector3());
+    if(id==='journal')aim.y-=.125; // keep the can and the lower shelf in frame
+    const distance=Math.max(size.x/(camera.aspect*.86),size.y/.66)/(2*Math.tan(camera.fov*Math.PI/360));
+    return {aim,eye:aim.clone().add(new T.Vector3(0,0,distance)),distance};
+  }
+  function frameLimits(id,d){
+    controls.minDistance=id?d:7;controls.maxDistance=id?d*1.18:22;
+    controls.enableRotate=!id;controls.enableZoom=!id;
+  }
+  function focus(id){
+    if(id&&!focused)backStreet=camera.position.z>4;
+    if(!id&&['#machines','#scene',''].includes(location.hash))backStreet=location.hash==='#machines';
+    updateHover(null);
+    if(!id)overview();
+    focused=id;terminals.open(id);
+    const {eye,aim,distance}=framing(id);
+    controls.enabled=false;frameLimits(id,distance);
+    transition={from:camera.position.clone(),targetFrom:controls.target.clone(),to:eye,targetTo:aim,start:performance.now(),duration:reduced.matches?0:1200};
+    // Travel around the shop instead of cutting through its walls.
+    const start=transition.from;
+    if(!reduced.matches&&Math.min(eye.z,start.z)<2&&Math.max(eye.z,start.z)>2){
+      const front=start.z<2?start:eye,side=front.x>0?1:-1;
+      const arc=[new T.Vector3(side*10,1.85,1.8),new T.Vector3(side*4.8,1.2,8.1)];
+      if(start.z>2)arc.reverse();
+      transition.path=new T.CatmullRomCurve3([start,...arc,eye]);
+      transition.duration=1450;
+    }
+    camera.clearViewOffset();camera.updateProjectionMatrix();dirty=true;
+  }
+  function resize(){
+    width=canvas.clientWidth;height=canvas.clientHeight;if(!width||!height)return;
+    renderer.setSize(width,height,false);bloomComposer.setSize(width,height);composer.setSize(width,height);
+    camera.aspect=width/height;camera.fov=75;overview();
+    const {eye,aim,distance}=framing(focused);frameLimits(focused,distance);
+    if(transition){transition.to.copy(eye);transition.targetTo.copy(aim);}
+    else{camera.position.copy(eye);controls.target.copy(aim);camera.lookAt(aim);}
+    camera.clearViewOffset();camera.updateProjectionMatrix();dirty=true;
+  }
+  function pick(event){const bounds=canvas.getBoundingClientRect();pointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);ray.setFromCamera(pointer,camera);
+    const hits=ray.intersectObjects([...model.children,cabinets.rear,identity,...hitTargets],true);return hits[0]?.object.userData.section||null;
+  }
+  function updateHover(id){cabinets.hover(id);hover=id;onHover(id==='hologram'?null:id);for(const name of hoverLetters){objects[name].material.color.set(id===objects[name].userData.section?'#f6ef9b':name==='aboutMeBlack'||name==='visitsSign'?'#000000':'#ffffff');}notesFace?.material.color.set(id==='notes'?'#dcffbf':'#ffffff');canvas.style.setProperty('cursor',id?'pointer':'grab','important');dirty=true;}
   updateHover(null);
   canvas.addEventListener('pointerdown',event=>{down={x:event.clientX,y:event.clientY};});
-  canvas.addEventListener('pointerup',event=>{if(down&&Math.hypot(event.clientX-down.x,event.clientY-down.y)<7){const id=pick(event);if(id==='hologram'){burst=performance.now();onEffect?.('hologram');}else if(id==='visits'){onEffect?.('click');onVisits?.();}else if(id==='comic'){onEffect?.('click');onComic?.();}else if(id&&id!==focused)onPick(id);}down=null;});
-  canvas.addEventListener('pointercancel',()=>{down=null;});canvas.addEventListener('pointermove',event=>{if(down)return;const id=pick(event);if(id!==hover)updateHover(id);});canvas.addEventListener('pointerleave',()=>updateHover(null));controls.addEventListener('change',()=>{dirty=true;});
-  const terminals=await createStoryTerminals({renderer,camera,canvas,objects,materials:screenMaterials,sourceTextures:textures.slice(9),onExit,onRead,onEffect,reduced});
+  canvas.addEventListener('pointerup',event=>{if(focused){down=null;return;}if(down&&Math.hypot(event.clientX-down.x,event.clientY-down.y)<7){const id=pick(event);if(id==='hologram'){burst=performance.now();onEffect?.('hologram');}else if(id==='visits'){onEffect?.('click');onVisits?.();}else if(id==='comic'){onEffect?.('click');onComic?.();}else if(id&&id!==focused)onPick(id);}down=null;});
+  canvas.addEventListener('pointercancel',()=>{down=null;});canvas.addEventListener('pointermove',event=>{if(down||focused)return;const id=pick(event);if(id!==hover)updateHover(id);});canvas.addEventListener('pointerleave',()=>updateHover(null));controls.addEventListener('change',()=>{dirty=true;});
+  const terminals=await createStoryTerminals({camera,canvas,objects,materials:screenMaterials,deliver:cabinets.deliver,onExit,onRead,onEffect,reduced});
   const initialHolo=hologramGeometry.attributes.position.array.slice();
   const visitBook=document.getElementById('story-visits');
   // Keep the last rendered frame behind the book and avoid repainting the 3D scene over it.
   function tick(now){raf=requestAnimationFrame(tick);if(!active||document.hidden||(visitBook?.open&&!dirty&&!transition))return;const delta=Math.min(.05,(now-last)/1000);last=now;
-    if(transition){const p=transition.duration?T.MathUtils.clamp((now-transition.start)/transition.duration,0,1):1,k=p*p*(3-2*p);camera.position.lerpVectors(transition.from,transition.to,k);controls.target.lerpVectors(transition.targetFrom,transition.targetTo,k);camera.lookAt(controls.target);dirty=true;if(p===1){transition=null;controls.enabled=true;}}
-    if(!reduced.matches){objects.fan1.rotation.y=-now*.003;objects.fan2.rotation.y=-now*.003;objects.dish.rotation.y=Math.sin(now*.0005)*.4-Math.PI*.2;holo.rotation.y-=delta*.25;grid.material.uniforms.time.value=now*.001;
+    if(transition){const p=transition.duration?T.MathUtils.clamp((now-transition.start)/transition.duration,0,1):1,k=p*p*(3-2*p);if(transition.path)transition.path.getPoint(k,camera.position);else camera.position.lerpVectors(transition.from,transition.to,k);controls.target.lerpVectors(transition.targetFrom,transition.targetTo,k);camera.lookAt(controls.target);dirty=true;if(p===1){transition=null;controls.enabled=!focused;}}
+    if(!reduced.matches){cabinets.tick(now);objects.fan1.rotation.y=-now*.003;objects.fan2.rotation.y=-now*.003;objects.dish.rotation.y=Math.sin(now*.0005)*.4-Math.PI*.2;holo.rotation.y-=delta*.25;grid.material.uniforms.time.value=now*.001;
       for(const slide of slides){const phase=(now*.001+slide.offset)/slide.duration,index=Math.floor(phase)%slide.images.length;slide.material.uniforms.imageA.value=slide.images[index];slide.material.uniforms.imageB.value=slide.images[(index+1)%slide.images.length];slide.material.uniforms.progress.value=T.MathUtils.smoothstep(phase%1,.86,1);}
       if(burst){const t=(now-burst)/1900,amount=Math.sin(Math.min(t,1)*Math.PI);const positions=hologramGeometry.attributes.position.array;for(let i=0;i<positions.length;i+=3){positions[i]=initialHolo[i]+Math.sin(i*1.23)*amount*34;positions[i+1]=initialHolo[i+1]*(1-amount*.8);positions[i+2]=initialHolo[i+2]+Math.cos(i*2.31)*amount*34;}hologramGeometry.attributes.position.needsUpdate=true;if(t>=1)burst=0;}
       dirty=true;
     }
-    if(!transition)controls.update();if(terminals.tick(now,Boolean(transition)))dirty=true;if(dirty){render();dirty=false;}
+    if(!transition&&!focused)controls.update();if(terminals.tick(now,Boolean(transition)))dirty=true;if(dirty){render();dirty=false;}
   }
   function setActive(value){active=value;dirty=true;last=performance.now();for(const video of videos){if(value&&!reduced.matches)video.play().catch(()=>{});else video.pause();}}
   reduced.addEventListener('change',()=>{setActive(active);dirty=true;});
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelAnimationFrame(raf);setActive(false);onFailure();});
   resize();controls.update();requestAnimationFrame(tick);
   canvas.dataset.sceneSource='Ramen-Shop';canvas.dataset.sceneMeshes=String(Object.keys(objects).length);canvas.dataset.sceneAngles='360';
-  return {focus,reset:()=>focus(null),resize,setActive,setNotesEnabled,back:()=>terminals.back(),refresh:()=>terminals.refresh()};
+  return {focus,reset:()=>focus(null),overviewHash:()=>backStreet?'machines':'scene',resize,setActive,setNotesEnabled,back:()=>terminals.back(),refresh:()=>terminals.refresh()};
 }
