@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-21T14:55:10.893Z",
+  "updatedAt": "2026-12-21T22:29:49.581Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -188,15 +188,15 @@
     },
     {
       "date": "2026-12-16",
-      "pageViews": 0
+      "pageViews": 2
     },
     {
       "date": "2026-12-17",
-      "pageViews": 0
+      "pageViews": 3
     },
     {
       "date": "2026-12-18",
-      "pageViews": 0
+      "pageViews": 5
     },
     {
       "date": "2026-12-19",
@@ -204,38 +204,55 @@
     },
     {
       "date": "2026-12-20",
-      "pageViews": 0
+      "pageViews": 3
     },
     {
       "date": "2026-12-21",
-      "pageViews": 20
+      "pageViews": 31
+    },
+    {
+      "date": "2026-12-22",
+      "pageViews": 0
     }
   ],
   "detail": {
-    "since": "2026-11-21T16:00:00.000Z",
-    "until": "2026-12-21T14:55:10.893Z",
+    "since": "2026-11-22T16:00:00.000Z",
+    "until": "2026-12-21T22:29:49.581Z",
     "pageViews": 120,
     "visits": 70,
-    "pages": [],
-    "countries": [
+    "pages": [
       {
-        "key": "CN",
-        "pageViews": 120
+        "key": "/",
+        "pageViews": 80
       },
       {
+        "key": "/story/",
+        "pageViews": 30
+      },
+      {
+        "key": "/story/comic/",
+        "pageViews": 10
+      }
+    ],
+    "countries": [
+      {
         "key": "HK",
-        "pageViews": 50
+        "pageViews": 40
+      },
+      {
+        "key": "CN",
+        "pageViews": 30
+      },
+      {
+        "key": "SG",
+        "pageViews": 20
       },
       {
         "key": "US",
         "pageViews": 20
       },
       {
-        "key": "BD",
-        "pageViews": 10
-      },
-      {
-        "key": "SG",
+        "key": "CO",
         "pageViews": 10
       }
     ],
@@ -249,6 +266,19 @@
         "pageViews": 40
       }
     ],
-    "sources": []
+    "sources": [
+      {
+        "key": "direct",
+        "visits": 50
+      },
+      {
+        "key": "gemini.google.com",
+        "visits": 10
+      },
+      {
+        "key": "www.linkedin.com",
+        "visits": 10
+      }
+    ]
   }
 }
