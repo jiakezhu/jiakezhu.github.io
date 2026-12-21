@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-21T05:22:18.804Z",
+  "updatedAt": "2026-12-21T14:55:10.893Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -188,15 +188,15 @@
     },
     {
       "date": "2026-12-16",
-      "pageViews": 2
+      "pageViews": 0
     },
     {
       "date": "2026-12-17",
-      "pageViews": 3
+      "pageViews": 0
     },
     {
       "date": "2026-12-18",
-      "pageViews": 5
+      "pageViews": 0
     },
     {
       "date": "2026-12-19",
@@ -204,73 +204,51 @@
     },
     {
       "date": "2026-12-20",
-      "pageViews": 3
+      "pageViews": 0
     },
     {
       "date": "2026-12-21",
-      "pageViews": 16
+      "pageViews": 20
     }
   ],
   "detail": {
     "since": "2026-11-21T16:00:00.000Z",
-    "until": "2026-12-21T05:22:18.804Z",
-    "pageViews": 100,
-    "visits": 60,
-    "pages": [
-      {
-        "key": "/",
-        "pageViews": 60
-      },
-      {
-        "key": "/story/",
-        "pageViews": 30
-      },
-      {
-        "key": "/story/comic/",
-        "pageViews": 10
-      }
-    ],
+    "until": "2026-12-21T14:55:10.893Z",
+    "pageViews": 120,
+    "visits": 70,
+    "pages": [],
     "countries": [
       {
         "key": "CN",
-        "pageViews": 30
+        "pageViews": 120
       },
       {
         "key": "HK",
-        "pageViews": 30
-      },
-      {
-        "key": "SG",
-        "pageViews": 20
+        "pageViews": 50
       },
       {
         "key": "US",
         "pageViews": 20
+      },
+      {
+        "key": "BD",
+        "pageViews": 10
+      },
+      {
+        "key": "SG",
+        "pageViews": 10
       }
     ],
     "devices": [
       {
         "key": "desktop",
-        "pageViews": 60
+        "pageViews": 80
       },
       {
         "key": "mobile",
         "pageViews": 40
       }
     ],
-    "sources": [
-      {
-        "key": "direct",
-        "visits": 40
-      },
-      {
-        "key": "gemini.google.com",
-        "visits": 10
-      },
-      {
-        "key": "www.linkedin.com",
-        "visits": 10
-      }
-    ]
+    "sources": []
   }
 }
