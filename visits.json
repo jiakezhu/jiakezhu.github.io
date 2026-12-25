@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-25T10:16:02.488Z",
+  "updatedAt": "2026-12-25T18:36:09.961Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -224,12 +224,16 @@
     },
     {
       "date": "2026-12-25",
-      "pageViews": 2
+      "pageViews": 3
+    },
+    {
+      "date": "2026-12-26",
+      "pageViews": 0
     }
   ],
   "detail": {
-    "since": "2026-11-25T16:00:00.000Z",
-    "until": "2026-12-25T10:16:02.488Z",
+    "since": "2026-11-26T16:00:00.000Z",
+    "until": "2026-12-25T18:36:09.961Z",
     "pageViews": 90,
     "visits": 60,
     "pages": [
