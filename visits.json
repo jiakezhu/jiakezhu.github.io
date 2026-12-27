@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-27T12:59:35.037Z",
+  "updatedAt": "2026-12-27T19:36:24.883Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -233,20 +233,28 @@
     {
       "date": "2026-12-27",
       "pageViews": 0
+    },
+    {
+      "date": "2026-12-28",
+      "pageViews": 1
     }
   ],
   "detail": {
-    "since": "2026-11-27T16:00:00.000Z",
-    "until": "2026-12-27T12:59:35.037Z",
-    "pageViews": 90,
-    "visits": 60,
+    "since": "2026-11-28T16:00:00.000Z",
+    "until": "2026-12-27T19:36:24.883Z",
+    "pageViews": 170,
+    "visits": 70,
     "pages": [
       {
         "key": "/",
-        "pageViews": 70
+        "pageViews": 100
       },
       {
         "key": "/story/",
+        "pageViews": 50
+      },
+      {
+        "key": "/sales-buddy.html",
         "pageViews": 10
       },
       {
@@ -257,18 +265,14 @@
     "countries": [
       {
         "key": "CN",
-        "pageViews": 30
+        "pageViews": 110
       },
       {
         "key": "HK",
-        "pageViews": 20
+        "pageViews": 40
       },
       {
         "key": "SG",
-        "pageViews": 20
-      },
-      {
-        "key": "CO",
         "pageViews": 10
       },
       {
@@ -279,24 +283,20 @@
     "devices": [
       {
         "key": "desktop",
-        "pageViews": 80
+        "pageViews": 150
       },
       {
         "key": "mobile",
-        "pageViews": 10
+        "pageViews": 20
       }
     ],
     "sources": [
       {
         "key": "direct",
-        "visits": 40
+        "visits": 60
       },
       {
-        "key": "gemini.google.com",
-        "visits": 10
-      },
-      {
-        "key": "www.linkedin.com",
+        "key": "github.com",
         "visits": 10
       }
     ]
