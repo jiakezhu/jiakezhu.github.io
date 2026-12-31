@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2026-12-31T10:37:02.491Z",
+  "updatedAt": "2026-12-31T19:42:38.935Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -249,17 +249,21 @@
     {
       "date": "2026-12-31",
       "pageViews": 1
+    },
+    {
+      "date": "2027-01-01",
+      "pageViews": 1
     }
   ],
   "detail": {
-    "since": "2026-12-01T16:00:00.000Z",
-    "until": "2026-12-31T10:37:02.491Z",
-    "pageViews": 90,
-    "visits": 60,
+    "since": "2026-12-02T16:00:00.000Z",
+    "until": "2026-12-31T19:42:38.935Z",
+    "pageViews": 80,
+    "visits": 50,
     "pages": [
       {
         "key": "/",
-        "pageViews": 70
+        "pageViews": 60
       },
       {
         "key": "/story/",
@@ -280,11 +284,11 @@
         "pageViews": 20
       },
       {
-        "key": "SG",
-        "pageViews": 20
+        "key": "CO",
+        "pageViews": 10
       },
       {
-        "key": "CO",
+        "key": "SG",
         "pageViews": 10
       },
       {
@@ -295,7 +299,7 @@
     "devices": [
       {
         "key": "desktop",
-        "pageViews": 80
+        "pageViews": 70
       },
       {
         "key": "mobile",
@@ -306,10 +310,6 @@
       {
         "key": "direct",
         "visits": 40
-      },
-      {
-        "key": "gemini.google.com",
-        "visits": 10
       },
       {
         "key": "www.linkedin.com",
