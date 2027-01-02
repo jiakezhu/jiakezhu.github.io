@@ -4,7 +4,7 @@
   "hostname": "jiakezhu.github.io",
   "startDate": "2026-11-01",
   "timeZone": "Asia/Shanghai",
-  "updatedAt": "2027-01-01T19:41:29.522Z",
+  "updatedAt": "2027-01-02T01:52:21.905Z",
   "daily": [
     {
       "date": "2026-11-01",
@@ -261,16 +261,24 @@
   ],
   "detail": {
     "since": "2026-12-03T16:00:00.000Z",
-    "until": "2027-01-01T19:41:29.522Z",
-    "pageViews": 80,
-    "visits": 50,
+    "until": "2027-01-02T01:52:21.905Z",
+    "pageViews": 170,
+    "visits": 70,
     "pages": [
       {
         "key": "/",
-        "pageViews": 60
+        "pageViews": 90
       },
       {
         "key": "/story/",
+        "pageViews": 50
+      },
+      {
+        "key": "/journal/posts/lingovibe-paris-language/",
+        "pageViews": 10
+      },
+      {
+        "key": "/sales-buddy.html",
         "pageViews": 10
       },
       {
@@ -281,19 +289,11 @@
     "countries": [
       {
         "key": "CN",
-        "pageViews": 30
+        "pageViews": 120
       },
       {
         "key": "HK",
-        "pageViews": 20
-      },
-      {
-        "key": "CO",
-        "pageViews": 10
-      },
-      {
-        "key": "SG",
-        "pageViews": 10
+        "pageViews": 40
       },
       {
         "key": "US",
@@ -303,21 +303,17 @@
     "devices": [
       {
         "key": "desktop",
-        "pageViews": 70
+        "pageViews": 150
       },
       {
         "key": "mobile",
-        "pageViews": 10
+        "pageViews": 20
       }
     ],
     "sources": [
       {
         "key": "direct",
-        "visits": 40
-      },
-      {
-        "key": "www.linkedin.com",
-        "visits": 10
+        "visits": 70
       }
     ]
   }
